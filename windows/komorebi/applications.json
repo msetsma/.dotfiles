@@ -431,7 +431,29 @@
         "kind": "Title",
         "id": "Edit Headers",
         "matching_strategy": "Equals"
-      }
+      },
+      {
+        "kind": "Title",
+        "id": "Select-a-duckyPad",
+        "matching_strategy": "Equals"
+      },
+      {
+        "kind": "Title",
+        "id": "Select-a-Profile",
+        "matching_strategy": "Equals"
+      },
+      [
+        {
+          "kind": "Class",
+          "id": "TkTopLevel",
+          "matching_strategy": "Equals"
+        },
+        {
+          "kind": "Title",
+          "id": "Input",
+          "matching_strategy": "Equals"
+        }
+      ]
     ]
   },
   "DataGrip": {
