@@ -30,6 +30,11 @@
         - title: Dynasty Daddy
           url: https://dynasty-daddy.com/
           icon: https://www.google.com/s2/favicons?domain=dynasty-daddy.com&sz=64
+    - title: Games
+      links:
+        - title: Chess.com
+          url: https://www.chess.com/
+          icon: si:chessdotcom
     - title: Social
       links:
         - title: LinkedIn

@@ -4,8 +4,10 @@ Every Python edit and commit passes a gate (`~/.dotfiles-agents/bin/clean-python
 ruff plus extra checks). It already enforces typed signatures, no `print()`, no
 bare or blind `except`, `raise ... from`, `X | None`, function size and argument
 counts, frozen dataclasses, files of 800 lines or fewer, no code only tests use,
-and type correctness (ty). `# noqa` does not silence it: fix the code. Write code
-that passes it the first time; the rules below are the ones no tool can check.
+and type correctness (ty). `# noqa` does not silence it: fix the code. Only code
+a change introduces is reported; pre-existing findings in untouched code are
+not. Write code that passes it the first time; the rules below are the ones no
+tool can check.
 
 ## Architecture & Patterns
 

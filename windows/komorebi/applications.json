@@ -420,6 +420,20 @@
       }
     ]
   },
+  "duckyPad Configurator": {
+    "ignore": [
+      {
+        "kind": "Title",
+        "id": "duckyPad Configurator",
+        "matching_strategy": "StartsWith"
+      },
+      {
+        "kind": "Title",
+        "id": "Edit Headers",
+        "matching_strategy": "Equals"
+      }
+    ]
+  },
   "DataGrip": {
     "tray_and_multi_window": [
       {
