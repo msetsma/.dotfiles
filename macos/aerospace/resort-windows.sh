@@ -12,7 +12,24 @@
 emulate -LR zsh
 setopt pipefail
 
-AERO="${AERO:-aerospace}"
+AERO="${AERO:-}"
+if [[ -z "$AERO" ]]; then
+	for candidate in /opt/homebrew/bin/aerospace /Applications/AeroSpace.app/Contents/MacOS/AeroSpace; do
+		if [[ -x "$candidate" ]]; then
+			AERO="$candidate"
+			break
+		fi
+	done
+fi
+
+if [[ -z "$AERO" ]] && command -v aerospace >/dev/null 2>&1; then
+	AERO="$(command -v aerospace)"
+fi
+
+if [[ -z "$AERO" || ! -x "$AERO" ]]; then
+	print -u2 "resort-windows: aerospace binary not found"
+	exit 1
+fi
 
 ## Tunables --------------------------------------------------------------------
 
