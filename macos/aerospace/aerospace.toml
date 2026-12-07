@@ -1,14 +1,29 @@
+# Keys left out fall back to the defaults in
+# /Applications/AeroSpace.app/Contents/Resources/default-config.toml
+config-version = 2
 start-at-login = true
-enable-normalization-flatten-containers = true
-enable-normalization-opposite-orientation-for-nested-containers = true
+auto-reload-config = true
 accordion-padding = 24
-default-root-container-layout = "tiles"
-default-root-container-orientation = "auto"
 on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
 automatically-unhide-macos-hidden-apps = true
+# Hovering a window focuses it. Menus and fullscreen windows are left alone.
+focus-follows-mouse.enabled = true
+# Workspaces bound to alt-1..7 stay alive while empty, so the scripts and
+# alt-tab always find them. config-version 2 no longer infers this from bindings.
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7"]
 
-[key-mapping]
-preset = "qwerty"
+# The first callback whose `if` passes runs, and the rest are skipped.
+on-window-detected = [
+  # peek (~/.dotfiles-agents/bin/peek -o) opens a Ghostty window titled
+  # "peek-shot" to screenshot a terminal program. Float it so it keeps the size
+  # peek asks for and the tiled windows never reflow around it.
+  {
+    if = "test %{app-bundle-id} = com.mitchellh.ghostty && test %{window-title} ~= peek-shot",
+    run = "layout floating",
+  },
+  # Shottr capture overlays and pinned screenshots never tile.
+  { if = "test %{app-bundle-id} = cc.ffitch.shottr", run = "layout floating" },
+]
 
 [gaps]
 inner.horizontal = 2
@@ -41,11 +56,12 @@ cmd-m = '''exec-and-forget ~/.config/aerospace/stash-window.sh'''
 cmd-h = []
 cmd-alt-h = []
 
-# See: https://nikitabobko.github.ioeAeroSpace/commands#layout
+# See: https://nikitabobko.github.io/AeroSpace/commands#layout
 alt-e = "layout tiles horizontal vertical"
 alt-comma = "layout accordion horizontal vertical"
 alt-f = "fullscreen"
 # See: https://nikitabobko.github.io/AeroSpace/commands#focus
+alt-h = "focus left"
 alt-j = "focus down"
 alt-k = "focus up"
 alt-l = "focus right"
@@ -101,11 +117,3 @@ alt-shift-h = ["join-with left", "mode main"]
 alt-shift-j = ["join-with down", "mode main"]
 alt-shift-k = ["join-with up", "mode main"]
 alt-shift-l = ["join-with right", "mode main"]
-
-# peek (~/.dotfiles-agents/bin/peek -o) opens a Ghostty window titled "peek-shot" to
-# screenshot a terminal program. Float it so it keeps the size peek asks for and the
-# tiled windows never reflow around it.
-[[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
-if.window-title-regex-substring = 'peek-shot'
-run = 'layout floating'

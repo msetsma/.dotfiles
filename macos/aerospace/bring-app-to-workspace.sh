@@ -5,28 +5,10 @@ setopt pipefail
 
 APP_NAME="$1"
 OPEN_TARGET="${2:-$APP_NAME}"
-AERO="${AERO:-}"
+AERO="${AERO:-aerospace}"
 
 if [[ -z "$APP_NAME" ]]; then
 	print -u2 "bring-app-to-workspace: app name required"
-	exit 1
-fi
-
-if [[ -z "$AERO" ]]; then
-	for candidate in /opt/homebrew/bin/aerospace /Applications/AeroSpace.app/Contents/MacOS/AeroSpace; do
-		if [[ -x "$candidate" ]]; then
-			AERO="$candidate"
-			break
-		fi
-	done
-fi
-
-if [[ -z "$AERO" ]] && command -v aerospace >/dev/null 2>&1; then
-	AERO="$(command -v aerospace)"
-fi
-
-if [[ -z "$AERO" || ! -x "$AERO" ]]; then
-	print -u2 "bring-app-to-workspace: aerospace binary not found"
 	exit 1
 fi
 
