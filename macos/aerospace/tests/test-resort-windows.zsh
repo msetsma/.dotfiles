@@ -134,7 +134,7 @@ MONITORS
 101	Code	9	1	repo-one
 102	Ghostty	9	1	shell
 103	Safari	9	1	docs
-104	T3 Code (Alpha)	9	1	t3
+104	T3 Code (Nightly)	9	1	t3
 105	Obsidian	9	1	notes
 106	Claude	9	1	chat
 107	Microsoft Outlook	9	1	inbox
@@ -300,7 +300,7 @@ test_editors_pair_on_external() {
 MONITORS
 	cat > "$windows_file" <<'WINDOWS'
 601	Code	9	1	repo
-602	T3 Code (Alpha)	9	1	t3
+602	T3 Code (Nightly)	9	1	t3
 WINDOWS
 
 	run_subject

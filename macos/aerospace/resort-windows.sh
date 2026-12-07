@@ -47,7 +47,7 @@ typeset -a EXTERNAL_APP_ORDER=(
 	Ghostty
 	Safari
 	Code
-	"T3 Code (Alpha)"
+	"T3 Code (Nightly)"
 )
 
 # Vertical reference display: notes + AI.
@@ -66,7 +66,7 @@ typeset -a BUILTIN_APP_ORDER=(
 # Single-display fallback: work-first.
 typeset -a SINGLE_MONITOR_APP_ORDER=(
 	Code
-	"T3 Code (Alpha)"
+	"T3 Code (Nightly)"
 	Ghostty
 	Safari
 	Obsidian
