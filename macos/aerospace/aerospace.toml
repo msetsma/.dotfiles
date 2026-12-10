@@ -1,9 +1,7 @@
 # Keys left out fall back to the defaults in
 # /Applications/AeroSpace.app/Contents/Resources/default-config.toml
 config-version = 2
-# launchd starts AeroSpace (macos/launchagents/com.msetsma.aerospace.plist) and
-# restarts it after a crash, so the built-in login item stays off.
-start-at-login = false
+start-at-login = true
 auto-reload-config = true
 # Only workspaces with windows exist. Scratch 1-9 and empty homes come and go.
 persistent-workspaces = []
