@@ -1,4 +1,12 @@
-start-at-login = true
+# Keys left out fall back to the defaults in
+# /Applications/AeroSpace.app/Contents/Resources/default-config.toml
+config-version = 2
+# launchd starts AeroSpace (macos/launchagents/com.msetsma.aerospace.plist) and
+# restarts it after a crash, so the built-in login item stays off.
+start-at-login = false
+auto-reload-config = true
+# Only workspaces with windows exist. Scratch 1-9 and empty homes come and go.
+persistent-workspaces = []
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 accordion-padding = 24
@@ -6,6 +14,41 @@ default-root-container-layout = "tiles"
 default-root-container-orientation = "auto"
 on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
 automatically-unhide-macos-hidden-apps = true
+
+# The first callback whose `if` passes runs, and the rest are skipped.
+on-window-detected = [
+  # peek (~/.dotfiles-agents/bin/peek -o) opens a Ghostty window titled
+  # "peek-shot" to screenshot a terminal program. Float it so it keeps the size
+  # peek asks for and the tiled windows never reflow around it.
+  {
+    if = "test %{app-bundle-id} = com.mitchellh.ghostty && test %{window-title} ~= peek-shot",
+    run = "layout floating",
+  },
+  # New windows open on their app home (homes.zsh), and focus goes with them,
+  # except Teams and Outlook, whose popups and reminders must not pull you away.
+  { if = "test %{app-bundle-id} = com.mitchellh.ghostty", run = "move-node-to-workspace --focus-follows-window T" },
+  { if = "test %{app-bundle-id} = com.apple.Safari", run = "move-node-to-workspace --focus-follows-window B" },
+  { if = "test %{app-bundle-id} = md.obsidian", run = "move-node-to-workspace --focus-follows-window N" },
+  { if = "test %{app-bundle-id} = com.microsoft.VSCode", run = "move-node-to-workspace --focus-follows-window C" },
+  { if = "test %{app-bundle-id} = com.t3tools.t3code", run = "move-node-to-workspace --focus-follows-window H" },
+  { if = "test %{app-bundle-id} = com.anthropic.claudefordesktop", run = "move-node-to-workspace --focus-follows-window L" },
+  { if = "test %{app-bundle-id} = com.microsoft.teams2", run = "move-node-to-workspace M" },
+  { if = "test %{app-bundle-id} = com.microsoft.Outlook", run = "move-node-to-workspace O" },
+]
+
+# App homes: each app lives on the workspace named after its ctrl-alt-cmd hotkey
+# letter (homes.zsh holds the same map for the scripts). Ultrawide holds the
+# harness and code, the vertical Dell holds terminal, notes and LLM, the laptop
+# holds browser and comms. A missing monitor falls back to the main one.
+[workspace-to-monitor-force-assignment]
+H = ['u3415w', 'main']
+C = ['u3415w', 'main']
+T = ['p2417h', 'main']
+N = ['p2417h', 'main']
+L = ['p2417h', 'main']
+B = ['built-in', 'main']
+M = ['built-in', 'main']
+O = ['built-in', 'main']
 
 [key-mapping]
 preset = "qwerty"
@@ -27,6 +70,7 @@ ctrl-alt-cmd-m = '''exec-and-forget ~/.config/aerospace/focus-cycle.sh "Microsof
 ctrl-alt-cmd-n = '''exec-and-forget ~/.config/aerospace/focus-cycle.sh "Obsidian" "Obsidian"'''
 ctrl-alt-cmd-l = '''exec-and-forget ~/.config/aerospace/focus-cycle.sh "Claude" "Claude"'''
 ctrl-alt-cmd-h = '''exec-and-forget ~/.config/aerospace/focus-cycle.sh "T3 Code (Nightly)" "T3 Code (Nightly)"'''
+ctrl-alt-cmd-o = '''exec-and-forget ~/.config/aerospace/focus-cycle.sh "Microsoft Outlook" "Microsoft Outlook"'''
 ctrl-alt-cmd-r = '''exec-and-forget ~/.config/aerospace/resort-windows.sh'''
 # Bring Apps to Current Workspace
 ctrl-alt-cmd-shift-c = '''exec-and-forget ~/.config/aerospace/bring-app-to-workspace.sh "Code" "Visual Studio Code" "Visual Studio Code"'''
@@ -36,16 +80,19 @@ ctrl-alt-cmd-shift-m = '''exec-and-forget ~/.config/aerospace/bring-app-to-works
 ctrl-alt-cmd-shift-n = '''exec-and-forget ~/.config/aerospace/bring-app-to-workspace.sh "Obsidian" "Obsidian"'''
 ctrl-alt-cmd-shift-l = '''exec-and-forget ~/.config/aerospace/bring-app-to-workspace.sh "Claude" "Claude"'''
 ctrl-alt-cmd-shift-h = '''exec-and-forget ~/.config/aerospace/bring-app-to-workspace.sh "T3 Code (Nightly)" "T3 Code (Nightly)"'''
+ctrl-alt-cmd-shift-o = '''exec-and-forget ~/.config/aerospace/bring-app-to-workspace.sh "Microsoft Outlook" "Microsoft Outlook"'''
 ctrl-alt-cmd-minus = '''exec-and-forget ~/.config/aerospace/move-window-to-empty-workspace.sh'''
-cmd-m = '''exec-and-forget ~/.config/aerospace/stash-window.sh'''
+# Instead of minimizing, send the window to its app home.
+cmd-m = '''exec-and-forget ~/.config/aerospace/send-home.sh'''
 cmd-h = []
 cmd-alt-h = []
 
-# See: https://nikitabobko.github.ioeAeroSpace/commands#layout
+# See: https://nikitabobko.github.io/AeroSpace/commands#layout
 alt-e = "layout tiles horizontal vertical"
 alt-comma = "layout accordion horizontal vertical"
 alt-f = "fullscreen"
 # See: https://nikitabobko.github.io/AeroSpace/commands#focus
+alt-h = "focus left"
 alt-j = "focus down"
 alt-k = "focus up"
 alt-l = "focus right"
@@ -81,6 +128,25 @@ alt-shift-4 = "move-node-to-workspace 4"
 alt-shift-5 = "move-node-to-workspace 5"
 alt-shift-6 = "move-node-to-workspace 6"
 alt-shift-7 = "move-node-to-workspace 7"
+# Scratch workspaces 1-9 on hyper for ad-hoc mixes (alt-1..7 still work).
+ctrl-alt-cmd-1 = "workspace 1"
+ctrl-alt-cmd-2 = "workspace 2"
+ctrl-alt-cmd-3 = "workspace 3"
+ctrl-alt-cmd-4 = "workspace 4"
+ctrl-alt-cmd-5 = "workspace 5"
+ctrl-alt-cmd-6 = "workspace 6"
+ctrl-alt-cmd-7 = "workspace 7"
+ctrl-alt-cmd-8 = "workspace 8"
+ctrl-alt-cmd-9 = "workspace 9"
+ctrl-alt-cmd-shift-1 = "move-node-to-workspace 1"
+ctrl-alt-cmd-shift-2 = "move-node-to-workspace 2"
+ctrl-alt-cmd-shift-3 = "move-node-to-workspace 3"
+ctrl-alt-cmd-shift-4 = "move-node-to-workspace 4"
+ctrl-alt-cmd-shift-5 = "move-node-to-workspace 5"
+ctrl-alt-cmd-shift-6 = "move-node-to-workspace 6"
+ctrl-alt-cmd-shift-7 = "move-node-to-workspace 7"
+ctrl-alt-cmd-shift-8 = "move-node-to-workspace 8"
+ctrl-alt-cmd-shift-9 = "move-node-to-workspace 9"
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = "workspace-back-and-forth"
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
@@ -101,11 +167,3 @@ alt-shift-h = ["join-with left", "mode main"]
 alt-shift-j = ["join-with down", "mode main"]
 alt-shift-k = ["join-with up", "mode main"]
 alt-shift-l = ["join-with right", "mode main"]
-
-# peek (~/.dotfiles-agents/bin/peek -o) opens a Ghostty window titled "peek-shot" to
-# screenshot a terminal program. Float it so it keeps the size peek asks for and the
-# tiled windows never reflow around it.
-[[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
-if.window-title-regex-substring = 'peek-shot'
-run = 'layout floating'

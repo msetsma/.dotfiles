@@ -104,7 +104,21 @@ fi
 
 TARGET_WINDOW="${WINDOW_IDS[$TARGET_INDEX]}"
 
+# On the ultrawide, a window brought next to a lone T3 window takes 1/3.
+# Decide before the move so the resize runs right after it: AeroSpace always
+# inserts at 50/50, and every call in between keeps that frame on screen longer.
+t3_window=""
+if [[ "$("$AERO" list-workspaces --focused --format "%{monitor-name}" 2>/dev/null)" == *U3415W* ]]; then
+	typeset -a ws_windows=("${(@f)$("$AERO" list-windows --workspace "$WORKSPACE" --format "%{window-id}%{tab}%{app-name}" 2>/dev/null)}")
+	if (( ${#ws_windows[@]} == 1 )); then
+		IFS=$'\t' read -r wid app <<< "${ws_windows[1]}"
+		[[ "$app" == "T3 Code (Nightly)" && "$wid" != "$TARGET_WINDOW" ]] && t3_window="$wid"
+	fi
+fi
+
 "$AERO" move-node-to-workspace --window-id "$TARGET_WINDOW" "$WORKSPACE" >/dev/null 2>&1 || exit 1
+"$AERO" flatten-workspace-tree --workspace "$WORKSPACE" >/dev/null 2>&1 || true
+# 2/3 of the U3415W width (3440pt).
+[[ -n "$t3_window" ]] && "$AERO" resize --window-id "$t3_window" width 2293 >/dev/null 2>&1
 "$AERO" layout --window-id "$TARGET_WINDOW" tiling >/dev/null 2>&1 || true
 "$AERO" focus --window-id "$TARGET_WINDOW" >/dev/null 2>&1 || true
-"$AERO" flatten-workspace-tree --workspace "$WORKSPACE" >/dev/null 2>&1 || true
