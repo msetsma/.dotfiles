@@ -1,0 +1,17 @@
+- type: rss
+  title: AI News
+  style: vertical-list
+  limit: 15
+  collapse-after: 5
+  cache: 1h
+  feeds:
+    - url: https://news.smol.ai/rss.xml
+      title: AINews
+    - url: https://simonwillison.net/atom/everything/
+      title: Simon Willison
+    - url: https://www.latent.space/feed
+      title: Latent Space
+    - url: https://openai.com/news/rss.xml
+      title: OpenAI
+    - url: https://techcrunch.com/category/artificial-intelligence/feed/
+      title: TechCrunch AI

@@ -1,0 +1,27 @@
+- type: releases
+  cache: 6h
+  token: ${GITHUB_TOKEN}
+  collapse-after: 5
+  repositories:
+    - anthropics/claude-code
+    - herdrdev/herdr
+    - LGUG2Z/komorebi
+    - nushell/nushell
+    - starship/starship
+    - SuperCuber/dotter
+    - glanceapp/glance
+    - astral-sh/uv
+    - astral-sh/ruff
+
+# Ghostty only publishes versions as git tags, not GitHub releases
+- type: custom-api
+  title: Ghostty
+  title-url: https://ghostty.org/docs/install/release-notes
+  url: https://api.github.com/repos/ghostty-org/ghostty/tags?per_page=30
+  headers:
+    Authorization: Bearer ${GITHUB_TOKEN}
+  cache: 6h
+  template: |
+    {{ $app := "" }}
+    {{ range .JSON.Array "" }}{{ if and (eq $app "") (findMatch "^v[0-9]" (.String "name")) }}{{ $app = .String "name" }}{{ end }}{{ end }}
+    <a class="size-h3 color-highlight" href="https://ghostty.org/docs/install/release-notes" target="_blank" rel="noreferrer">{{ $app }}</a>

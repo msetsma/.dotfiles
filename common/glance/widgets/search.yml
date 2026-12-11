@@ -1,0 +1,20 @@
+- type: search
+  search-engine: https://search.brave.com/search?q={QUERY}
+  placeholder: Search Brave or use !bangs
+  autofocus: true
+  bangs:
+    - title: Wikipedia
+      shortcut: "!w"
+      url: https://en.wikipedia.org/w/index.php?search={QUERY}
+    - title: GitHub
+      shortcut: "!gh"
+      url: https://github.com/search?q={QUERY}&type=repositories
+    - title: Reddit
+      shortcut: "!r"
+      url: https://www.reddit.com/search/?q={QUERY}
+    - title: Amazon
+      shortcut: "!a"
+      url: https://www.amazon.com/s?k={QUERY}
+    - title: PyPI
+      shortcut: "!py"
+      url: https://pypi.org/search/?q={QUERY}

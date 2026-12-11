@@ -27,7 +27,8 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
   ```
 
   then restart `glance.exe` with the same `--config` argument. Widgets load async from `/api/pages/home/content/`, so check that endpoint (not `/`) to verify a change.
-- **Glance bookmarks:** manage with `uv run windows/glance/glance_add.py add|rm|ls`; groups are kept alphabetical.
+- **Glance tokens:** the GitHub widgets read `GITHUB_TOKEN` (personal, `msetsma`) and `GITHUB_TOKEN_WORK` (`msetsma-steelcase`, SSO-authorized for the Steelcase enterprise). Glance refuses to start if either is unset, and a newly set user variable only reaches a Glance started after it.
+- **Glance bookmarks:** manage with `uv run common/glance/glance_add.py add|rm|ls`; groups are kept alphabetical.
 
 - **Linux vs WSL2:** cargo-make reports both as `linux`. Tasks split with `condition_script` on `/proc/version`; dotter packages are `linux` (shared) plus `linux-desktop` (native only).
 - **Ghostty:** `common/ghostty/config` is the shared base; it includes `platform` from `macos/ghostty/` or `linux/ghostty/`.
@@ -39,5 +40,5 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 ## Tests
 
 ```sh
-uv run --with pytest --with ruamel.yaml pytest windows/glance
+uv run --with pytest --with ruamel.yaml pytest common/glance
 ```

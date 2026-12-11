@@ -1,0 +1,70 @@
+# Glance config, shared by Windows and macOS.
+# Docs: https://github.com/glanceapp/glance/blob/main/docs/configuration.md
+# Widgets live in widgets/; extra-pages.yml is per machine (see .dotter/global.toml).
+server:
+  port: 8280
+
+# Catppuccin Macchiato
+theme:
+  background-color: 232 23 18
+  contrast-multiplier: 1.2
+  primary-color: 220 83 75
+  positive-color: 105 48 72
+  negative-color: 351 74 73
+
+pages:
+  - name: Home
+    width: slim
+    center-vertically: true
+    columns:
+      - size: full
+        widgets:
+          - $include: widgets/search.yml
+          # Managed by glance_add.py
+          - $include: bookmarks.yml
+          - type: split-column
+            widgets:
+              - type: weather
+                location: Grand Rapids, Michigan, United States
+                units: imperial
+                hour-format: 12h
+              - $include: widgets/status.yml
+
+  - name: Dev
+    columns:
+      - size: small
+        widgets:
+          - $include: widgets/github.yml
+          - $include: widgets/releases.yml
+      - size: full
+        widgets:
+          - $include: widgets/hn-ai.yml
+          - type: group
+            widgets:
+              - type: hacker-news
+                limit: 20
+                collapse-after: 8
+              - type: lobsters
+                limit: 20
+                collapse-after: 8
+      - size: small
+        widgets:
+          - $include: widgets/new-models.yml
+
+  - name: News
+    columns:
+      - size: full
+        widgets:
+          - $include: widgets/ai-news.yml
+      - size: small
+        widgets:
+          - type: rss
+            title: Bluesky
+            limit: 15
+            collapse-after: 6
+            cache: 30m
+            feeds:
+              - url: https://bsky.app/profile/simonwillison.net/rss
+                title: Simon Willison
+
+  - $include: extra-pages.yml

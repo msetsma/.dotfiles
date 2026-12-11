@@ -1,0 +1,19 @@
+- type: custom-api
+  title: New Models
+  title-url: https://openrouter.ai/models?order=newest
+  cache: 3h
+  url: https://openrouter.ai/api/v1/models
+  template: |
+    <ul class="list list-gap-10 collapsible-container" data-collapse-after="5">
+    {{ range slice (sortByInt "created" "desc" (.JSON.Array "data")) 0 10 }}
+      <li>
+        <a class="color-highlight block text-truncate" href="https://openrouter.ai/{{ .String "id" }}" target="_blank">{{ .String "name" }}</a>
+        <ul class="list-horizontal-text">
+          <li {{ .String "created" | parseTime "unix" | toRelativeTime }}></li>
+          <li>${{ mul (.Float "pricing.prompt") 1000000 | printf "%.2f" }} in</li>
+          <li>${{ mul (.Float "pricing.completion") 1000000 | printf "%.2f" }} out</li>
+          <li>{{ div (toFloat (.Int "context_length")) 1000 | toInt }}k ctx</li>
+        </ul>
+      </li>
+    {{ end }}
+    </ul>

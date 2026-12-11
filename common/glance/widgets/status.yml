@@ -1,0 +1,19 @@
+- type: custom-api
+  title: Service Status
+  cache: 5m
+  url: https://www.githubstatus.com/api/v2/status.json
+  template: |
+    {{ $gh := .JSON }}
+    {{ $cl := newRequest "https://status.claude.com/api/v2/status.json" | getResponse }}
+    {{ $oa := newRequest "https://status.openai.com/api/v2/status.json" | getResponse }}
+    {{ $cf := newRequest "https://www.cloudflarestatus.com/api/v2/status.json" | getResponse }}
+    <ul class="list list-gap-10">
+    <li class="flex justify-between items-center"><a class="color-highlight" href="https://www.githubstatus.com" target="_blank">GitHub</a>
+      <span class="{{ if eq ($gh.String "status.indicator") "none" }}color-positive{{ else }}color-negative{{ end }}">{{ $gh.String "status.description" }}</span></li>
+    <li class="flex justify-between items-center"><a class="color-highlight" href="https://status.claude.com" target="_blank">Claude</a>
+      <span class="{{ if eq ($cl.JSON.String "status.indicator") "none" }}color-positive{{ else }}color-negative{{ end }}">{{ $cl.JSON.String "status.description" }}</span></li>
+    <li class="flex justify-between items-center"><a class="color-highlight" href="https://status.openai.com" target="_blank">OpenAI</a>
+      <span class="{{ if eq ($oa.JSON.String "status.indicator") "none" }}color-positive{{ else }}color-negative{{ end }}">{{ $oa.JSON.String "status.description" }}</span></li>
+    <li class="flex justify-between items-center"><a class="color-highlight" href="https://www.cloudflarestatus.com" target="_blank">Cloudflare</a>
+      <span class="{{ if eq ($cf.JSON.String "status.indicator") "none" }}color-positive{{ else }}color-negative{{ end }}">{{ $cf.JSON.String "status.description" }}</span></li>
+    </ul>
