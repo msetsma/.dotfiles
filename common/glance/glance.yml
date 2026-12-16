@@ -50,6 +50,7 @@ pages:
       - size: small
         widgets:
           - $include: widgets/new-models.yml
+          - $include: widgets/ai-engineer.yml
 
   - name: News
     columns:

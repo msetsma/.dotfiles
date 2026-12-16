@@ -1,0 +1,10 @@
+# New talks from https://ai.engineer/talks. The site has no feed, so follow its YouTube channel.
+- type: videos
+  title: AI Engineer Talks
+  title-url: https://ai.engineer/talks
+  style: vertical-list
+  limit: 15
+  collapse-after: 5
+  cache: 1h
+  channels:
+    - UCLKPca3kwwd-B59HNr-_lvA # @aiDotEngineer
