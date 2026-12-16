@@ -9,6 +9,15 @@ run this command as admin in a command prompt.
 REG ADD HKCU\Software\Classes\ms-officeapp\Shell\Open\Command /t REG_SZ /d rundll32
 ```
 
+## Glance
+
+The `Glance` scheduled task starts Glance at logon and relaunches it within a
+minute if it dies. Register it once per machine:
+
+```powershell
+pwsh -File windows/glance/register-task.ps1
+```
+
 ## Firefox
 
 - `firefox/user.js`: [Betterfox](https://github.com/yokoffing/Betterfox) plus personal overrides (see `MY OVERRIDES`). Symlinked into the profile by dotter; the profile path is per host, so it is mapped in `.dotter/<hostname>.toml`.

@@ -26,7 +26,13 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
   ~/.glance/glance.exe --config ~/.glance/glance.yml config:validate
   ```
 
-  then restart `glance.exe` with the same `--config` argument. Widgets load async from `/api/pages/home/content/`, so check that endpoint (not `/`) to verify a change.
+  then restart it through its scheduled task (`windows/glance/register-task.ps1`), never by launching `glance.exe` from a shell:
+
+  ```powershell
+  Stop-Process -Name glance; Start-Sleep 2; Start-ScheduledTask Glance
+  ```
+
+  Widgets load async from `/api/pages/home/content/`, so check that endpoint (not `/`) to verify a change.
 - **Glance tokens:** the GitHub widgets read `GITHUB_TOKEN` (personal, `msetsma`) and `GITHUB_TOKEN_WORK` (`msetsma-steelcase`, SSO-authorized for the Steelcase enterprise). Glance refuses to start if either is unset, and a newly set user variable only reaches a Glance started after it.
 - **Glance bookmarks:** manage with `uv run common/glance/glance_add.py add|rm|ls`; groups are kept alphabetical.
 
