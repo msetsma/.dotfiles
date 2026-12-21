@@ -124,7 +124,7 @@ show_agent_labels_on_pane_borders = true
 agent_panel_sort = "spaces"
 
 # Background notification popup delivery
-status_indicators = "symbols"
+status_indicators = "dots"
 [ui.toast]
 # off = disable pop-up notifications
 # herdr = show top-right in-app toasts
