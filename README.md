@@ -67,7 +67,7 @@ flowchart LR
 
 ## Install
 
-Install Git and [mise](https://mise.jdx.dev/installing-mise.html) first. On Windows use standalone mise, put its shims ahead of Scoop on PATH, and install PowerShell 7.3+, Scoop and the MSVC build tools. On macOS install the Xcode command line tools and Homebrew, then `brew install mise`. Linux needs a compiler, curl and Git.
+Install Git and [mise](https://mise.jdx.dev/installing-mise.html) first. On Windows use standalone mise, put its shims ahead of Scoop on PATH, and install PowerShell 7.3+, Scoop and the MSVC build tools. On macOS install the Xcode command line tools, Homebrew and standalone mise (`curl https://mise.run | sh`, which installs `~/.local/bin/mise`). Linux needs a compiler, curl and Git.
 
 ```sh
 git clone git@github.com:msetsma/.dotfiles.git ~/.dotfiles
@@ -105,7 +105,7 @@ The shell command `update` checks first and asks before applying updates. Manage
 - `mise.toml` contains repository tasks and the pinned Dotter release. `common/mise/config.toml` becomes the global configuration. Use its OS filters for host-specific selections. Python and Node also respect project version files.
 - `windows/scoop.json` and `Brewfile` list intentional installations. Keep personal applications outside the manifests. Avoid exporting the entire machine or pruning unlisted packages.
 - `<platform>/uv-tools.txt` (`macos/`, `linux/` or `windows/`) lists the Python applications for that platform, one per line. A platform without the file installs none. On Windows the extras task sets the user variables `UV_CONFIG_FILE` and `UV_PYTHON_SEARCH_PATH` so uv finds mise Python ahead of other installations. Rerun it after adding a Python minor version.
-- Existing machines can run `mise trust`, `mise run bootstrap`, `mise run runtimes` and `mise run doctor` before choosing whether to deploy pending changes. The Mac keeps Homebrew Node and uv for services with absolute paths.
+- Existing machines can run `mise trust`, `mise run bootstrap`, `mise run runtimes` and `mise run doctor` before choosing whether to deploy pending changes.
 
 ---
 

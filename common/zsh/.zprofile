@@ -6,3 +6,7 @@ if [[ -d "$HOME/.local/share/mise/shims" ]]; then
   path=("$HOME/.local/share/mise/shims" "${path[@]}")
   export PATH
 fi
+# Standalone mise lives in ~/.local/bin. Append it, so nothing loose there shadows a system command.
+typeset -gU path PATH
+path+=("$HOME/.local/bin")
+export PATH
