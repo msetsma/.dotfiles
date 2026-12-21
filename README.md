@@ -17,31 +17,51 @@ Dotfiles for macOS, Linux, and native Windows.
 
 ## Architecture
 
-macOS and Linux run zsh; native Windows runs PowerShell 7. All three share the CLI tool configs in `common/`, and each has its own GUI layer.
+Each platform runs its native shell: PowerShell 7 on Windows, zsh on macOS and Linux. Tools come from mise first; Scoop, Homebrew or the Linux distro packages install what mise does not. Dotter deploys the configs from `common/` and the platform folder that each host selects.
 
 ```mermaid
 flowchart LR
+    T["Tools: mise first,<br/>then Scoop, Homebrew<br/>or distro packages"]
+    C["common/ and<br/>platform configs"] --> D["Dotter<br/>per-host deploy"]
+    subgraph Windows
+        W["PowerShell 7, WezTerm<br/>komorebi, whkd, yasb, Glance"]
+    end
     subgraph macOS
-        M[Ghostty, AeroSpace]
+        M["zsh, Ghostty<br/>AeroSpace, Glance"]
     end
     subgraph Linux
-        L[Ghostty, GNOME]
+        L["zsh, Ghostty, GNOME"]
     end
-    subgraph Windows
-        W[WezTerm, komorebi, PowerShell 7]
-    end
-    M --> C["common/<br/>CLI tools, zsh on macOS and Linux"]
-    L --> C
-    W --> C
+    T --> W
+    T --> M
+    T --> L
+    D --> W
+    D --> M
+    D --> L
 ```
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `common/` | Configs shared across platforms: mise, Starship, uv, Cargo, Ruff, fastfetch, the global Git ignore, Glance and the Catppuccin theme. Also zsh, the bash helpers, Ghostty and bottom, which only macOS and Linux use. |
+| `windows/` | PowerShell 7 profile, WezTerm, komorebi, whkd, yasb, Glance pages and scheduled task, Firefox, the startup script, `scoop.json`, and `wsl/.wslconfig` (kept for Docker Desktop). |
+| `macos/` | AeroSpace, Ghostty overrides, Glance pages, LaunchAgents and `uv-tools.txt`. |
+| `linux/` | Ghostty overrides, GNOME settings, the Surface kernel installer and `install-tools.sh`. |
+| `.dotter/` | Dotter config: `global.toml` holds the packages, and each `<hostname>.toml` selects them. |
+| `scripts/` | The platform scripts behind the mise tasks. |
+| `mise.toml` | Repository tasks and the pinned Dotter release. |
+| `Brewfile` | Homebrew packages for macOS. |
+| `archive/` | Retired configs kept for reference. |
 
 ---
 
 ## Principles
 
-1. **Native shells**: zsh on macOS and Linux, PowerShell 7 on Windows. No WSL2 layer.
+1. **Native shells**: zsh on macOS and Linux, PowerShell 7 on Windows.
 2. **Performance-first**: preference for modern, Rust-based tools (eza, bat, ripgrep, fd).
-3. **Easy installation**: `dotter` for symlinks, `mise` for setup automation.
+3. **mise first**: mise is the first choice for tools. Scoop, Homebrew or distro packages cover what it cannot install.
+4. **Easy installation**: `dotter` deploys the configs, `mise` tasks automate setup.
 
 ---
 
@@ -96,25 +116,29 @@ The shell command `update` checks first and asks before applying updates. Manage
 
 ### Common (all platforms)
 
-[Zsh](https://www.zsh.org/) + [zinit](https://github.com/zdharma-continuum/zinit) | [Mise](https://github.com/jdx/mise) | [Dotter](https://github.com/SuperCuber/dotter) | [Starship](https://github.com/starship/starship) | [fzf](https://github.com/junegunn/fzf) | [eza](https://github.com/eza-community/eza) | [bat](https://github.com/sharkdp/bat) | [ripgrep](https://github.com/BurntSushi/ripgrep) | [fd](https://github.com/sharkdp/fd) | [lazygit](https://github.com/jesseduffield/lazygit) | [Bottom](https://github.com/ClementTsang/bottom) | [Ruff](https://github.com/astral-sh/ruff) | [Glance](https://github.com/glanceapp/glance) | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)
+[Mise](https://github.com/jdx/mise) | [Dotter](https://github.com/SuperCuber/dotter) | [Starship](https://github.com/starship/starship) | [fzf](https://github.com/junegunn/fzf) | [eza](https://github.com/eza-community/eza) | [bat](https://github.com/sharkdp/bat) | [ripgrep](https://github.com/BurntSushi/ripgrep) | [fd](https://github.com/sharkdp/fd) | [lazygit](https://github.com/jesseduffield/lazygit) | [Ruff](https://github.com/astral-sh/ruff) | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)
 
-### macOS-only (GUI layer)
+### macOS and Linux
 
-[Ghostty](https://ghostty.org/) | [AeroSpace](https://github.com/nikitabobko/AeroSpace)
+[Zsh](https://www.zsh.org/) + [zinit](https://github.com/zdharma-continuum/zinit) | [Ghostty](https://ghostty.org/) | [Bottom](https://github.com/ClementTsang/bottom)
 
-### Linux-only (GUI layer)
+### macOS-only
 
-[Ghostty](https://ghostty.org/) | [GNOME](https://www.gnome.org/) | [linux-surface](https://github.com/linux-surface/linux-surface)
+[AeroSpace](https://github.com/nikitabobko/AeroSpace) | [Glance](https://github.com/glanceapp/glance)
 
-### Windows-only (GUI layer)
+### Linux-only
 
-[WezTerm](https://github.com/wez/wezterm) | [Firefox](https://www.firefox.com/) + [Betterfox](https://github.com/yokoffing/Betterfox) | [komorebi](https://github.com/LGUG2Z/komorebi) | [whkd](https://github.com/LGUG2Z/whkd) | [yasb](https://github.com/amnweb/yasb) | [Scoop](https://scoop.sh/)
+[GNOME](https://www.gnome.org/) | [linux-surface](https://github.com/linux-surface/linux-surface)
+
+### Windows-only
+
+[PowerShell 7](https://github.com/PowerShell/PowerShell) | [WezTerm](https://github.com/wez/wezterm) | [komorebi](https://github.com/LGUG2Z/komorebi) | [whkd](https://github.com/LGUG2Z/whkd) | [yasb](https://github.com/amnweb/yasb) | [Glance](https://github.com/glanceapp/glance) | [Firefox](https://www.firefox.com/) + [Betterfox](https://github.com/yokoffing/Betterfox) | [Scoop](https://scoop.sh/)
 
 ---
 
 ## Platform Detection
 
-Shell configs use `common/zsh/platform.zsh` to detect the runtime environment:
+On macOS and Linux the zsh config uses `common/zsh/platform.zsh` to detect the platform:
 
 | Variable | Environment |
 |---|---|

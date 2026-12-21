@@ -13,6 +13,7 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 
 - `common/`: configs shared across platforms (CLI tools, plus zsh for macOS and Linux). Native Windows uses PowerShell 7 (`windows/powershell/`).
 - `macos/`, `linux/`, `windows/`: platform layer. `linux/` is native Linux (GNOME, Surface Pro 7). `windows/wsl/.wslconfig` stays only because Docker Desktop runs on WSL2.
+- Tools: mise first (`common/mise/config.toml`), then `windows/scoop.json` or `Brewfile` for what mise cannot install; Linux packages come from `linux/install-tools.sh`.
 - `.dotter/`: dotter deploy config (`global.toml`, per-host `<hostname>.toml`). Add new files here to deploy them.
 - `mise.toml`: run `mise tasks`. Use `mise run preview` before `mise run deploy`.
 
