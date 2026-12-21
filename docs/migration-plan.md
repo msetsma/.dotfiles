@@ -183,6 +183,8 @@ This comes before any blanket update, so the services that call Homebrew `uv` an
 
 Build it in a scratch copy, not the live home directory.
 
+Status: Windows passes every gate item. The Mac and Linux runs are open. Results and the draft config are in [migration/dotter-poc.md](migration/dotter-poc.md).
+
 What mise offers, from its help and docs: `[dotfiles]` entries with modes `symlink`, `symlink-each`, `copy`, `template` (Tera) and `absent`, the commands `mise dot diff`, `apply`, `status` and `unapply`, per-OS variants, and `mise bootstrap`.
 
 Work:
