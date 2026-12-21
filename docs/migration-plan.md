@@ -27,7 +27,7 @@ Configuration is deployed by Dotter today. Whether mise dotfiles replaces Dotter
 
 1. **mise first.** If mise can install it on that platform, mise owns it.
 2. **Platform manager second.** Scoop or Homebrew owns what mise cannot install: GUI apps, fonts, system libraries.
-3. **No exception for login infrastructure.** Nushell, PowerShell 7, Starship, tmux and the other shell tools move to mise like everything else. What makes that safe is a recovery shell that mise cannot break: Windows PowerShell 5.1 and `cmd` on Windows, the system zsh on the Mac. Everything that launches a shell (sshd, Herdr, WezTerm, Windows Terminal) is repointed at the mise shim before the old copy is removed, and SSH login is tested from a second session while the first stays open. The only things left outside mise are those it cannot install: Git and zsh (not in the registry), terminals, window managers, GUI apps, fonts and compilers.
+3. **No exception for login infrastructure.** Nushell, PowerShell 7, Starship, tmux and the other shell tools move to mise like everything else. What makes that safe is a recovery shell that mise cannot break: Windows PowerShell 5.1 and `cmd` on Windows, the system zsh on the Mac. Everything that launches a shell (WezTerm, Windows Terminal, scheduled tasks) is repointed at the mise shim before the old copy is removed. The only things left outside mise are those it cannot install: Git and zsh (not in the registry), terminals, window managers, GUI apps, fonts and compilers.
 4. **Manual last.** Anything no manager can install gets one README line saying how to install and update it.
 5. **One owner each.** When a tool moves, remove the old copy in the same step, after checking the mise copy resolves and runs.
 
@@ -62,8 +62,7 @@ Capture this before changing anything, and keep it out of Git:
 
 - `mise run preview`, confirm only the nine lock links, then `mise run deploy`.
 - `mise install`, then `mise ls --current`, `mise run doctor`, `mise run preview`.
-- Run `windows/ssh/trust-links.ps1` as administrator, then open an SSH session to confirm the links work there.
-- Remove go 1.27.5, python 3.15.0, python 3.12.16 and herdr 0.9.3. Keep python 3.13 and node 26.12.0, which projects pin.
+- Remove go 1.27.5, python 3.15.0, python 3.12.16 and every herdr version. Keep python 3.13 and node 26.12.0, which projects pin.
 - Run the extras task to refresh `UV_PYTHON_SEARCH_PATH`.
 - Check: doctor passes, preview is empty, tracked files are unchanged, fresh PowerShell and Nushell resolve python, go, node, rustc, uv and bd to mise and each reports the locked version, and duckyPad-Configurator selects Python 3.13.
 
@@ -71,9 +70,11 @@ Capture this before changing anything, and keep it out of Git:
 
 Three removals, one commit each. Neovim first.
 
-**WSL2** (no longer used). In the repo: `windows/wsl/`, `.dotter/mitch-wsl.toml`, the WSL package and mappings in `.dotter/global.toml`, the WSL branches in `common/zsh` (`platform.zsh`, `adapters.zsh`, `aliases.zsh`, `.zshrc`, the `cmds`, `gimmie` and `repo` functions and `tests/test-repo.zsh`), the `/proc/version` check in `scripts/platform.sh`, WSL tasks in `mise.toml`, the WSL domain in `windows/wezterm/wezterm.lua` and `functions.lua`, and the WSL notes in `linux/README.md` and `linux/install-tools.sh`. On the machine: the ignored `.dotter/cache-wsl.toml`. Unregistering the WSL distro deletes everything inside it, so that waits on the owner (question 2 in the decisions). Read each zsh branch before deleting it, because the Mac and native Linux share those files.
+**WSL2** (no longer used). In the repo: `windows/wsl/`, `.dotter/mitch-wsl.toml`, the WSL package and mappings in `.dotter/global.toml`, the WSL branches in `common/zsh` (`platform.zsh`, `adapters.zsh`, `aliases.zsh`, `.zshrc`, the `cmds`, `gimmie` and `repo` functions and `tests/test-repo.zsh`), the `/proc/version` check in `scripts/platform.sh`, WSL tasks in `mise.toml`, the WSL domain in `windows/wezterm/wezterm.lua` and `functions.lua`, and the WSL notes in `linux/README.md` and `linux/install-tools.sh`. On the machine: the ignored `.dotter/cache-wsl.toml`. On the machine also: unregister the `Ubuntu` distro, which the owner confirmed holds nothing to keep. Leave the WSL feature on and leave the `docker-desktop` distro alone, because Docker Desktop is installed and runs on WSL2. Native Linux stays a supported target, so keep `linux/`, the `linux` and `linux-desktop` Dotter packages and the Linux branches. Only the WSL-specific parts go. Read each zsh branch before deleting it, because the Mac and native Linux share those files.
 
-**Moshi** (no longer used). In the repo: the README section and its diagram, `docs/ssh-mosh-setup-guide.md`, `common/zsh/functions/public/moshi`, the `MOSHI_CLIENT` lines in `common/tmux/tmux.conf` (86-87, 113-114), and the Moshi parts of `windows/ssh/setup-sshd.ps1`. On Windows: the `moshi-hook` service and any hook it added to Claude, the Moshi key in `administrators_authorized_keys`, and the "Windows SSH (Moshi)" firewall rule. Whether sshd, `windows/ssh/trust-links.ps1` and Herdr go too depends on question 3 in the decisions. If sshd goes, the SSH login tests in steps 1 and 6 go with it.
+**Moshi** (no longer used). In the repo: the README section and its diagram, `docs/ssh-mosh-setup-guide.md`, `common/zsh/functions/public/moshi`, the `MOSHI_CLIENT` lines in `common/tmux/tmux.conf` (86-87, 113-114), and the Moshi parts of `windows/ssh/setup-sshd.ps1`. On Windows: the `moshi-hook` service and any hook it added to Claude, the Moshi key in `administrators_authorized_keys`, and the "Windows SSH (Moshi)" firewall rule. 
+
+**The SSH server and Herdr** (no longer needed). Only the server goes. Stop and disable the `sshd` service, remove `windows/ssh/` (both scripts) and the firewall rule. Keep the SSH client, `ssh-agent` and the keys, because every Git remote on this PC uses `git@github.com`. Remove Herdr on both machines: the `herdr` entry in `common/mise/config.toml` and the lock, `common/herdr/`, `windows/herdr/`, their Dotter mappings, the standalone copies in `~/.herdr` on Windows and `~/.local/bin/herdr` on the Mac, and any Herdr folder on PATH. The SSH login checks in steps 1 and 6 no longer apply.
 
 **Docs.** Rewrite the README layout section and its architecture diagram for native Windows, the Mac and native Linux only. Drop the WSL and Moshi gotchas from `AGENTS.md`, and the SSH one if sshd goes.
 
@@ -146,7 +147,7 @@ Work:
 
 - Rewrite `.dotter/global.toml` (about 45 mappings in five packages) as `[dotfiles]` entries.
 - Four files use `{{theme.x}}` substitutions: `common/claude/theme.json`, `common/ghostty/config`, `windows/powershell/conf.d/05-theme.ps1`, `windows/wezterm/wezterm.lua`. Convert them to Tera. `[vars]` holds scalars only, so load the palette file with `read_toml()`. `windows/powershell/profile.ps1` is only a forced copy.
-- Windows: keep real symlinks (`dotfiles.windows_symlinks = true`). The mise config and lock tree must stay a single writable source in the repo, because `mise upgrade` writes the lock through those links. Copies would let the deployed lock drift from the repo while Git looks clean. SSH junction handling in `trust-links.ps1` stays wherever junctions remain.
+- Windows: keep real symlinks (`dotfiles.windows_symlinks = true`). The mise config and lock tree must stay a single writable source in the repo, because `mise upgrade` writes the lock through those links. Copies would let the deployed lock drift from the repo while Git looks clean.
 
 Gate, all required:
 
@@ -176,12 +177,12 @@ Known inputs to that table:
 
 Then, per tool: install through mise, confirm the executable runs from the shim and reports the expected version, and only then remove the old copy.
 
-- Moving Nushell and PowerShell 7 on Windows: install through mise, then repoint `windows/ssh/setup-sshd.ps1:6`, `windows/herdr/config.toml:25`, the WezTerm and Windows Terminal profiles and any scheduled task at the shim (`AppData\Local\mise\shims\nu.exe`, `pwsh.exe`). Re-run the sshd setup as administrator. Keep one SSH session open and log in from a second one, including through Moshi. Confirm the shim resolves when sshd starts it with no project folder and a service environment. Only then uninstall the Scoop Nushell and the standalone PowerShell 7. If a shim cannot serve as the sshd shell, sshd points at Windows PowerShell 5.1, which then starts Nushell from the shim.
-- Moving tmux and Starship on the Mac follows the same order: install, repoint, test a fresh login and an SSH login, then remove the Homebrew copy.
-- After moving Starship, zoxide, carapace or vivid: regenerate the shell init caches (`rld --regen` in Nushell, `rld -Regen` in PowerShell), confirm the generated files hold no Scoop path, and check the prompt renders in a fresh shell and over SSH.
+- Moving Nushell and PowerShell 7 on Windows: install through mise, then repoint the WezTerm and Windows Terminal profiles and any scheduled task at the shim (`AppData\Local\mise\shims\nu.exe`, `pwsh.exe`). Open a fresh terminal and confirm both shells start and load their config. Only then uninstall the Scoop Nushell and the standalone PowerShell 7.
+- Moving tmux and Starship on the Mac follows the same order: install, repoint, test a fresh login, then remove the Homebrew copy.
+- After moving Starship, zoxide, carapace or vivid: regenerate the shell init caches (`rld --regen` in Nushell, `rld -Regen` in PowerShell), confirm the generated files hold no Scoop path, and check the prompt renders in a fresh shell.
 - Measure fresh shell start and prompt render time before and after. Shims add a lookup on every call, and the prompt calls several tools.
 - Mac: install mise standalone, remove it from the Brewfile and `README.md:50`. Clear the hiddenbar and vscodium receipts. Adopt Ghostty into Homebrew. Remove Homebrew pnpm and yarn, the uv tool `ruff`, `~/.local/bin/herdr` and the dangling `pip` link. Remove the SwiftBar and SketchyBar leftovers.
-- Windows: remove standalone Obsidian 1.12.7 (check where its vault settings live first), the JetBrainsMono 3.3.0 installer, and rustup toolchains 1.92.0 and 1.100.1. Before removing 1.100.1, change `rust-toolchain.toml` in au05-companion to the current stable release and run its build and tests. Scan for other `rust-toolchain` files and overrides first. Herdr moves to mise.
+- Windows: remove standalone Obsidian 1.12.7 (check where its vault settings live first), the JetBrainsMono 3.3.0 installer, and rustup toolchains 1.92.0 and 1.100.1. Before removing 1.100.1, change `rust-toolchain.toml` in au05-companion to the current stable release and run its build and tests. Scan for other `rust-toolchain` files and overrides first. Herdr is removed in step 2.
 - Change CLIs to `latest`. Keep lines for Python, Node and Go. The lock changes are committed only when asked.
 - Check: every row of the disposition table has one owner, and each executable runs from its target owner.
 

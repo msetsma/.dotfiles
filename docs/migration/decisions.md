@@ -4,9 +4,7 @@ Part of the [migration plan](../migration-plan.md).
 
 ## Questions for the owner
 
-1. **Native Linux.** `linux/` targets a Surface Pro 7 running GNOME. Is that machine still in use? If not, `linux/`, the Linux Dotter packages and the Linux branches go in step 2 with WSL2.
-2. **The WSL distro.** Unregistering it deletes every file inside it. Is there anything in it to keep, or can it be unregistered and the WSL feature turned off?
-3. **SSH into the PC and Herdr.** Moshi was the reason for Windows sshd, `trust-links.ps1` and the Herdr setup. With Moshi gone, does anything else connect to the PC over SSH, and do you still use Herdr on either machine? If not, sshd is disabled and Herdr is removed in step 2.
+None open.
 
 ## Settled
 
@@ -21,7 +19,6 @@ Part of the [migration plan](../migration-plan.md).
 - Old Rust toolchains go, including 1.100.1. au05-companion is moved to the current stable toolchain.
 - LocalSend on Windows: remove the Scoop copy and install it through mise. It is not in the registry. `github:localsend/localsend` lists versions and the release has a Windows zip, but the install itself is untested. Autostart must point at a path that survives upgrades. On the Mac it is installed as a Homebrew cask and stays one, because the release is a `.dmg`, which mise cannot install.
 - Scoop gcc and cmake are removed, not moved.
-- Herdr is owned by mise on both machines. The standalone copies and their updater go, after checking what Moshi launches over SSH.
 - Dotter is replaced by mise dotfiles if the step 5 proof of concept passes, with real symlinks on Windows.
 - No stale entries. The reconcile helper in step 9 is built, so a removed server, key, hook or skill disappears from every client on the next apply.
 - The Python gate stays for now.
@@ -35,3 +32,7 @@ Part of the [migration plan](../migration-plan.md).
 - The unfinished gate change from 18 December is committed in `~/.dotfiles-agents`.
 - This repo takes commits straight to `main`. No PR for the plan.
 - WSL2 and Moshi are no longer used and are scrapped in step 2.
+- Native Linux stays a supported target. The Surface Pro is not in use, but `linux/` and the Linux packages are kept.
+- The WSL `Ubuntu` distro holds nothing to keep and is unregistered. The WSL feature stays on because Docker Desktop uses it.
+- The Windows SSH server is removed. The SSH client, `ssh-agent` and keys stay, because Git remotes use SSH.
+- Herdr is removed from both machines.
