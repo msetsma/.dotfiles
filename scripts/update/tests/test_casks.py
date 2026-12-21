@@ -48,3 +48,14 @@ def test_a_prefix_of_the_app_name_does_not_count_as_running() -> None:
     assert plan(
         (OBSIDIAN,), ('/Applications/Obsidian.app.old/x', '/Applications/MyObsidian.app/Contents/x'), terminal=True
     ).upgrade == ('obsidian',)
+
+
+def test_a_bundle_another_user_owns_needs_sudo() -> None:
+    foreign = ('Bitwarden.app',)
+    waiting = plan((BITWARDEN,), (), terminal=False, foreign=foreign)
+    assert waiting.upgrade == ()
+    assert 'sudo' in waiting.skipped[0][1]
+    assert plan((BITWARDEN,), (), terminal=True, foreign=foreign).upgrade == ('bitwarden',)
+    running = plan((BITWARDEN,), RUNNING, terminal=True, foreign=foreign)
+    assert 'running' in running.skipped[0][1]
+    assert 'sudo' in running.skipped[0][1]

@@ -6,8 +6,9 @@ cask it swaps the bundle under the running app. Either way an app in use is
 interrupted. So a cask is skipped, with one line saying why, when:
 
 - one of its apps has a running process, or
-- its installer needs sudo (a pkg or installer artifact, or a sudo uninstall
-  script) and there is no terminal to ask for the password.
+- its installer needs sudo (a pkg or installer artifact, a sudo uninstall
+  script, or an installed bundle that another user such as root owns) and
+  there is no terminal to ask for the password.
 
 Run `python -m update.casks` to apply, `--plan` to only print the plan.
 """
@@ -19,8 +20,9 @@ import os
 import shutil
 import subprocess
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 
@@ -72,16 +74,29 @@ def _running(app: str, processes: Sequence[str]) -> bool:
     return any(marker in path for path in processes)
 
 
-def plan(casks: Sequence[Mapping[str, Any]], processes: Sequence[str], *, terminal: bool) -> CaskPlan:
-    """Split outdated casks (from `brew info --json=v2`) into upgrade and skip."""
+def plan(
+    casks: Sequence[Mapping[str, Any]], processes: Sequence[str], *, terminal: bool, foreign: Collection[str] = ()
+) -> CaskPlan:
+    """Split outdated casks (from `brew info --json=v2`) into upgrade and skip.
+
+    ``foreign`` names the installed bundles another user owns: replacing one
+    needs sudo whatever the cask's own artifacts say.
+    """
     upgrade: list[str] = []
     skipped: list[tuple[str, str]] = []
     for cask in casks:
         token = cask['token']
-        running = [app for app in _apps(cask) if _running(app, processes)]
-        if running:
+        apps = _apps(cask)
+        running = [app for app in apps if _running(app, processes)]
+        sudo = _needs_sudo(cask) or any(app in foreign for app in apps)
+        if running and sudo:
+            skipped = [
+                *skipped,
+                (token, f'{", ".join(running)} is running and its installer needs sudo; quit it first'),
+            ]
+        elif running:
             skipped = [*skipped, (token, f'{", ".join(running)} is running; quit it first')]
-        elif _needs_sudo(cask) and not terminal:
+        elif sudo and not terminal:
             skipped = [*skipped, (token, 'its installer needs sudo and there is no terminal to ask on')]
         else:
             upgrade = [*upgrade, token]
@@ -112,13 +127,21 @@ def _processes() -> list[str]:
     return done.stdout.splitlines()
 
 
+def _foreign(casks: Sequence[Mapping[str, Any]], root: Path = Path('/Applications')) -> frozenset[str]:
+    """Installed bundles of these casks that another user owns."""
+    names = {app for cask in casks for app in _apps(cask)}
+    me = Path.home().stat().st_uid  # the owner of the home folder is the user running this
+    return frozenset(name for name in names if (root / name).exists() and (root / name).stat().st_uid != me)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog='update.casks', description='Upgrade casks that are safe to replace.')
     parser.add_argument('--plan', action='store_true', help='print the plan and change nothing')
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format='%(message)s', stream=sys.stdout)
     try:
-        cask_plan = plan(_outdated(), _processes(), terminal=sys.stdin.isatty())
+        outdated = _outdated()
+        cask_plan = plan(outdated, _processes(), terminal=sys.stdin.isatty(), foreign=_foreign(outdated))
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError) as err:
         log.error('Could not read the outdated casks: %s', err)
         return 1
