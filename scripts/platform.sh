@@ -30,9 +30,13 @@ case "$1" in
     if [[ $platform == Darwin ]] && ! command -v coreutils >/dev/null; then
       cargo install coreutils --features macos
     fi
-    while read -r tool || [[ -n $tool ]]; do
-      [[ -z $tool ]] || uv tool install "$tool"
-    done < uv-tools.txt ;;
+    uv_tools=linux/uv-tools.txt
+    if [[ $platform == Darwin ]]; then uv_tools=macos/uv-tools.txt; fi
+    if [[ -f $uv_tools ]]; then
+      while read -r tool || [[ -n $tool ]]; do
+        [[ -z $tool ]] || uv tool install "$tool"
+      done < "$uv_tools"
+    fi ;;
   platform-list)
     if [[ $platform == Darwin ]]; then brew leaves; brew list --cask
     elif command -v dpkg-query >/dev/null; then dpkg-query -W

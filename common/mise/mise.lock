@@ -174,15 +174,6 @@ url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
-[[tools."npm:@agentclientprotocol/claude-agent-acp"]]
-version = "0.118.1"
-aube = { path = "locks/npm-agentclientprotocol-claude-agent-acp/0.118.1", digest = "sha256:372b7d15360d54d428f727052462e6c11894b0d2f44be11832aa8a59b4ce04af" }
-backend = "npm:@agentclientprotocol/claude-agent-acp"
-specifiers = ["0.118"]
-
-[tools."npm:@agentclientprotocol/claude-agent-acp".provenance]
-repository = "github.com/agentclientprotocol/claude-agent-acp"
-
 [[tools."npm:@bitwarden/cli"]]
 version = "2026.11.2"
 aube = { path = "locks/npm-bitwarden-cli/2026.11.2", digest = "sha256:2ae7faf011293c28b707209aa85f2b1eae9c4ea17c3f0bc061a38a23dcaaa783" }

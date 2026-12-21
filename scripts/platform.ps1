@@ -40,8 +40,10 @@ switch ($Task) {
         if (!(Get-Command coreutils -ErrorAction Ignore)) {
             mise exec -- cargo install coreutils --features windows
         }
-        foreach ($tool in Get-Content uv-tools.txt) {
-            if ($tool.Trim()) { mise exec -- uv tool install $tool }
+        if (Test-Path windows/uv-tools.txt) {
+            foreach ($tool in Get-Content windows/uv-tools.txt) {
+                if ($tool.Trim()) { mise exec -- uv tool install $tool }
+            }
         }
     }
     'platform-check' { scoop update; scoop status }

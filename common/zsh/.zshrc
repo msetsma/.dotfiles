@@ -160,6 +160,3 @@ if (( _zinit_available )); then
   zinit light zsh-users/zsh-syntax-highlighting # Highlight commands as you type.
 fi
 (( IS_MAC )) && export PATH="/opt/homebrew/sbin:$PATH"
-
-# opencode
-[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"

@@ -13,7 +13,6 @@ terraform = {version = "1.17", os = ["macos"]}
 "github:gastownhall/beads" = "1.4"
 "npm:corepack" = "0.37"
 "npm:@bitwarden/cli" = {version = "2026", os = ["windows"]}
-"npm:@agentclientprotocol/claude-agent-acp" = {version = "0.118", os = ["windows"]}
 "npm:@tobilu/qmd" = {version = "2", os = ["windows"]}
 
 [settings]
