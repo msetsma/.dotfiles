@@ -4,15 +4,7 @@ Part of the [migration plan](../migration-plan.md).
 
 ## Questions for the owner
 
-Answer these and they move to the settled list below.
-
-1. **Editor.** What replaces `nvim` as `EDITOR` and `VISUAL`? Recommended `code --wait`. Zed is the alternative on Windows. Blocks step 2.
-2. **Mac Homebrew tools.** Confirm or change the three lists in [mac-homebrew.md](mac-homebrew.md). Blocks step 6.
-3. **ghcup.** Do you still use Tidal for music? If yes, ghcup moves to mise. If no, ghcup and `~/.ghcup` go. Blocks step 6.
-4. **Unfinished gate change.** The Windows copy of `~/.dotfiles-agents` holds uncommitted work from 18 December 2026 that makes the Python gate pass a project's `requires-python` to ruff (two new files, three edited). Commit it or drop it? Blocks step 4.
-5. **`catalog/local.toml.bak-hq`.** A backup from 9 December in the same repo. Delete it? Blocks step 4.
-6. **Unpushed Mac vendor commits.** `notes-mcp` (2), `sharepoint-mcp` (3) and `teams-mcp` (3) have commits that exist only on the Mac. Push them? Blocks step 4.
-7. **ccusage.** Not in the mise registry. Try it through the npm backend, or remove it? Part of step 6.
+1. **Unfinished gate change.** The Windows copy of `~/.dotfiles-agents` holds uncommitted work from 18 December 2026. When the gate runs ruff with its own config file, ruff stops reading a project's `requires-python` and assumes its default Python version. The change reads `requires-python` from the nearest `pyproject.toml` and passes it to ruff. It adds `bin/pygate/target_version.py` and a test, and edits `bin/pygate/ruff.py`, `bin/python_gate.py` and the README. The full test suite passes with it (342 passed, 2 skipped). Recommended: commit it. Blocks step 4.
 
 ## Settled
 
@@ -33,3 +25,8 @@ Answer these and they move to the settled list below.
 - The Python gate stays for now.
 - Per-machine values: non-secret choices (which clients, which tags, tool paths) go in a committed file per machine, `mise.<name>.toml`, selected by `MISE_ENV` set once on each machine. Use short role names, not hostnames, because the repo is public. Secrets never go in a file: Keychain on the Mac, user environment variables on Windows. A gitignored `mise.local.toml` holds only private paths that should not be public, such as the notes vault location. A fresh machine then needs one variable and its secrets, nothing copied by hand. How `MISE_ENV` behaves for a GUI client started outside a shell is to be confirmed in step 9.
 - opencode is no longer used. Its client entry, its instruction file, its `python-clean.ts` plugin and every other opencode reference leave `~/.dotfiles-agents`. The rest of the Python gate stays.
+- The editor is `code --wait` on both machines.
+- The Mac Homebrew lists in [mac-homebrew.md](mac-homebrew.md) are confirmed. ccusage and ghcup are removed, with `~/.ghcup`. Tidal is not used.
+- `catalog/local.toml.bak-hq` in the Windows copy of `~/.dotfiles-agents` is deleted in step 4.
+- The eight unpushed commits in the Mac `vendor/` repos (`notes-mcp`, `sharepoint-mcp`, `teams-mcp`) are pushed in step 4.
+- `.gitignore` is trimmed in step 2 to what this repo can produce.

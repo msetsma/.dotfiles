@@ -70,8 +70,9 @@ Capture this before changing anything, and keep it out of Git:
 ### 2. Scrap Neovim on both machines
 
 - Repo: delete `common/nvim`, the mapping at `.dotter/global.toml:6`, `Brewfile:22-23`, the `scoop.json` entries (neovim, tree-sitter, luarocks, stylua, lua, lua51), the mise `lua` entry, `common/tmux/tmux.conf:227-228`, the entry at `windows/ssh/trust-links.ps1:12`, the Neovim helpers at `windows/wezterm/functions.lua:5-6` and `windows/wezterm/constants.lua:46`, and `neovim` in `scripts/platform.sh:21` and `linux/install-tools.sh`. Update the `AGENTS.md` and `README.md` mentions.
-- Replace the editor (question 1) in `common/zsh/.zshenv:1-2`, `windows/nushell/autoload/00-env.nu:6-7`, `windows/nushell/config.nu:7` (`buffer_editor`, which may need a list form for a command with arguments) and `windows/powershell/conf.d/00-env.ps1:4-5`.
+- Set the editor to `code --wait` in `common/zsh/.zshenv:1-2`, `windows/nushell/autoload/00-env.nu:6-7`, `windows/nushell/config.nu:7` (`buffer_editor`, which may need a list form for a command with arguments) and `windows/powershell/conf.d/00-env.ps1:4-5`.
 - Keep Scoop `make`. Step 9 still needs it.
+- Trim `.gitignore`. It is a generic template. Keep the macOS files, `.dotter/local.toml` and the Dotter caches (until Dotter goes), `.claude/`, `.agents/`, `.codex/`, the zsh completion dumps and `__pycache__/`. Add `mise.local.toml`. Drop the WezTerm, Starship, IDE, Node, virtualenv, `dist/`, `build/`, `target/`, Databricks and backup-file rules. The `wezterm-*.*` line carries an inline comment, which Git does not support, so it never matched anything. Check before and after that `git status --ignored` lists the same files.
 - Windows: uninstall those Scoop apps. Remove `~/.config/nvim` and `AppData\Local\nvim-data`. Remove the `neovim-node-host` wrapper in `%APPDATA%\npm`. Leave the npm, npx and vsce wrappers until their owner and users are known.
 - Mac: uninstall neovim, tree-sitter-cli, luajit, luv, unibilium, lpeg. Keep the `tree-sitter` library (semgrep uses it). Remove `~/.config/nvim`, `~/.local/share/nvim` (496 MB), `~/.local/state/nvim`, `~/.cache/nvim` and `/usr/local/bin/neovim-node-host` with its module.
 - Check: preview and doctor pass on both, and a search for `nvim` in the repo finds only this plan.
@@ -96,8 +97,8 @@ This comes before any blanket update, so the services that call Homebrew `uv` an
 
 **4.1 Prepare**
 
-- Windows: ask the owner whether to commit the unfinished gate change from 18 December or drop it. Delete `catalog/local.toml.bak-hq` once they confirm it is a leftover. Copy `catalog/local.toml` to a private folder outside the repo. Stash the working changes including untracked files, record the stash id, fast-forward, restore, resolve any README conflict, and run the gate tests to confirm the restored work.
-- Mac: for each `vendor/` repo with unpushed commits, ask whether to push them.
+- Windows: commit or drop the unfinished gate change from 18 December, per question 1 in the decisions. Delete `catalog/local.toml.bak-hq`. Copy `catalog/local.toml` to a private folder outside the repo. Stash the working changes including untracked files, record the stash id, fast-forward, restore, resolve any README conflict, and run the gate tests to confirm the restored work.
+- Mac: push the unpushed commits in `vendor/notes-mcp`, `vendor/sharepoint-mcp` and `vendor/teams-mcp`. Confirm each remote and branch first.
 - Edits are made on one machine and reach the other only through a commit the owner approves. Until then the second machine keeps its own copy of the change.
 
 **4.2 Point the catalog at mise**

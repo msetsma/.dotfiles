@@ -1,6 +1,6 @@
 # Mac Homebrew tools outside the Brewfile
 
-Part of the [migration plan](../migration-plan.md). This is a recommendation. It waits on question 2 in [decisions.md](decisions.md).
+Part of the [migration plan](../migration-plan.md). Confirmed by the owner on 21 December 2026.
 
 A read-only audit ran on the Mac on 21 December 2026. All 28 tools were installed on request. No other formula needs any of them. Shell history with dates covers only 11 May to 21 December 2026, so "no use found" is weak for anything installed before May.
 
@@ -14,7 +14,6 @@ A read-only audit ran on the Mac on 21 December 2026. All 28 tools were installe
 | cloudflared | No history. One demo script runs it | `aqua:cloudflare/cloudflared` |
 | d2 | No history. One README command in the agents repo | `aqua:d2lang/d2` |
 | llmfit | 3 uses, last in September | `github:AlexsJones/llmfit` |
-| ccusage | 3 uses in November | Not in the registry. See question 7 |
 
 pnpm (5 uses, last on 9 December) needs no move. Corepack in mise supplies it, so the Homebrew copy is removed.
 
@@ -36,10 +35,8 @@ pnpm (5 uses, last on 9 December) needs no move. Corepack in mise supplies it, s
 | wget | No use. Scripts that mention it are SSL test scripts |
 | zellij | 37 uses, none since 21 May. Its config is already archived |
 | pipx | No direct use. Move cookiecutter and litellm to uv tools first |
-
-## Waiting on an answer
-
-- **ghcup.** It manages `~/.ghcup` (GHC 9.10.3). The Neovim Tidal plugin, which is going, and `~/dev/music/Makefile` use it. See question 3.
+| ccusage | 3 uses in November. Not in the mise registry |
+| ghcup | Tidal is not used. Remove `~/.ghcup` with it, and check `~/dev/music/Makefile` no longer matters |
 
 ## LocalSend
 
