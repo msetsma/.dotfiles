@@ -1,3 +1,5 @@
+<p><img src="docs/icon.png" alt="Dotfiles icon" width="96" /></p>
+
 # Dotfiles
 
 [![License: MIT](https://img.shields.io/github/license/msetsma/.dotfiles)](LICENSE)
