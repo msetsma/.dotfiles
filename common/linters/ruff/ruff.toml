@@ -129,6 +129,11 @@ unfixable = [
 "**/test_*.py" = ["ANN", "ARG", "FBT", "PLC0415", "PT018", "S105", "S106", "S108", "S310", "S324", "S607", "SLF", "T20"]
 "conftest.py" = ["ANN", "ARG", "F401", "FBT", "PLC0415", "SLF"]
 
+# Scripts and CLI entry points: print() is their output; annotations optional.
+"**/scripts/**/*.py" = ["T20", "ANN"]
+"**/bin/**/*.py" = ["T20", "ANN"]
+"__main__.py" = ["T20"]
+
 [lint.isort]
 combine-as-imports = true
 lines-after-imports = 2
