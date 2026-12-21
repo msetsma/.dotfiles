@@ -28,9 +28,10 @@ switch ($Task) {
     }
     'extras' {
         $data = $env:MISE_DATA_DIR ?? "$env:LOCALAPPDATA\mise"
-        $shims = Join-Path $data 'shims'
-        $dirs = @($shims) + @(Get-ChildItem "$shims/../installs/python" -Directory |
-            Where-Object Name -Match '^3\.\d+$' | Sort-Object Name -Descending |
+        # Only mise's minor-version links (3.14 -> 3.14.x), which survive a patch upgrade.
+        # The shims folder is left out: through it uv records the patch-version folder.
+        $dirs = @(Get-ChildItem "$data/installs/python" -Directory |
+            Where-Object Name -Match '^3\.\d+$' | Sort-Object { [version]$_.Name } -Descending |
             Select-Object -ExpandProperty FullName)
         $env:UV_CONFIG_FILE = "$HOME\.config\uv\uv.toml"
         $env:UV_PYTHON_SEARCH_PATH = $dirs -join ';'

@@ -130,7 +130,7 @@ One commit per removal. Each removes the config, the manifest entries, the scrip
 
 ### 3. Fix the saved-path breakages
 
-First, on both machines, set `python-preference = "managed"` in `common/uv/uv.toml`. Today it is `system`, so every venv or uv tool built in this plan would attach to a mise version folder that the next upgrade deletes.
+First, on both machines, make uv record a Python path that survives a patch upgrade. `python-preference` stays `system`, so mise remains the one owner of Python. `UV_PYTHON_SEARCH_PATH` lists only mise's minor-version links (`installs/python/3.14`), newest first, and never the shims folder, because through a shim uv records the patch-version folder. Windows sets it in the `extras` task, macOS and Linux in `common/zsh/.zshenv`.
 
 | Problem | Fix | Check |
 |---|---|---|
