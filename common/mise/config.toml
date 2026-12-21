@@ -1,22 +1,26 @@
+# Each tool is pinned to a release line. `mise upgrade` only moves within a line,
+# and mise.lock (committed) records the exact versions so every machine matches.
+# Moving to a new line (Python 3.15, Node 28, ...) is a deliberate edit here.
 [tools]
-python = [{version = "3.14", os = ["macos"]}, {version = "latest", os = ["windows", "linux"]}]
-go = [{version = "1.26", os = ["macos"]}, {version = "latest", os = ["windows", "linux"]}]
-node = "lts"
+python = "3.14"
+go = "1.26"
+node = "26"
 rust = "stable"
-bun = "latest"
+bun = "1"
 lua = {version = "5.1", os = ["linux", "macos"]}
-uv = "latest"
-ruff = "latest"
-herdr = "latest"
-terraform = {version = "latest", os = ["macos"]}
-"github:gastownhall/beads" = "1.4.0"
-"npm:corepack" = "latest"
-"npm:@bitwarden/cli" = {version = "latest", os = ["windows"]}
-"npm:@agentclientprotocol/claude-agent-acp" = {version = "latest", os = ["windows"]}
-"npm:@tobilu/qmd" = {version = "latest", os = ["windows"]}
+uv = "0.14"
+ruff = "0.17"
+herdr = "0.9"
+terraform = {version = "1.17", os = ["macos"]}
+"github:gastownhall/beads" = "1.4"
+"npm:corepack" = "0.37"
+"npm:@bitwarden/cli" = {version = "2026", os = ["windows"]}
+"npm:@agentclientprotocol/claude-agent-acp" = {version = "0.118", os = ["windows"]}
+"npm:@tobilu/qmd" = {version = "2", os = ["windows"]}
 
 [settings]
 idiomatic_version_file_enable_tools = ["python", "node"]
+lockfile = true
 
 [settings.self_update]
 auto = false
