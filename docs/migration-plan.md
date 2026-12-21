@@ -219,7 +219,3 @@ Build the mise version beside the Python engine, prove each kind on fixtures, cu
 - `.dotter/mitch-pc.toml` hardcodes a Firefox profile folder that is random per install.
 - Mac: document the Keychain item names `.secrets.zsh` reads, put the AeroSpace watchdog in the repo or drop it, and resolve the seven taps outside the Brewfile.
 - Verify a fresh setup on a clean account or machine, not on one that already works.
-
-## Unrelated, do not mix in
-
-The interrupted Beads task in `C:/Users/2015m/.t3/worktrees/duckyPad-Configurator/beads-workflow-checks` (issue dpc-zte) is separate. Its details are in the earlier T3 scratch handoff. Never run `bd reclaim`.
