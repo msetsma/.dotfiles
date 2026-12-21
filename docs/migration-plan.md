@@ -91,6 +91,16 @@ One commit per removal. Each removes the config, the manifest entries, the scrip
 - Mac: stop the Herdr server, then remove the mise install, `~/.local/bin/herdr` and `~/.config/herdr` (sessions, sockets, logs).
 - Keep the Herdr entries in the agents `catalog/retired.toml` until its hooks are confirmed gone.
 
+**tmux.** Not used on any machine.
+
+- Repo: `common/tmux/`, its mapping, the `Brewfile` line, `common/zsh/integrations/tmux/`, the tmux branches in `common/zsh` (`.zshrc`, `keybindings.zsh`, the `rld` and `work-tree` functions, the `clip-widget` and `zle-helper-widget` widgets), the tmux branches in `windows/nushell/autoload/30-worktree.nu` and `windows/powershell/conf.d/40-worktree.ps1`, and `tmux` in `scripts/platform.sh` and `linux/install-tools.sh`. Read each branch first. The worktree commands must still work without tmux.
+- Mac: uninstall tmux after confirming no tmux server is running, and remove `~/.tmux.conf`.
+
+**zoxide** (Windows).
+
+- Repo: the `scoop.json` entry, its init in `windows/nushell/env.nu` and `windows/powershell/conf.d/10-init.ps1`, its keybinds in `windows/nushell/autoload/60-keybinds.nu` and `windows/powershell/conf.d/70-keybinds.ps1`, and its name in the `rld` regeneration lists.
+- Machine: uninstall it and delete its cached init files.
+
 **Moshi and the SSH server** (Windows).
 
 - Repo: the README section and diagram, `docs/ssh-mosh-setup-guide.md`, `common/zsh/functions/public/moshi`, the `MOSHI_CLIENT` lines in `common/tmux/tmux.conf`, all of `windows/ssh/`, the sshd comment in `.dotter/global.toml`.
@@ -201,7 +211,7 @@ Then move one tool at a time, per rule 5.
 
 Way back: reinstall either shell from PowerShell 5.1 with its original installer.
 
-**Prompt tools.** After moving Starship, zoxide, carapace or vivid, regenerate the init caches (`rld --regen`, `rld -Regen`), confirm they hold no Scoop or version-folder path, and check the prompt in a fresh shell. On the Mac, check what path Starship writes into the prompt when it runs through a shim. Measure shell start time before and after.
+**Prompt tools.** After moving Starship, carapace or vivid, regenerate the init caches (`rld --regen`, `rld -Regen`), confirm they hold no Scoop or version-folder path, and check the prompt in a fresh shell. On the Mac, check what path Starship writes into the prompt when it runs through a shim. Measure shell start time before and after.
 
 **mise on the Mac.** All 57 shims are links to `/opt/homebrew/bin/mise`. Install standalone mise, run `mise reshim --force`, and confirm with `readlink` that the shims point at the new binary. Re-run the service checks. Only then remove mise from the `Brewfile`, `README.md` and Homebrew. Way back: `brew install mise` and reshim.
 

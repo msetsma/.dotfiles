@@ -24,6 +24,7 @@ None open. The gaps in the [ownership checklist](checklist.md) each need an answ
 - Neovim. Its config stays in Git history. The editor is `code --wait`.
 - Herdr. The sessions inside the Mac's Herdr server are stale and can be ended.
 - opencode, including its `python-clean.ts` plugin.
+- tmux, on every machine including Linux.
 - Old Rust toolchains. au05-companion moves to stable.
 
 **Removed on Windows**
@@ -31,6 +32,7 @@ None open. The gaps in the [ownership checklist](checklist.md) each need an answ
 - WSL2: the `Ubuntu` distro holds nothing to keep. The WSL feature stays on for Docker Desktop.
 - Moshi and the SSH server. The SSH client, `ssh-agent` and keys stay.
 - Scoop gcc and cmake.
+- zoxide.
 
 **Removed on the Mac**
 

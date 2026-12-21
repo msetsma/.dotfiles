@@ -52,10 +52,10 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | PowerShell 7 | ☐ **mise** ← standalone installer | |
 | zsh | | ☐ Manual (ships with macOS) |
 | Starship | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| zoxide | ☐ **mise** ← Scoop | |
-| carapace | ☐ **mise** ← Scoop | |
-| vivid | ☐ **mise** ← Scoop | |
-| tmux | | ☐ **mise** ← Homebrew |
+| zoxide | ✗ removed | |
+| carapace (tab completion for commands) | ☐ **mise** ← Scoop | |
+| vivid (file colours for listings) | ☐ **mise** ← Scoop | |
+| tmux | | ✗ removed |
 
 ## Command-line tools
 
@@ -158,6 +158,8 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 |---|---|---|
 | Neovim and helpers (tree-sitter, luarocks, stylua, lua) | ☐ gone | ☐ gone |
 | Herdr, with its config and session data | ☐ gone | ☐ gone |
+| tmux and its config | | ☐ gone |
+| zoxide and its keybinds | ☐ gone | |
 | opencode leftovers | ☐ gone | ☐ gone |
 | Moshi, its logon entry and folders | ☐ gone | |
 | OpenSSH server, both firewall rules, the default-shell registry value | ☐ gone | |
@@ -235,7 +237,7 @@ Nobody has looked at these. They are listed so they are not mistaken for covered
 | The full list of installed programs on Windows | Only Scoop, mise, Cargo, npm and uv were walked. Anything from a plain installer is missing from this table, for example browsers, Tailscale and Portmaster |
 | The Mac App Store and apps dragged into `/Applications` | Only Homebrew casks and the few apps the reviewer noticed are listed |
 | Which Git the Mac uses | Apple's, Homebrew's or another. It decides who updates it |
-| zoxide, carapace and vivid on the Mac | They are in the Windows manifest. Nobody checked whether the Mac has them |
+| carapace and vivid on the Mac | They are in the Windows manifest. Nobody checked whether the Mac has them |
 | Tailscale on either machine | Moshi used it. With Moshi and the SSH server gone it may have no purpose |
 | Native Linux | It stays a supported target but has no inventory and no test machine |
 | VS Code extensions, browser extensions, Claude plugins | No manager and no list |
