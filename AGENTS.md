@@ -45,4 +45,5 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 
 ```sh
 uv run --with pytest --with ruamel.yaml pytest common/glance
+uv run --with pytest pytest scripts/update
 ```
