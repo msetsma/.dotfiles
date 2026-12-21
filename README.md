@@ -61,7 +61,7 @@ mise run doctor
 
 Review the repository before trusting it. Dotter picks `.dotter/<hostname>.toml` unless `.dotter/local.toml` exists. Configure the host before previewing. For WSL use the shared Windows checkout and run `mise run wsl-config` first if you want to copy wsl.conf and set the hostname to mitch-wsl. WSL has its own Dotter cache.
 
-Setup installs Dotter, installs platform packages, deploys the links, then installs the newly linked global tools and extras. It may request system permissions and change your login shell on Linux. On Windows run `windows/ssh/trust-links.ps1` as administrator after new links or Scoop updates if you use SSH. Open a fresh terminal afterward.
+Setup installs Dotter, installs platform packages, deploys the links, then installs the newly linked global tools and extras. It may request system permissions and change your login shell on Linux. Open a fresh terminal afterward.
 
 ## Common tasks
 
@@ -109,19 +109,6 @@ The shell command `update` checks first and asks before applying updates. Manage
 ### Windows-only (GUI layer)
 
 [WezTerm](https://github.com/wez/wezterm) | [Firefox](https://www.firefox.com/) + [Betterfox](https://github.com/yokoffing/Betterfox) | [komorebi](https://github.com/LGUG2Z/komorebi) | [whkd](https://github.com/LGUG2Z/whkd) | [yasb](https://github.com/amnweb/yasb) | [Scoop](https://scoop.sh/)
-
----
-
-## Moshi (remote coding from iPhone)
-
-```mermaid
-flowchart LR
-    A[iPhone] -->|SSH / Tailscale| B[Windows sshd] --> C[nushell] --> D[herdr] --> E[Claude Code]
-```
-
-Push notifications come from native `moshi-hook` (experimental on Windows, Herdr only).
-
-Setup: [docs/ssh-mosh-setup-guide.md](docs/ssh-mosh-setup-guide.md)
 
 ---
 

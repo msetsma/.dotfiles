@@ -1,15 +1,10 @@
 # General tools: copy, ltcopy, archive, rld, update, ruff helpers, emoji2ascii.
 
 # .SYNOPSIS
-# Copy piped input to the clipboard (OSC 52 over SSH, so it reaches the client)
+# Copy piped input to the clipboard
 function copy {
     $text = ($input | Out-String).TrimEnd("`r", "`n")
-    if ($env:SSH_CONNECTION) {
-        $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($text))
-        [Console]::Write("`e]52;c;$b64`a")
-    } else {
-        Set-Clipboard -Value $text
-    }
+    Set-Clipboard -Value $text
 }
 
 # .SYNOPSIS

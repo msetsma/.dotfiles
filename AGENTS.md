@@ -38,7 +38,6 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 
 - **Linux vs WSL2:** `scripts/platform.sh` checks `/proc/version`; dotter packages are `linux` (shared) plus `linux-desktop` (native only).
 - **Ghostty:** `common/ghostty/config` is the shared base; it includes `platform` from `macos/ghostty/` or `linux/ghostty/`.
-- **SSH and links (Windows):** sshd sessions run with RedirectionGuard and won't follow symlinks or junctions created unelevated ("untrusted mount point"), which breaks scoop `current` paths over Moshi. Run `windows/ssh/trust-links.ps1` after `mise run deploy` adds links or `scoop update`.
 - **PowerShell 7:** `windows/powershell/profile.ps1` deploys as a copy to `~/Documents/PowerShell/profile.ps1` and dot-sources `~/.config/powershell/conf.d/*.ps1` in name order. It returns early under `-NonInteractive` so agents and scripts keep stock `cat`/`ls`. Tool init is cached in `~/.cache/powershell`; run `rld -Regen` after upgrading starship/carapace/vivid. Test with `pwsh -NoLogo -Command '. $PROFILE.CurrentUserAllHosts; ...'`.
 
 ## Tests

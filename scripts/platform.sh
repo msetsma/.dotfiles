@@ -18,7 +18,7 @@ packages() {
     Darwin) brew bundle install --no-upgrade --file="$PWD/Brewfile" ;;
     WSL)
       sudo apt-get update
-      sudo apt-get install -y zsh fzf ripgrep fd-find bat cmake curl git build-essential pkg-config libssl-dev fastfetch mosh
+      sudo apt-get install -y zsh fzf ripgrep fd-find bat cmake curl git build-essential pkg-config libssl-dev fastfetch
       if apt-cache show wslu >/dev/null 2>&1; then sudo apt-get install -y wslu; fi ;;
     Linux) bash linux/install-tools.sh packages ;;
     *) exit 2 ;;
