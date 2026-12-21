@@ -16,8 +16,6 @@
 # "common/zellij" = "~/.config/zellij"
 
 [windows.files]
-# herdr-radar writes OS-specific blocks (cmd vs sh) into config.toml, so Windows gets its own copy
-"windows/herdr" = "~/.config/herdr"
 "windows/startup/startup.vbs" = "C:\\Users\\2015m\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\startup.vbs"
 "windows/komorebi" = "~/.config/komorebi"
 "windows/whkdrc/whkdrc" = "~/.config/whkdrc"
@@ -41,7 +39,6 @@
 "windows/powershell/conf.d" = "~/.config/powershell/conf.d"
 
 [mac.files]
-"common/herdr" = "~/.config/herdr"
 "common/bottom" = "~/Library/Application Support/bottom"
 "macos/aerospace" = "~/.config/aerospace"
 "common/ghostty/config" = { target = "~/.config/ghostty/config", type = "template" }
@@ -54,7 +51,6 @@
 
 # Shared by WSL2 and native Linux
 [linux.files]
-"common/herdr" = "~/.config/herdr"
 "common/bottom" = "~/.config/bottom"
 "windows/wsl/.hushlogin" = "~/.hushlogin"
 

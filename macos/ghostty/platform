@@ -17,5 +17,5 @@ keybind = cmd+shift+c=text:clip_last_output\n
 # Replaces Ghostty's undo of closed tabs/splits; Cmd+Shift+T still does that.
 keybind = super+z=text:\x1f
 # Default redo is performable: with nothing to redo, Cmd+Shift+Z falls through
-# and Claude Code (kitty protocol via herdr) inserts a literal "Z". Always consume it.
+# and Claude Code inserts a literal "Z". Always consume it.
 keybind = super+shift+z=redo

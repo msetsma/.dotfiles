@@ -4,7 +4,6 @@
   collapse-after: 5
   repositories:
     - anthropics/claude-code
-    - herdrdev/herdr
     - LGUG2Z/komorebi
     - nushell/nushell
     - starship/starship

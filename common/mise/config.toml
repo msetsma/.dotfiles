@@ -9,7 +9,6 @@ rust = "stable"
 bun = "1"
 uv = "0.14"
 ruff = "0.17"
-herdr = "0.9"
 terraform = {version = "1.17", os = ["macos"]}
 "github:gastownhall/beads" = "1.4"
 "npm:corepack" = "0.37"
