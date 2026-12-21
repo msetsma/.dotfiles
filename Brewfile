@@ -7,16 +7,6 @@ cask "aerospace"
 # Terminal
 cask "ghostty"
 
-# Shell
-brew "starship"
-brew "fzf"
-brew "ripgrep"
-brew "fd"
-brew "bat"
-brew "eza"
-brew "bottom"
-brew "fastfetch"
-
 # Dev Tools
 brew "gh"
 brew "lazygit"

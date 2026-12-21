@@ -128,7 +128,16 @@ export FZF_CTRL_T_OPTS="
 # ─────────────────────────────────────────────────────────────
 # 9. Prompt & runtime managers
 # ─────────────────────────────────────────────────────────────
-(( $+commands[starship] )) && eval "$(starship init zsh)"
+# starship writes its own resolved path into the init script. Through a mise shim that
+# is a version folder, which an upgrade removes, so call it by name and let PATH decide.
+if (( $+commands[starship] )); then
+  _starship_init=$(starship init zsh --print-full-init)
+  if [[ $_starship_init =~ 'PROMPT2="\$\(([^ ]+) prompt' ]]; then
+    _starship_init=${_starship_init//$match[1]/starship}
+  fi
+  eval "$_starship_init"
+  unset _starship_init
+fi
 # Full activation only on a terminal. GUI apps (T3 Code, Claude desktop) snapshot
 # PATH from `zsh -ilc` without one, so they get only the stable shims folder.
 if (( $+commands[mise] )); then

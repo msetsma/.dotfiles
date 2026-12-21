@@ -20,16 +20,16 @@ terraform = {version = "1.17", os = ["macos"]}
 
 # Command-line tools. Each entry is scoped to the machines that have the tool;
 # widen `os` when another machine moves it to mise.
-"aqua:starship/starship" = {version = "latest", os = ["windows"]}
+"aqua:starship/starship" = {version = "latest", os = ["windows", "macos"]}
 "aqua:carapace-sh/carapace-bin" = {version = "latest", os = ["windows"]}
 "aqua:sharkdp/vivid" = {version = "latest", os = ["windows"]}
-"aqua:sharkdp/bat" = {version = "latest", os = ["windows"]}
-"vfox:jdx/vfox-eza" = {version = "latest", os = ["windows"]}
-"aqua:sharkdp/fd" = {version = "latest", os = ["windows"]}
-"aqua:junegunn/fzf" = {version = "latest", os = ["windows"]}
-"aqua:BurntSushi/ripgrep" = {version = "latest", os = ["windows"]}
-"aqua:fastfetch-cli/fastfetch" = {version = "latest", os = ["windows"]}
-"aqua:ClementTsang/bottom" = {version = "latest", os = ["windows"]}
+"aqua:sharkdp/bat" = {version = "latest", os = ["windows", "macos"]}
+"vfox:jdx/vfox-eza" = {version = "latest", os = ["windows", "macos"]}
+"aqua:sharkdp/fd" = {version = "latest", os = ["windows", "macos"]}
+"aqua:junegunn/fzf" = {version = "latest", os = ["windows", "macos"]}
+"aqua:BurntSushi/ripgrep" = {version = "latest", os = ["windows", "macos"]}
+"aqua:fastfetch-cli/fastfetch" = {version = "latest", os = ["windows", "macos"]}
+"aqua:ClementTsang/bottom" = {version = "latest", os = ["windows", "macos"]}
 "aqua:cli/cli" = {version = "latest", os = ["windows"]}
 "aqua:jesseduffield/lazygit" = {version = "latest", os = ["windows"]}
 "aqua:jesseduffield/lazydocker" = {version = "latest", os = ["windows"]}
