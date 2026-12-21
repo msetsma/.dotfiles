@@ -4,23 +4,25 @@ Step 5 of the [migration plan](../migration-plan.md). Run on Windows on 2026-12-
 
 ## Result
 
-Windows passes every gate item. The Mac and a Linux fixture are not run yet, so the gate is not met. Dotter stays until they pass.
+Windows passes every gate item. The Mac, run on 2026-12-21 in a scratch clone and scratch homes, passes all but one: `apply` will not adopt `~/.config/mise` without `--force`. A Linux fixture is not run yet, so the gate is not met. Dotter stays until it passes.
 
 mise 2026.12.11 needs no experimental flag. Windows needs `dotfiles.windows_symlinks = true`, or `symlink-each` silently copies files.
 
 | Gate item | Windows | Mac | Linux |
 |---|---|---|---|
-| Targets, file type and link target match Dotter (81 of 81) | pass | open | open |
-| Rendered templates byte identical | pass | open | open |
-| `apply` adopts Dotter's links without `--force`, and can be undone | pass | open | open |
-| Source edit, new file, deleted source, second apply | pass | open | open |
+| Targets, file type and link target match Dotter (81 of 81 on Windows, 75 of 75 on the Mac) | pass | pass | open |
+| Rendered templates byte identical | pass | pass | open |
+| `apply` adopts Dotter's links without `--force`, and can be undone | pass | fail for `~/.config/mise`, the other 18 entries pass; undo passes | open |
+| Source edit, new file, deleted source, second apply | pass | pass | open |
 | Real symlinks without elevation | pass | n/a | n/a |
 | Host-specific Firefox mapping | pass | n/a | n/a |
-| `linux` and `linux-desktop` split | n/a | n/a | written, not run |
-| New lock folder lands in the repo | pass with a folder link | open | open |
+| `linux` and `linux-desktop` split | n/a | n/a | written; emulated on the Mac, 49 of 49 match; not run on Linux |
+| New lock folder lands in the repo | pass with a folder link | pass with a folder link | open |
 
 ## Findings that shape the migration
 
+- **Mac adoption.** Dotter made `~/.config/mise` a real folder holding its 8 file links, so `apply` refuses the folder link without `--force`. Nothing else lives there: delete those 8 links, then `apply` adopts everything. `unapply` also removes the links Dotter made, and `dotter deploy` puts all 75 back with identical renders.
+- **Mac scratch runs.** `dot status` and `apply --dry-run` print targets as `~`. With `HOME` set to a scratch folder, every entry reports `missing` there, which proves no target is in the real home.
 - **Lock tree.** Per-file links lose a new lock folder, with Dotter and with mise. `~/.config/mise` must be one folder link (`mode = "symlink"`, a junction on Windows). Everything mise writes there then lands in `common/mise`, so the repo needs ignore rules for files such as `config.local.toml`.
 - **Host file.** mise has no file per hostname. Use `-E <host>` in the tasks. `.miserc.local.toml` is ignored under `mise -C`.
 - **Templates.** Each of the four themed files loads the palette itself with a first line of `{%- set theme = read_toml(path="common/theme/catppuccin-mocha.toml")["common"]["variables"]["theme"] -%}`. Only `mode = "template"` entries are rendered, which ends the Glance `{{ }}` gotcha.
@@ -152,4 +154,4 @@ Host file `mise.mitch-pc.toml`, replacing `.dotter/mitch-pc.toml`:
 
 ## Not tested
 
-A real `mise upgrade` writing the lock, symlinks with Developer Mode off, and everything on the Mac and Linux.
+A real `mise upgrade` writing the lock, symlinks with Developer Mode off, and a real Linux machine. The Linux run on the Mac rewrote `os = "linux"` to `macos` in a copy of the draft, so it proves the mapping and the `desktop` profile, not Linux itself.
