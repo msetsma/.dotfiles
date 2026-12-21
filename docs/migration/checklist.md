@@ -204,7 +204,7 @@ Each must be loaded and answer a real request.
 | ☑ com.msetsma.personal-agent.watch | mise `uv` |
 | ☑ com.msetsma.entra-cache-refresh | uv tool `entra`, Homebrew `az` |
 | ☑ com.specparser.phoenix | mise `uvx`, uv-managed Python 3.12 |
-| ☐ com.email-mcp.fts | uv tool Python |
+| ☑ com.email-mcp.fts | uv tool Python |
 
 ## Agent clients, from `~/.dotfiles-agents`
 
@@ -223,7 +223,7 @@ Each must be loaded and answer a real request.
 | `~/.config/git/ignore` holds the base ignore and `core.excludesfile` is unset | ☐ | ☑ |
 | A fresh shell starts without errors | ☐ PowerShell | ☑ zsh |
 | A second setup run installs nothing | ☐ | ☐ |
-| `update` run twice in a row changes nothing the second time | ☐ | ☐ |
+| `update` run twice in a row changes nothing the second time | ☐ | ☑ |
 
 ## Gaps: installed but not yet given an owner
 
