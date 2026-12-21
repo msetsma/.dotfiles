@@ -84,7 +84,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | coreutils | ☑ **mise** (`cargo:`) | ☐ Cargo (new, not installed yet). mise's cargo backend cannot set `features = "macos"` per OS, and aqua ships about 100 shims that shadow system commands |
 | cmake | ✗ removed | ☑ **mise** (`aqua:Kitware/CMake`) |
 | gcc | ✗ removed | |
-| make | ☐ Scoop until step 9, then ✗ removed | |
+| make | ✗ removed | |
 | 7zip | ☐ Scoop, try mise | |
 | nmap | ☐ Scoop | |
 | wget, wget2 | ☐ Scoop | (was not installed) |

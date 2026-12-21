@@ -55,10 +55,6 @@
       "Source": "extras"
     },
     {
-      "Name": "make",
-      "Source": "main"
-    },
-    {
       "Name": "nmap",
       "Source": "main"
     },

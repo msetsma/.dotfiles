@@ -33,7 +33,6 @@ import json
 import re
 import sys
 from collections.abc import Callable
-from pathlib import Path
 
 from update.model import Check, Command, CommandResult, Machine, Manager
 
@@ -134,31 +133,17 @@ def _uv_tools(machine: Machine) -> Manager:
     )
 
 
-def _git_bash(machine: Machine) -> str | None:
-    """Git Bash on Windows. A bare `bash` there can be the WSL launcher in System32."""
-    git = machine.which('git')
-    roots = list(Path(git).parents[:3]) if git else []
-    roots.append(machine.home / 'scoop' / 'apps' / 'git' / 'current')
-    for root in roots:
-        # bin/bash.exe sets up the MSYS PATH; usr/bin/bash.exe alone has no coreutils on it.
-        candidate = root / 'bin' / 'bash.exe'
-        if candidate.is_file() and (root / 'usr' / 'bin' / 'bash.exe').is_file():
-            return str(candidate)
-    return None
-
-
 def _agents(machine: Machine) -> Manager:
-    script = machine.agents_repo / 'bin' / 'agent-update'
-    bash = _git_bash(machine) if machine.platform == 'windows' else machine.which('bash')
-    if not script.is_file():
-        return Manager(name='agents', missing=f'{script} not found')
-    if bash is None:
-        return Manager(name='agents', missing='bash not found')
-    report = Command((bash, 'bin/agent-update'), cwd=machine.agents_repo)
+    config = machine.agents_repo / 'mise.toml'
+    if not config.is_file():
+        return Manager(name='agents', missing=f'{config} not found')
+    if machine.which('mise') is None:
+        return Manager(name='agents', missing='mise not on PATH')
+    report = Command(('mise', 'run', 'outdated'), cwd=machine.agents_repo)
     return Manager(
         name='agents',
         checks=(Check(report, _matches(r'to apply')),),
-        apply=(Command((bash, 'bin/agent-update', '--apply'), cwd=machine.agents_repo),),
+        apply=(Command(('mise', 'run', 'update'), cwd=machine.agents_repo),),
     )
 
 
