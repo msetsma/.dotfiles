@@ -101,6 +101,14 @@ One commit per removal. Each removes the config, the manifest entries, the scrip
 - Repo: the `scoop.json` entry, its init in `windows/nushell/env.nu` and `windows/powershell/conf.d/10-init.ps1`, its keybinds in `windows/nushell/autoload/60-keybinds.nu` and `windows/powershell/conf.d/70-keybinds.ps1`, and its name in the `rld` regeneration lists.
 - Machine: uninstall it and delete its cached init files.
 
+**Nushell** (Windows). PowerShell 7 becomes the only shell.
+
+- Repo: `windows/nushell/`, its mapping, the `scoop.json` entry, the default shell and launch menu in `windows/wezterm` (switch to `pwsh`), and the Nushell notes in `AGENTS.md` and the README.
+- Machine: uninstall it, remove `~/.config/nushell` and `%APPDATA%\nushell`.
+- Check: WezTerm opens PowerShell 7 with the profile loaded.
+
+**Small removals.** Windows: yazi, AutoHotkey, graphviz, sccache, claude-agent-acp (mise), the uv tool entra-mcp and its line in `uv-tools.txt` for Windows, the npm wrappers and modules in `%APPDATA%\npm`, the VS 2019 build tools and then Chocolatey. Check what starts AutoHotkey first (`windows/startup`, komorebi, whkd). Mac: cloudflared, imagemagick, ghostscript, gh-insights, and the `local.aerospace-watch` job with its script in `~/.cache`.
+
 **Moshi and the SSH server** (Windows).
 
 - Repo: the README section and diagram, `docs/ssh-mosh-setup-guide.md`, `common/zsh/functions/public/moshi`, the `MOSHI_CLIENT` lines in `common/tmux/tmux.conf`, all of `windows/ssh/`, the sshd comment in `.dotter/global.toml`.
@@ -162,7 +170,7 @@ This comes before any blanket update, so the services that call Homebrew `uv` an
 
 - qmd on the Mac: set its mise entry to `os = ["windows", "macos"]`, remove the npm global copy, point the two `local.qmd.*` jobs at the shim, and put those plists in a repo.
 - Entra on the Mac has four parts: the `vendor/entra-mcp` checkout, the editable uv tool that provides `entra` and `entra-mcp`, the MCP registration and the daily refresh job. Give each one owner and verify both commands.
-- Entra on Windows is only a plain uv tool that provides `entra-mcp`. Leave it as it is.
+- Entra is not wanted on Windows. Its uv tool is removed in step 2.
 
 **4.4 Remove Homebrew uv and Node from the Mac.**
 
@@ -202,25 +210,27 @@ Then move one tool at a time, per rule 5.
 
 **Windows shells.** The repo's own tasks need `pwsh`, so order matters.
 
-1. From Windows PowerShell 5.1, confirm standalone mise runs with no PowerShell 7 or Nushell on PATH.
-2. Install Nushell and PowerShell 7 through mise.
-3. Repoint everything that launches a shell at the shims: `windows/wezterm/functions.lua:32` and the launch menu in `wezterm.lua`, the Windows Terminal profiles, and the user PATH order so the shim wins.
+1. From Windows PowerShell 5.1, confirm standalone mise runs with no PowerShell 7 on PATH.
+2. Install PowerShell 7 through mise.
+3. Repoint everything that launches a shell at the shims: `windows/wezterm/functions.lua:32` and the launch menu in `wezterm.lua`, the Windows Terminal profiles, and the user PATH order so the shim wins. WezTerm already launches `pwsh` after step 2.
 4. Restart T3 Code and Claude Code. Confirm a new T3 terminal, a new agent command and a Claude hook each run the mise `pwsh`.
 5. Run `mise run preview` and `mise run doctor` from the mise `pwsh`.
-6. Only then uninstall Scoop Nushell and standalone PowerShell 7. Recheck step 4.
+6. Only then uninstall standalone PowerShell 7. Recheck step 4.
 
-Way back: reinstall either shell from PowerShell 5.1 with its original installer.
+Way back: reinstall PowerShell 7 from PowerShell 5.1 with its original installer.
 
-**Prompt tools.** After moving Starship, carapace or vivid, regenerate the init caches (`rld --regen`, `rld -Regen`), confirm they hold no Scoop or version-folder path, and check the prompt in a fresh shell. On the Mac, check what path Starship writes into the prompt when it runs through a shim. Measure shell start time before and after.
+**Additions the owner asked for.** Windows: lazydocker and git-lfs through mise, Hack Nerd Font through Scoop, plain Fira Code into the manifest. Mac: shellcheck, golangci-lint and coreutils through mise. Scope each mise entry to its machine with `os`.
+
+**Prompt tools.** After moving Starship, carapace or vivid, regenerate the init caches (`rld -Regen`), confirm they hold no Scoop or version-folder path, and check the prompt in a fresh shell. On the Mac, check what path Starship writes into the prompt when it runs through a shim. Measure shell start time before and after.
 
 **mise on the Mac.** All 57 shims are links to `/opt/homebrew/bin/mise`. Install standalone mise, run `mise reshim --force`, and confirm with `readlink` that the shims point at the new binary. Re-run the service checks. Only then remove mise from the `Brewfile`, `README.md` and Homebrew. Way back: `brew install mise` and reshim.
 
 **Mac cleanup.**
 
 - Before removing gopass, confirm nothing else needs `gpg`, for example Git commit signing. gnupg leaves with gopass.
-- Move cookiecutter to a uv tool after removing the pipx copy, because uv will not overwrite the existing link. Then remove pipx and litellm.
+- Remove pipx with cookiecutter and litellm.
 - Declare every uv tool in `uv-tools.txt` per machine. Today it lists only `entra-mcp`.
-- Stop `scripts/platform.sh` installing Cargo coreutils on the Mac, which never had it.
+- coreutils on the Mac comes from mise. Remove the Cargo install of it from `scripts/platform.sh`.
 - Clear the hiddenbar and vscodium receipts. Adopt Ghostty into Homebrew. Remove Homebrew pnpm and yarn, the uv tool `ruff`, the SwiftBar and SketchyBar leftovers, and the dead `~/.zprofile` and `~/.zshrc` in the home folder.
 - Remove `core.excludesfile` from `~/.gitconfig` and the old `~/.gitignore_global`, or Git never reads the deployed base ignore.
 - azure-cli stays in Homebrew with its `python@3.13`.
@@ -261,7 +271,7 @@ Remove opencode, add a per-kind switch to the old engine, build the mise version
 ### 10. Fresh-machine gaps and README
 
 - Rewrite the README around the ownership rule.
-- Windows prerequisites with exact commands, run from Windows PowerShell 5.1: Git, MSVC tools, Scoop, standalone mise, the user variables (`GITHUB_TOKEN`, `GITHUB_TOKEN_WORK`, `XDG_CONFIG_HOME`) and symlink permission. mise then installs PowerShell 7 and Nushell.
+- Windows prerequisites with exact commands, run from Windows PowerShell 5.1: Git, MSVC tools, Scoop, standalone mise, the user variables (`GITHUB_TOKEN`, `GITHUB_TOKEN_WORK`, `XDG_CONFIG_HOME`) and symlink permission. mise then installs PowerShell 7.
 - `.dotter/mitch-pc.toml` hardcodes a Firefox profile folder that is random per install.
 - Mac: document the Keychain item names `.secrets.zsh` reads, put the AeroSpace watchdog in the repo or drop it, resolve the taps outside the Brewfile, and decide whether the Mac Glance mappings stay with no Glance binary.
 - Run the full bootstrap twice on a clean Windows account, a clean Mac account and a native Linux fixture.

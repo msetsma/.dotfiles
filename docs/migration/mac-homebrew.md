@@ -11,19 +11,16 @@ Two read-only audits ran on the Mac on 21 December 2026. `brew leaves` returns 5
 | databricks | 30 uses, last on 2 December. `db` alias, MCP server, work Makefile and CI | `aqua:databricks/cli` |
 | jq | 3 uses. A work Makefile, two scripts and CI files | `aqua:jqlang/jq` |
 | azure-functions-core-tools@4 | No history. Two work Makefiles run `func start` | `vfox:jdx/vfox-azure-functions-core-tools` |
-| cloudflared | No history. One demo script runs it | `aqua:cloudflare/cloudflared` |
 | d2 | No history. One README command in the agents repo | `aqua:d2lang/d2` |
 | llmfit | 3 uses, last in September | `github:AlexsJones/llmfit` |
+| gitleaks | No local use found. Owner: keep it | `aqua:gitleaks/gitleaks` |
 | git-lfs | No LFS repo found, but the global Git config sets `filter.lfs.required=true` | `aqua:git-lfs/git-lfs` |
 
 pnpm (5 uses, last on 9 December) needs no move. Corepack in mise supplies it, at version 12 where Homebrew has 11.
 
 ## Formulae: stay in Homebrew
 
-| Tool | Why |
-|---|---|
-| imagemagick | 2 uses in August. Try `aqua:ImageMagick/ImageMagick` first, per the ownership rule. It stays in Homebrew only if that fails |
-| ghostscript | Not in the registry. imagemagick needs it for EPS files. Keep or drop the two together |
+None of the 35. openssl and azure-cli, which are Brewfile entries, stay.
 
 ## Formulae: remove
 
@@ -39,9 +36,9 @@ pnpm (5 uses, last on 9 December) needs no move. Corepack in mise supplies it, a
 | ccusage | 3 uses in November. Owner: remove |
 | ghcup | Tidal is not used. `~/.ghcup` (2.2 GB) goes with it |
 | gopass | Owner: not used. gnupg and 13 libraries are removed with it. Confirm nothing else needs `gpg` first |
-| pipx | Move cookiecutter to a uv tool first. litellm is removed, not moved |
+| pipx | cookiecutter and litellm are removed with it |
 | yarn | Corepack in mise supplies it |
-| gitleaks | No local use. The secrets check runs in GitHub Actions. Owner: remove |
+| cloudflared, imagemagick, ghostscript | Owner: remove |
 
 Removing semgrep and pipx also removes Homebrew `python@3.14`. azure-cli keeps `python@3.13`.
 

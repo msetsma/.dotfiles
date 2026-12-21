@@ -32,12 +32,13 @@ None open. The gaps in the [ownership checklist](checklist.md) each need an answ
 - WSL2: the `Ubuntu` distro holds nothing to keep. The WSL feature stays on for Docker Desktop.
 - Moshi and the SSH server. The SSH client, `ssh-agent` and keys stay.
 - Scoop gcc and cmake.
-- zoxide.
+- zoxide, yazi, AutoHotkey, graphviz, sccache, claude-agent-acp, the uv tool entra-mcp, the npm wrappers in `%APPDATA%\npm`, the VS 2019 build tools and Chocolatey.
+- Nushell. PowerShell 7 is the only Windows shell.
 
 **Removed on the Mac**
 
 - gopass, litellm, ccusage, ghcup with `~/.ghcup` and the SuperCollider cask (Tidal is not used), the WezTerm cask (only Ghostty is used), cbonsai, dive, git-filter-repo, ascii-image-converter, and the formulae listed for removal in [mac-homebrew.md](mac-homebrew.md).
-- gitleaks. It stays on Windows. The secrets check runs in GitHub Actions.
+- cloudflared, imagemagick, ghostscript, cookiecutter, gh-insights and the `local.aerospace-watch` job.
 - The casks kap, github, sf-symbols and snip.
 - Hermes, moved to the Trash on 21 December 2026.
 - The broken project virtual environments are not rebuilt. They are left where they are.
@@ -45,7 +46,17 @@ None open. The gaps in the [ownership checklist](checklist.md) each need an answ
 **Moved**
 
 - LocalSend on Windows goes to mise through `github:localsend/localsend`. On the Mac it stays a Homebrew cask, because the release is a `.dmg`.
-- tflint and git-lfs on the Mac go to mise.
+- tflint, git-lfs and gitleaks on the Mac go to mise.
+
+**Added at the owner's request**
+
+- Windows: lazydocker and git-lfs through mise, Hack Nerd Font through Scoop, and plain Fira Code into the Scoop manifest.
+- Mac: shellcheck, golangci-lint and coreutils through mise.
+
+**Left alone**
+
+- Claude Code and Codex update themselves. Antigravity (`agy`) is installed by hand.
+- The loose binaries in the Mac's `~/.local/bin`. A new Mac is coming.
 - mise on the Mac leaves Homebrew and becomes standalone.
 
 **Kept on the Mac as Homebrew casks, added to the Brewfile**

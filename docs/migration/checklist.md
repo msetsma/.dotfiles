@@ -8,6 +8,7 @@ Part of the [migration plan](../migration-plan.md). One row per tool, one column
 |---|---|
 | ☐ **mise** | mise owns it already |
 | ☐ **mise** ← Scoop | Moves to mise. The source after the arrow is where it lives today |
+| ☐ **mise** (new) | Not on this machine today. Added at the owner's request |
 | ☐ Scoop, ☐ Homebrew, ☐ uv, ☐ Cargo | That manager owns it |
 | ☐ Manual | No manager. Installed and updated by hand, with one README line |
 | ✗ removed | Being removed from this machine |
@@ -48,7 +49,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 
 | Tool | Windows | Mac |
 |---|---|---|
-| Nushell | ☐ **mise** ← Scoop | |
+| Nushell | ✗ removed | |
 | PowerShell 7 | ☐ **mise** ← standalone installer | |
 | zsh | | ☐ Manual (ships with macOS) |
 | Starship | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
@@ -70,16 +71,16 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | bottom | ☐ **mise** ← Cargo | ☐ **mise** ← Homebrew |
 | gh | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
 | lazygit | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| lazydocker | | ☐ **mise** ← Homebrew |
+| lazydocker | ☐ **mise** (new) | ☐ **mise** ← Homebrew |
 | d2 | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
 | jq | | ☐ **mise** ← Homebrew |
-| yazi | ☐ **mise** ← Scoop | ✗ removed |
+| yazi | ✗ removed | ✗ removed |
 | just | ☐ **mise** ← Scoop | |
 | typos | ☐ **mise** ← Scoop | |
-| shellcheck | ☐ **mise** ← Scoop | |
-| gitleaks | ☐ **mise** ← Scoop | ✗ removed |
-| golangci-lint | ☐ **mise** ← Scoop | |
-| coreutils | ☐ **mise** ← Cargo | |
+| shellcheck | ☐ **mise** ← Scoop | ☐ **mise** (new) |
+| gitleaks | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
+| golangci-lint | ☐ **mise** ← Scoop | ☐ **mise** (new) |
+| coreutils | ☐ **mise** ← Cargo | ☐ **mise** (new) |
 | cmake | ✗ removed | ☐ **mise** ← Homebrew |
 | gcc | ✗ removed | |
 | make | ☐ Scoop until step 9, then ✗ removed | |
@@ -88,12 +89,12 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | wget, wget2 | ☐ Scoop | ✗ removed |
 | cacert | ☐ Scoop | |
 | dark | ☐ Scoop | |
-| git-lfs | | ☐ **mise** ← Homebrew |
+| git-lfs | ☐ **mise** (new) | ☐ **mise** ← Homebrew |
 | tflint | | ☐ **mise** ← Homebrew cask |
-| cloudflared | | ☐ **mise** ← Homebrew |
+| cloudflared | | ✗ removed |
 | llmfit | | ☐ **mise** ← Homebrew |
-| imagemagick | | ☐ Homebrew, try mise |
-| ghostscript | | ☐ Homebrew |
+| imagemagick | | ✗ removed |
+| ghostscript | | ✗ removed |
 | openssl | | ☐ Homebrew |
 
 ## Work and agent tools
@@ -103,14 +104,16 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | beads (`bd`) | ☐ **mise** | ☐ **mise** |
 | qmd | ☐ **mise** | ☐ **mise** ← npm global |
 | Bitwarden CLI (`bw`) | ☐ **mise** | |
-| claude-agent-acp | ☐ **mise** | |
+| claude-agent-acp | ✗ removed | |
 | databricks CLI | | ☐ **mise** ← Homebrew |
 | azure-functions-core-tools (`func`) | | ☐ **mise** ← Homebrew |
 | azure-cli (`az`) | | ☐ Homebrew, with its Python 3.13 |
-| entra-mcp | ☐ uv | ☐ uv |
+| entra-mcp | ✗ removed | ☐ uv |
 | apple-mailbox-mcp | | ☐ uv |
-| gh-insights | | ☐ uv |
-| cookiecutter | | ☐ uv ← pipx |
+| gh-insights | | ✗ removed |
+| cookiecutter | | ✗ removed |
+| Claude Code, Codex | ☐ Manual, each updates itself | ☐ Manual, each updates itself |
+| Antigravity (`agy`) | ☐ Manual | ☐ Manual |
 
 ## Apps, terminals and window managers
 
@@ -119,7 +122,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | WezTerm nightly | ☐ Scoop | ✗ removed |
 | Ghostty | | ☐ Homebrew (adopt the hand install) |
 | komorebi, whkd, yasb | ☐ Scoop, try mise | |
-| AutoHotkey | ☐ Scoop | |
+| AutoHotkey | ✗ removed | |
 | AeroSpace | | ☐ Homebrew |
 | VS Code | ☐ Scoop | ☐ Manual, see gaps |
 | Obsidian | ☐ Scoop | ☐ Homebrew |
@@ -133,6 +136,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Docker Desktop | ☐ Manual | ☐ Manual |
 | Git | ☐ Scoop ← standalone installer | ☐ Manual, see gaps |
 | Visual Studio 2022 build tools | ☐ Manual | |
+| VS 2019 build tools, Chocolatey | ✗ removed | |
 
 ## Fonts
 
@@ -140,7 +144,8 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 |---|---|---|
 | JetBrains Mono Nerd Font | ☐ Scoop | ☐ Homebrew |
 | Fira Code Nerd Font | ☐ Scoop (two packages) | ☐ Homebrew |
-| Hack Nerd Font | | ☐ Homebrew |
+| Hack Nerd Font | ☐ Scoop (new) | ☐ Homebrew |
+| Fira Code (plain) | ☐ Scoop, added to the manifest | |
 
 ## The managers themselves
 
@@ -160,6 +165,13 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Herdr, with its config and session data | ☐ gone | ☐ gone |
 | tmux and its config | | ☐ gone |
 | zoxide and its keybinds | ☐ gone | |
+| Nushell and its config | ☐ gone | |
+| graphviz, sccache, AutoHotkey, yazi, claude-agent-acp | ☐ gone | |
+| The uv tool entra-mcp | ☐ gone | |
+| npm wrappers in `%APPDATA%\npm` | ☐ gone | |
+| Chocolatey and the VS 2019 build tools | ☐ gone | |
+| cloudflared, imagemagick, ghostscript, cookiecutter, gh-insights | | ☐ gone |
+| The `local.aerospace-watch` job and its script | | ☐ gone |
 | opencode leftovers | ☐ gone | ☐ gone |
 | Moshi, its logon entry and folders | ☐ gone | |
 | OpenSSH server, both firewall rules, the default-shell registry value | ☐ gone | |
@@ -189,7 +201,6 @@ Each must be loaded and answer a real request.
 | ☐ com.msetsma.entra-cache-refresh | uv tool `entra`, Homebrew `az` |
 | ☐ com.specparser.phoenix | mise `uvx`, uv-managed Python 3.12 |
 | ☐ com.email-mcp.fts | uv tool Python |
-| ☐ local.aerospace-watch | system `bash` |
 
 ## Agent clients, from `~/.dotfiles-agents`
 
@@ -206,7 +217,7 @@ Each must be loaded and answer a real request.
 |---|---|---|
 | Deploy preview shows nothing pending | ☐ | ☐ |
 | `~/.config/git/ignore` holds the base ignore and `core.excludesfile` is unset | ☐ | ☐ |
-| A fresh shell starts without errors | ☐ PowerShell, ☐ Nushell | ☐ zsh |
+| A fresh shell starts without errors | ☐ PowerShell | ☐ zsh |
 | A second setup run installs nothing | ☐ | ☐ |
 | `update` run twice in a row changes nothing the second time | ☐ | ☐ |
 
@@ -216,17 +227,13 @@ These exist on the machine and no row above covers them. Each needs a decision i
 
 | Item | Machine | Today | Question |
 |---|---|---|---|
-| graphviz, firacode, tinynvidiaupdatechecker | Windows | Scoop, outside the manifest | Add to the manifest or remove |
-| sccache, cargo-update, zoetrope | Windows | Cargo | sccache is in the mise registry. The other two could use the `cargo:` backend |
-| Claude Code and Codex executables | Windows | Their own installers | Who updates them |
-| npm `vsce` and the other wrappers in `%APPDATA%\npm` | Windows | A Node install that no longer exists | Move to mise `npm:` or remove |
-| Chocolatey and the VS 2019 build tools | Windows | Chocolatey | Remove once VS 2022 is confirmed as the compiler |
+| tinynvidiaupdatechecker | Windows | Scoop, outside the manifest | Add to the manifest or remove |
+| cargo-update, zoetrope | Windows | Cargo | Move to the mise `cargo:` backend or remove |
 | npm globals dsh, copilot, codex, dmux, lat.md, prime-agent | Mac | npm global under mise Node | Move each to mise `npm:` or remove |
-| agy, obscura, obscura-worker, ori, pim, pi, glove80-flash, cua-driver | Mac | Loose binaries in `~/.local/bin` | Where each came from and who updates it |
+| obscura, obscura-worker, ori, pim, pi, glove80-flash, cua-driver | Mac | Loose binaries in `~/.local/bin` | Owner: leave them. A new Mac is coming and they get reinstalled there if needed |
 | VS Code, Postman, Shottr, T3 Code | Mac | Installed by hand | Homebrew cask or a README line |
 | `~/.pyenv` (242 MB), `~/Library/pnpm` (3.3 GB), `~/go/bin/shfmt` | Mac | Leftovers | Delete |
 | Glance config with no Glance binary | Mac | Linked by Dotter | Drop the mappings or install Glance |
-| AeroSpace watchdog job | Mac | Hand-written, in no repo | Put it in the repo or drop it |
 
 ## Gaps: not checked at all
 
