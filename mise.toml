@@ -53,7 +53,7 @@ run = [{task = "versions"}, {task = "platform-check"}]
 
 [tasks.versions]
 description = "Check mise and Rust versions"
-run = ["mise outdated","rustup check"]
+run = ["mise outdated","rustup check","uv tool list --outdated"]
 
 [tasks.platform-check]
 description = "Check platform packages"
@@ -66,7 +66,7 @@ run = [{task = "platform-update"}, {task = "upgrade"}]
 
 [tasks.upgrade]
 description = "Upgrade development tools"
-run = ["mise upgrade","rustup update stable","uv tool upgrade --all"]
+run = ["mise upgrade","rustup update stable","uv tool upgrade --all","git status --short -- common/mise"]
 
 [tasks.platform-update]
 description = "Upgrade platform packages"

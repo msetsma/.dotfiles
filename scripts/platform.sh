@@ -55,7 +55,7 @@ case "$1" in
     elif command -v rpm >/dev/null; then rpm -qa
     else pacman -Qe; fi ;;
   platform-check)
-    if [[ $platform == Darwin ]]; then HOMEBREW_NO_AUTO_UPDATE=1 brew outdated
+    if [[ $platform == Darwin ]]; then brew update --quiet && brew outdated
     elif command -v apt >/dev/null; then apt list --upgradable
     elif command -v dnf >/dev/null; then dnf check-update || [[ $? == 100 ]]
     else pacman -Qu || [[ $? == 1 ]]; fi ;;

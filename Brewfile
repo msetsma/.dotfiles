@@ -32,7 +32,7 @@ brew "azure-cli"
 # Runtimes & Package Managers
 # mise owns dev runtimes (python, go, node, bun, lua, uv, ruff, terraform): see common/mise/config.toml
 brew "mise"
-# uv and node stay in brew because LaunchAgents, MCP configs and Hermes point at /opt/homebrew/bin directly
+# uv and node stay in brew because LaunchAgents and MCP configs (from ~/.dotfiles-agents) point at /opt/homebrew/bin directly
 brew "uv"
 brew "node"
 
