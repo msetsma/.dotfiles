@@ -157,7 +157,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Scoop | ☐ Manual | |
 | Homebrew | | ☐ Manual |
 | rustup | ☐ Manual, driven by mise | ☐ Manual, driven by mise |
-| Dotter | ☑ Removed: mise `[dotfiles]` deploys the configs, Dotter uninstalled | ☐ Replaced in the repo. The Mac still runs on Dotter's links until the [Mac steps](dotter-poc.md#mac-steps) are run |
+| Dotter | ☑ Removed: mise `[dotfiles]` deploys the configs, Dotter uninstalled | ☑ Removed: mise `[dotfiles]` deploys the configs, Dotter uninstalled ([Mac result](dotter-poc.md#mac-result)) |
 
 ## Removed
 
@@ -236,7 +236,7 @@ These exist on the machine and no row above covers them. Each needs a decision i
 | obscura, obscura-worker, ori, pim, pi, glove80-flash, cua-driver | Mac | Loose binaries in `~/.local/bin` | Owner: leave them. A new Mac is coming and they get reinstalled there if needed |
 | VS Code, Postman, Shottr, T3 Code | Mac | Installed by hand | Homebrew cask or a README line |
 | `~/.pyenv` (242 MB), `~/Library/pnpm` (3.3 GB), `~/go/bin/shfmt` | Mac | Leftovers. `~/.pyenv` holds Python 3.12.9, untouched since March 2025, one `pyenv` in history. `~/Library/pnpm` is the Homebrew pnpm 11 home and store, last written 13 December; mise pnpm is 12. `~/go/bin/shfmt` is v3.11.0 from April 2025, no shell use, last read 20 December. Nothing in the repo references any of them | Delete |
-| Glance config with no Glance binary | Mac | Linked by Dotter | Drop the mappings or install Glance |
+| Glance config with no Glance binary | Mac | Linked by mise `[dotfiles]` | Drop the mappings or install Glance |
 
 ## Gaps: not checked at all
 

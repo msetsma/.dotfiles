@@ -183,7 +183,7 @@ This comes before any blanket update, so the services that call Homebrew `uv` an
 
 Build it in a scratch copy, not the live home directory.
 
-Status: migrated. The owner approved it with the Linux run still open. The repo and the Windows PC use mise `[dotfiles]` since 2026-12-21 and Dotter is gone from both. The Mac keeps Dotter's links until the Mac steps in [migration/dotter-poc.md](migration/dotter-poc.md) are run. Linux is untested.
+Status: migrated. The owner approved it with the Linux run still open. The repo, the Windows PC and the Mac use mise `[dotfiles]` since 2026-12-21 and Dotter is gone from all three ([migration/dotter-poc.md](migration/dotter-poc.md)). Linux is untested.
 
 What mise offers, from its help and docs: `[dotfiles]` entries with modes `symlink`, `symlink-each`, `copy`, `template` (Tera) and `absent`, the commands `mise dot diff`, `apply`, `status` and `unapply`, per-OS variants, and `mise bootstrap`.
 

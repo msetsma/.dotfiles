@@ -2,7 +2,7 @@
 
 Step 5 of the [migration plan](../migration-plan.md).
 
-Status: migrated on 2026-12-21. The owner approved it with the Linux run still open. The repo and the Windows PC deploy with mise `[dotfiles]`, and Dotter is removed from both. The Mac still runs on the links Dotter made until the [Mac steps](#mac-steps) are run. Linux is untested. The sections from "Result" to "Not tested" are the proof of concept as it was written, kept as history: it ran on Windows on 2026-12-21 in scratch clones and scratch homes.
+Status: migrated on 2026-12-21. The owner approved it with the Linux run still open. The repo, the Windows PC and the Mac deploy with mise `[dotfiles]`, and Dotter is removed from all three (see [Mac result](#mac-result)). Linux is untested. The sections from "Result" to "Not tested" are the proof of concept as it was written, kept as history: it ran on Windows on 2026-12-21 in scratch clones and scratch homes.
 
 ## Result
 
@@ -177,9 +177,20 @@ Reference and results are in `~/.migration-baseline/2026-12-21/` on the PC (`dot
 - `~/.config/mise` held Dotter's 8 links and one empty folder chain (`locks/npm-agentclientprotocol-claude-agent-acp/0.118.1`). Both were removed before the apply.
 - Line endings: on the PC 13 `.ps1` and `.ahk` files were LF and `wezterm.lua` was CRLF in the working tree, against `.gitattributes`. The index was already right, so nothing is committed for it: the working tree was rewritten to what a fresh clone checks out. The second deploy then changed three files: `profile.ps1` and `05-theme.ps1` became CRLF, `wezterm.lua` became LF, and the two templates gained their reworded comment line. `windows/komorebi/komorebi.json` and `windows/whkdrc/whkdrc` are CRLF in the index, check out the same everywhere, and were left alone.
 
+### Mac result
+
+Run on 2026-12-21 with mise 2026.12.14, following the [Mac steps](#mac-steps) below. Nothing in the repo needed a macOS fix. Reference and results are in `~/.migration-baseline/2026-12-21/` on the Mac (`dotter-state-mac.txt`, `mise-state-mac.txt`, `restore-config-mise-links.sh`, `dotter-local-state-mac/`).
+
+- The first preview showed exactly the two expected entries: `~/.config/mise` (exists but is not a symlink) and the reworded comment line in `~/.config/ghostty/config`. No stale links: Dotter's cache listed no dangling targets.
+- `~/.config/mise` held Dotter's 8 links and the same empty folder chain as on the PC (`locks/npm-agentclientprotocol-claude-agent-acp/0.118.1`), nothing else. The removal and the first deploy ran back to back, so shims were without a global config for under a second.
+- The second deploy said "all files are applied" and preview said "Nothing pending".
+- Compare, 75 of 75 targets: 61 rows identical. The other 14, all expected: the 8 files under `~/.config/mise` are now reached through the folder link (same SHA256); `~/.config/ghostty/config` differs only in its first line (putting the old comment back reproduces Dotter's SHA256); `uv.toml`, `.zshenv`, `rld`, `glance.yml` and `releases.yml` have a new SHA256 behind an unchanged link because the migration commits edited them. The Claude theme and `~/.config/git/ignore` are byte identical. `~/Library/LaunchAgents` is unchanged.
+- Verified: `mise ls --missing` empty after `mise install` from `~`, `git status` clean but for `.dotter/`, `mise run doctor` ("No problems found"), fresh `zsh -lc` and `zsh -lic` without errors, every LaunchAgent from the step 0 baseline still loaded (`local.aerospace-watch` was already removed before this run, as [decisions.md](decisions.md) plans), mise shims resolve from `/` with an empty environment, MCP ports 8101 to 8103 return 401, qmd health 200, Phoenix 200, `ghostty +validate-config` clean, `pytest scripts/update` (50 passed, 1 skipped), `scripts/test-migration.sh` and `mise run check` exit 0.
+- Dotter 0.13.4 is uninstalled and `~/.dotfiles/.dotter` moved to the baseline folder. The way back was not needed.
+
 ### Mac steps
 
-Not run yet. After a `git pull` the old links keep working, because they point at files that still exist, but `mise run deploy` uses the new config. Run these in order on the Mac and stop at anything unexpected.
+Run on the Mac on 2026-12-21 (see [Mac result](#mac-result)); kept as the record. After a `git pull` the old links keep working, because they point at files that still exist, but `mise run deploy` uses the new config. Run these in order on the Mac and stop at anything unexpected.
 
 1. Record the reference before pulling. Dotter's cache is not tracked, so the pull leaves it in place.
 
