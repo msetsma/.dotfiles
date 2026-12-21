@@ -46,7 +46,7 @@ flowchart LR
 |---|---|
 | `common/` | Configs shared across platforms: mise, Starship, uv, Cargo, Ruff, fastfetch, the global Git ignore, Glance and the Catppuccin theme. Also zsh, the bash helpers, Ghostty and bottom, which only macOS and Linux use. |
 | `windows/` | PowerShell 7 profile, WezTerm, komorebi, whkd, yasb, Glance pages and scheduled task, Firefox, the startup script, `scoop.json`, and `wsl/.wslconfig` (kept for Docker Desktop). |
-| `macos/` | AeroSpace, Ghostty overrides, Glance pages, LaunchAgents and `uv-tools.txt`. |
+| `macos/` | AeroSpace, Ghostty overrides, Glance pages and LaunchAgents. |
 | `linux/` | Ghostty overrides, GNOME settings, the Surface kernel installer and `install-tools.sh`. |
 | `.dotter/` | Dotter config: `global.toml` holds the packages, and each `<hostname>.toml` selects them. |
 | `scripts/` | The platform scripts behind the mise tasks. |
