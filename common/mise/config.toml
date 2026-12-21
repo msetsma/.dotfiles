@@ -18,6 +18,30 @@ terraform = {version = "1.17", os = ["macos"]}
 # settings inside the version folder. Deleting it makes LocalSend use %APPDATA%\LocalSend.
 "github:localsend/localsend" = {version = "latest", os = ["windows"], postinstall = 'cmd /c del /q "%MISE_TOOL_INSTALL_PATH%\settings.json"'}
 
+# Command-line tools. Each entry is scoped to the machines that have the tool;
+# widen `os` when another machine moves it to mise.
+"aqua:starship/starship" = {version = "latest", os = ["windows"]}
+"aqua:carapace-sh/carapace-bin" = {version = "latest", os = ["windows"]}
+"aqua:sharkdp/vivid" = {version = "latest", os = ["windows"]}
+"aqua:sharkdp/bat" = {version = "latest", os = ["windows"]}
+"vfox:jdx/vfox-eza" = {version = "latest", os = ["windows"]}
+"aqua:sharkdp/fd" = {version = "latest", os = ["windows"]}
+"aqua:junegunn/fzf" = {version = "latest", os = ["windows"]}
+"aqua:BurntSushi/ripgrep" = {version = "latest", os = ["windows"]}
+"aqua:fastfetch-cli/fastfetch" = {version = "latest", os = ["windows"]}
+"aqua:ClementTsang/bottom" = {version = "latest", os = ["windows"]}
+"aqua:cli/cli" = {version = "latest", os = ["windows"]}
+"aqua:jesseduffield/lazygit" = {version = "latest", os = ["windows"]}
+"aqua:jesseduffield/lazydocker" = {version = "latest", os = ["windows"]}
+"aqua:d2lang/d2" = {version = "latest", os = ["windows"]}
+"aqua:casey/just" = {version = "latest", os = ["windows"]}
+"aqua:crate-ci/typos" = {version = "latest", os = ["windows"]}
+"aqua:koalaman/shellcheck" = {version = "latest", os = ["windows"]}
+"aqua:gitleaks/gitleaks" = {version = "latest", os = ["windows"]}
+"aqua:golangci/golangci-lint" = {version = "latest", os = ["windows"]}
+"aqua:uutils/coreutils" = {version = "latest", os = ["windows"]}
+"aqua:git-lfs/git-lfs" = {version = "latest", os = ["windows"]}
+
 [settings]
 idiomatic_version_file_enable_tools = ["python", "node"]
 lockfile = true

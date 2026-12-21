@@ -10,6 +10,7 @@ Part of the [migration plan](../migration-plan.md). One row per tool, one column
 | ☐ **mise** ← Scoop | Moves to mise. The source after the arrow is where it lives today |
 | ☐ **mise** (new) | Not on this machine today. Added at the owner's request |
 | ☐ Scoop, ☐ Homebrew, ☐ uv, ☐ Cargo | That manager owns it |
+| ☑ | Done and checked on that machine |
 | ☐ Manual | No manager. Installed and updated by hand, with one README line |
 | ✗ removed | Being removed from this machine |
 | (blank) | Not on this machine. Do not install it there |
@@ -33,15 +34,15 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 
 | Tool | Windows | Mac |
 |---|---|---|
-| Python 3.14 | ☐ **mise** | ☐ **mise** |
-| Python 3.13 (two projects pin it) | ☐ **mise** | |
-| Go 1.26 | ☐ **mise** | ☐ **mise** |
-| Node 26 | ☐ **mise** | ☐ **mise** |
-| Rust stable | ☐ **mise** (drives rustup) | ☐ **mise** (drives rustup) |
-| Bun | ☐ **mise** | ☐ **mise** |
-| uv | ☐ **mise** | ☐ **mise** |
-| ruff | ☐ **mise** | ☐ **mise** |
-| corepack (supplies pnpm and yarn) | ☐ **mise** | ☐ **mise** |
+| Python 3.14 | ☑ **mise** | ☐ **mise** |
+| Python 3.13 (two projects pin it) | ☑ **mise** | |
+| Go 1.26 | ☑ **mise** | ☐ **mise** |
+| Node 26 | ☑ **mise** | ☐ **mise** |
+| Rust stable | ☑ **mise** (drives rustup) | ☐ **mise** (drives rustup) |
+| Bun | ☑ **mise** | ☐ **mise** |
+| uv | ☑ **mise** | ☐ **mise** |
+| ruff | ☑ **mise** | ☐ **mise** |
+| corepack (supplies pnpm and yarn) | ☑ **mise** | ☐ **mise** |
 | Terraform | | ☐ **mise** |
 | Lua 5.1 | ✗ removed | ✗ removed |
 
@@ -52,35 +53,35 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Nushell | ✗ removed | |
 | PowerShell 7 | ☐ **mise** ← standalone installer | |
 | zsh | | ☐ Manual (ships with macOS) |
-| Starship | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
+| Starship | ☑ **mise** | ☐ **mise** ← Homebrew |
 | zoxide | ✗ removed | |
-| carapace (tab completion for commands) | ☐ **mise** ← Scoop | |
-| vivid (file colours for listings) | ☐ **mise** ← Scoop | |
+| carapace (tab completion for commands) | ☑ **mise** | |
+| vivid (file colours for listings) | ☑ **mise** | |
 | tmux | | ✗ removed |
 
 ## Command-line tools
 
 | Tool | Windows | Mac |
 |---|---|---|
-| bat | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| eza | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| fd | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| fzf | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| ripgrep | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| fastfetch | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| bottom | ☐ **mise** ← Cargo | ☐ **mise** ← Homebrew |
-| gh | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| lazygit | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| lazydocker | ☐ **mise** (new) | ☐ **mise** ← Homebrew |
-| d2 | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
+| bat | ☑ **mise** | ☐ **mise** ← Homebrew |
+| eza | ☑ **mise** | ☐ **mise** ← Homebrew |
+| fd | ☑ **mise** | ☐ **mise** ← Homebrew |
+| fzf | ☑ **mise** | ☐ **mise** ← Homebrew |
+| ripgrep | ☑ **mise** | ☐ **mise** ← Homebrew |
+| fastfetch | ☑ **mise** | ☐ **mise** ← Homebrew |
+| bottom | ☑ **mise** | ☐ **mise** ← Homebrew |
+| gh | ☑ **mise** | ☐ **mise** ← Homebrew |
+| lazygit | ☑ **mise** | ☐ **mise** ← Homebrew |
+| lazydocker | ☑ **mise** | ☐ **mise** ← Homebrew |
+| d2 | ☑ **mise** | ☐ **mise** ← Homebrew |
 | jq | | ☐ **mise** ← Homebrew |
 | yazi | ✗ removed | ✗ removed |
-| just | ☐ **mise** ← Scoop | |
-| typos | ☐ **mise** ← Scoop | |
-| shellcheck | ☐ **mise** ← Scoop | ☐ **mise** (new) |
-| gitleaks | ☐ **mise** ← Scoop | ☐ **mise** ← Homebrew |
-| golangci-lint | ☐ **mise** ← Scoop | ☐ **mise** (new) |
-| coreutils | ☐ **mise** ← Cargo | ☐ **mise** (new) |
+| just | ☑ **mise** | |
+| typos | ☑ **mise** | |
+| shellcheck | ☑ **mise** | ☐ **mise** (new) |
+| gitleaks | ☑ **mise** | ☐ **mise** ← Homebrew |
+| golangci-lint | ☑ **mise** | ☐ **mise** (new) |
+| coreutils | ☑ **mise** | ☐ **mise** (new) |
 | cmake | ✗ removed | ☐ **mise** ← Homebrew |
 | gcc | ✗ removed | |
 | make | ☐ Scoop until step 9, then ✗ removed | |
@@ -89,7 +90,8 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | wget, wget2 | ☐ Scoop | ✗ removed |
 | cacert | ☐ Scoop | |
 | dark | ☐ Scoop | |
-| git-lfs | ☐ **mise** (new) | ☐ **mise** ← Homebrew |
+| tinynvidiaupdatechecker | ☐ Scoop | |
+| git-lfs | ☑ **mise** | ☐ **mise** ← Homebrew |
 | tflint | | ☐ **mise** ← Homebrew cask |
 | cloudflared | | ✗ removed |
 | llmfit | | ☐ **mise** ← Homebrew |
@@ -101,9 +103,9 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 
 | Tool | Windows | Mac |
 |---|---|---|
-| beads (`bd`) | ☐ **mise** | ☐ **mise** |
-| qmd | ☐ **mise** | ☐ **mise** ← npm global |
-| Bitwarden CLI (`bw`) | ☐ **mise** | |
+| beads (`bd`) | ☑ **mise** | ☐ **mise** |
+| qmd | ☑ **mise** | ☐ **mise** ← npm global |
+| Bitwarden CLI (`bw`) | ☑ **mise** | |
 | claude-agent-acp | ✗ removed | |
 | databricks CLI | | ☐ **mise** ← Homebrew |
 | azure-functions-core-tools (`func`) | | ☐ **mise** ← Homebrew |
@@ -126,7 +128,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | AeroSpace | | ☐ Homebrew |
 | VS Code | ☐ Scoop | ☐ Manual, see gaps |
 | Obsidian | ☐ Scoop | ☐ Homebrew |
-| LocalSend | ☐ **mise** ← Scoop | ☐ Homebrew |
+| LocalSend | ☑ **mise** | ☐ Homebrew |
 | Bitwarden app | | ☐ Homebrew |
 | Capso | | ☐ Homebrew |
 | iMCP | | ☐ Homebrew |
@@ -142,10 +144,10 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 
 | Font | Windows | Mac |
 |---|---|---|
-| JetBrains Mono Nerd Font | ☐ Scoop | ☐ Homebrew |
-| Fira Code Nerd Font | ☐ Scoop (two packages) | ☐ Homebrew |
-| Hack Nerd Font | ☐ Scoop (new) | ☐ Homebrew |
-| Fira Code (plain) | ☐ Scoop, added to the manifest | |
+| JetBrains Mono Nerd Font | ☑ Scoop | ☐ Homebrew |
+| Fira Code Nerd Font | ☑ Scoop (two packages) | ☐ Homebrew |
+| Hack Nerd Font | ☑ Scoop | ☐ Homebrew |
+| Fira Code (plain) | ☑ Scoop, added to the manifest | |
 
 ## The managers themselves
 
@@ -161,23 +163,23 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 
 | What | Windows | Mac |
 |---|---|---|
-| Neovim and helpers (tree-sitter, luarocks, stylua, lua) | ☐ gone | ☐ gone |
-| Herdr, with its config and session data | ☐ gone | ☐ gone |
+| Neovim and helpers (tree-sitter, luarocks, stylua, lua) | ☑ gone | ☐ gone |
+| Herdr, with its config and session data | ☑ gone | ☐ gone |
 | tmux and its config | | ☐ gone |
-| zoxide and its keybinds | ☐ gone | |
-| Nushell and its config | ☐ gone | |
-| graphviz, sccache, AutoHotkey, yazi, claude-agent-acp | ☐ gone | |
-| The uv tool entra-mcp | ☐ gone | |
-| npm wrappers in `%APPDATA%\npm` | ☐ gone | |
+| zoxide and its keybinds | ☑ gone | |
+| Nushell and its config | ☑ gone | |
+| graphviz, sccache, AutoHotkey, yazi, claude-agent-acp | ☑ gone | |
+| The uv tool entra-mcp | ☑ gone | |
+| npm wrappers in `%APPDATA%\npm` | ☑ gone | |
 | Chocolatey and the VS 2019 build tools | ☐ gone | |
 | cloudflared, imagemagick, ghostscript, cookiecutter, gh-insights | | ☐ gone |
 | The `local.aerospace-watch` job and its script | | ☐ gone |
 | opencode leftovers | ☐ gone | ☐ gone |
-| Moshi, its logon entry and folders | ☐ gone | |
+| Moshi, its logon entry and folders | ☑ gone | |
 | OpenSSH server, both firewall rules, the default-shell registry value | ☐ gone | |
-| WSL `Ubuntu` distro | ☐ gone | |
+| WSL `Ubuntu` distro | ☑ gone | |
 | Rust 1.92.0 and 1.100.1 toolchains | ☐ gone | |
-| Extra mise versions (go 1.27.5, python 3.15.0, 3.12.16) | ☐ gone | |
+| Extra mise versions (go 1.27.5, python 3.15.0, 3.12.16) | ☑ gone | |
 | Standalone Obsidian, old JetBrainsMono installer | ☐ gone | |
 | Old copy of every tool that moved | ☐ gone | ☐ gone |
 | Homebrew mise, uv, node, pnpm, yarn | | ☐ gone |
@@ -227,7 +229,6 @@ These exist on the machine and no row above covers them. Each needs a decision i
 
 | Item | Machine | Today | Question |
 |---|---|---|---|
-| tinynvidiaupdatechecker | Windows | Scoop, outside the manifest | Add to the manifest or remove |
 | cargo-update, zoetrope | Windows | Cargo | Move to the mise `cargo:` backend or remove |
 | npm globals dsh, copilot, codex, dmux, lat.md, prime-agent | Mac | npm global under mise Node | Move each to mise `npm:` or remove |
 | obscura, obscura-worker, ori, pim, pi, glove80-flash, cua-driver | Mac | Loose binaries in `~/.local/bin` | Owner: leave them. A new Mac is coming and they get reinstalled there if needed |

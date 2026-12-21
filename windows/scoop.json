@@ -23,32 +23,16 @@
       "Source": "main"
     },
     {
-      "Name": "bat",
-      "Source": "main"
-    },
-    {
       "Name": "cacert",
       "Source": "main"
-    },
-    {
-      "Name": "carapace-bin",
-      "Source": "extras"
     },
     {
       "Name": "dark",
       "Source": "main"
     },
     {
-      "Name": "eza",
-      "Source": "main"
-    },
-    {
-      "Name": "fastfetch",
-      "Source": "main"
-    },
-    {
-      "Name": "fd",
-      "Source": "main"
+      "Name": "firacode",
+      "Source": "nerd-fonts"
     },
     {
       "Name": "FiraCode-NF",
@@ -59,35 +43,15 @@
       "Source": "nerd-fonts"
     },
     {
-      "Name": "fzf",
-      "Source": "main"
-    },
-    {
-      "Name": "gh",
-      "Source": "main"
-    },
-    {
-      "Name": "gitleaks",
-      "Source": "main"
-    },
-    {
-      "Name": "golangci-lint",
-      "Source": "main"
+      "Name": "Hack-NF",
+      "Source": "nerd-fonts"
     },
     {
       "Name": "JetBrainsMono-NF",
       "Source": "nerd-fonts"
     },
     {
-      "Name": "just",
-      "Source": "main"
-    },
-    {
       "Name": "komorebi",
-      "Source": "extras"
-    },
-    {
-      "Name": "lazygit",
       "Source": "extras"
     },
     {
@@ -103,24 +67,8 @@
       "Source": "extras"
     },
     {
-      "Name": "ripgrep",
-      "Source": "main"
-    },
-    {
-      "Name": "shellcheck",
-      "Source": "main"
-    },
-    {
-      "Name": "starship",
-      "Source": "main"
-    },
-    {
-      "Name": "typos",
-      "Source": "main"
-    },
-    {
-      "Name": "vivid",
-      "Source": "main"
+      "Name": "tinynvidiaupdatechecker",
+      "Source": "extras"
     },
     {
       "Name": "vscode",

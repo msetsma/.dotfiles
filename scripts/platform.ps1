@@ -38,9 +38,6 @@ switch ($Task) {
         foreach ($key in 'UV_CONFIG_FILE','UV_PYTHON_SEARCH_PATH') {
             [Environment]::SetEnvironmentVariable($key, (Get-Item "Env:$key").Value, 'User')
         }
-        if (!(Get-Command coreutils -ErrorAction Ignore)) {
-            mise exec -- cargo install coreutils --features windows
-        }
         if (Test-Path windows/uv-tools.txt) {
             foreach ($tool in Get-Content windows/uv-tools.txt) {
                 if ($tool.Trim()) { mise exec -- uv tool install $tool }

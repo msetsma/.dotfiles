@@ -8,7 +8,12 @@ $PowerShellCacheDir = Join-Path $HOME '.cache/powershell'
 $null = New-Item -ItemType Directory -Force $PowerShellCacheDir
 
 $vendorGenerators = [ordered]@{
-    starship = { starship init powershell --print-full-init }
+    # starship writes its own resolved path into the script. Through a mise shim that is a
+    # version folder, which the next upgrade deletes, so point it back at the command on PATH.
+    starship = {
+        $exe = (Get-Command starship -CommandType Application | Select-Object -First 1).Source
+        (starship init powershell --print-full-init) -replace '[A-Za-z]:\\[^''"]*\\starship\.exe', $exe.Replace('$', '$$')
+    }
     carapace = { carapace _carapace powershell }
     vivid    = { "`$env:LS_COLORS = '$((vivid generate catppuccin-mocha).Trim())'" }
 }
