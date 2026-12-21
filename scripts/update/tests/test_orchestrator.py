@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from update.errors import LockHeldError, PhaseFailedError
-from update.model import Command, CommandResult, Manager
+from update.model import Command, CommandResult, Manager, Verification
 from update.orchestrator import LOCK_NAME, Options, run
 from update.tests.support import NOW, OWN_PID, RecordingRunner, deps, stand_in
 
@@ -93,6 +93,22 @@ def test_failed_verification_skips_cleanup(tmp_path: Path) -> None:
     assert caught.value.phase == 'verify'
     assert caught.value.names == ('doctor',)
     assert runner.calls == [*CHECKS, *APPLIES, 'doctor']
+
+
+def test_verification_with_wrong_output_fails(tmp_path: Path) -> None:
+    probe = Verification('mcp refuses no token', Command(('probe',)), expect='401')
+    runner = RecordingRunner({'probe': CommandResult(0, '200')})
+    with pytest.raises(PhaseFailedError) as caught:
+        run(Options(), deps(tmp_path, runner, verifications=(probe,)))
+    assert caught.value.names == ('mcp refuses no token',)
+    assert runner.calls == [*CHECKS, *APPLIES, 'probe']
+
+
+def test_verification_with_expected_output_passes(tmp_path: Path) -> None:
+    probe = Verification('mcp refuses no token', Command(('probe',)), expect='401')
+    runner = RecordingRunner({'probe': CommandResult(0, '401\n')})
+    run(Options(), deps(tmp_path, runner, verifications=(probe,)))
+    assert runner.calls == [*CHECKS, *APPLIES, 'probe', *CLEANS]
 
 
 def test_interrupted_run_releases_the_lock_and_keeps_the_backup(tmp_path: Path) -> None:

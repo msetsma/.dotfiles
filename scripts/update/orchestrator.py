@@ -122,8 +122,10 @@ def _verify(deps: Deps) -> None:
         command = verification.command
         log.info('\n== verify: %s ==\n$ %s', verification.name, command.text())
         result = deps.runner.run(command, capture=True)
-        if result.code not in command.ok_codes:
+        if not verification.passed(result):
             _log_output(result.output)
+            if verification.expect:
+                log.info('  expected: %s', verification.expect)
             failed = [*failed, verification.name]
     if failed:
         raise PhaseFailedError('verify', failed, 'old versions were kept')

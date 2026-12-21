@@ -55,10 +55,19 @@ class Manager:
 
 @dataclass(frozen=True)
 class Verification:
-    """A command that must succeed after applying, before any cleanup."""
+    """A command that must succeed after applying, before any cleanup.
+
+    When `expect` is set, the command's trimmed output must also equal it.
+    """
 
     name: str
     command: Command
+    expect: str = ''
+
+    def passed(self, result: CommandResult) -> bool:
+        if result.code not in self.command.ok_codes:
+            return False
+        return not self.expect or result.output.strip() == self.expect
 
 
 @dataclass(frozen=True)
