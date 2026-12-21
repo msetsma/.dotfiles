@@ -1,0 +1,4 @@
+# Loaded only on the Windows PC: scripts/platform.ps1 runs `mise -E mitch-pc`.
+# Firefox profile folders are random per install, so user.js is mapped per host.
+[dotfiles]
+"~/AppData/Roaming/Mozilla/Firefox/Profiles/2zo01l3k.betterfox/user.js" = "windows/firefox/user.js"

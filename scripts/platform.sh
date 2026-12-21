@@ -3,8 +3,32 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 platform=$(uname -s)
 
-run_dotter() {
-  mise exec -- dotter "$@"
+# Host-only dotfiles live in mise.<hostname>.toml, which -E loads when it exists.
+# mitch-linux also selects linux-desktop (GNOME), which the Ghostty entries wait for.
+dot_env() {
+  local host
+  host=$(uname -n | tr '[:upper:]' '[:lower:]')
+  host=${host%%.*}
+  case "$host" in
+    mitch-linux) echo "$host,linux-desktop" ;;
+    *) echo "$host" ;;
+  esac
+}
+
+run_dot() {
+  mise -E "$(dot_env)" dotfiles "$@"
+}
+
+# status --missing exits 1 when anything is pending. Templates are rendered to compare.
+preview() {
+  if run_dot status --missing >/dev/null 2>&1; then
+    echo 'Nothing pending: every dotfile is deployed.'
+  else
+    # diff names every pending entry; status is the fallback for a state diff cannot show
+    local pending
+    pending=$(run_dot diff)
+    if [[ -n $pending ]]; then printf '%s\n' 'Pending dotfile changes:' "$pending"; else run_dot status; fi
+  fi
 }
 
 packages() {
@@ -21,8 +45,8 @@ packages() {
 }
 
 case "$1" in
-  preview) run_dotter --dry-run --noconfirm ;;
-  deploy) run_dotter deploy ;;
+  preview) preview ;;
+  deploy) run_dot apply --yes ;;
   packages) packages ;;
   extras) mise exec -- bash scripts/platform.sh install-extras ;;
   install-extras)

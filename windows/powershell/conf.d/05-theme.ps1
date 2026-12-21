@@ -1,4 +1,5 @@
-# Catppuccin colors for PSReadLine and fzf. Deployed as a dotter template:
+{%- set theme = read_toml(path="common/theme/catppuccin-mocha.toml")["theme"] -%}
+# Catppuccin colors for PSReadLine and fzf. Deployed as a mise template:
 # every hex value comes from common/theme/catppuccin-mocha.toml.
 
 $env:FZF_DEFAULT_OPTS = @(

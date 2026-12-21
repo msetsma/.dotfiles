@@ -1,9 +1,10 @@
 # Catppuccin Mocha: the one color source for every themed app in these dotfiles.
-# Dotter loads it through `includes` in each .dotter/<machine>.toml, so templates
-# read any color as {{theme.<name>}}. Swap the hex values here to retheme everything.
+# Each themed file loads it on its first line with read_toml() and is deployed
+# with mode = "template" (see [dotfiles] in mise.toml), so it reads any color as
+# {{theme.<name>}}. Swap the hex values here to retheme everything.
 # Palette: https://catppuccin.com/palette
 
-[common.variables.theme]
+[theme]
 name = "Catppuccin Mocha"
 
 rosewater = "#f5e0dc"

@@ -1,0 +1,8 @@
+# ~/.config/mise is a folder link to this directory, so whatever mise or a tool
+# writes to its config folder lands here: config.local.toml, github_tokens.toml,
+# hosts.yml, age.txt. Only the shared config and the lock tree are tracked.
+/*
+!/.gitignore
+!/config.toml
+!/mise.lock
+!/locks/

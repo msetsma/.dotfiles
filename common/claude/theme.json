@@ -1,3 +1,4 @@
+{%- set theme = read_toml(path="common/theme/catppuccin-mocha.toml")["theme"] -%}
 {
   "name": "{{theme.name}}",
   "base": "dark-ansi",

@@ -1,23 +1,140 @@
-# Bootstrap Dotter before it links the global tool config.
-[tools."github:SuperCuber/dotter"]
-version = "0.13.4"
-bin = "dotter"
-platforms.windows-x64.asset_pattern = "dotter-windows-x64-msvc.exe"
-platforms.macos-arm64.asset_pattern = "dotter-macos-arm64.arm"
-platforms.linux-x64.asset_pattern = "dotter-linux-x64-musl"
-platforms.linux-arm64.asset_pattern = "dotter-linux-arm64-musl"
+# Repository tasks and the [dotfiles] entries that `mise run deploy` applies.
+# Host-only entries live in mise.<hostname>.toml; scripts/platform.* select that
+# file with `mise -E <hostname>`, so run deploys through the tasks.
 
 [settings]
 task.run_auto_install = false
 exec_auto_install = false
+# Real links on Windows. Without it symlink-each silently copies each file.
+dotfiles.windows_symlinks = true
+
+# Every platform. A bare string is a link to that source.
+[dotfiles]
+"~/.cargo" = { source = "common/cargo", mode = "symlink-each" }
+"~/.config/fastfetch" = { source = "common/fastfetch", mode = "symlink-each" }
+# One folder link (a junction on Windows), so a lock folder that mise writes
+# lands in the repo. Files that must not be committed: common/mise/.gitignore.
+"~/.config/mise" = { source = "common/mise", mode = "symlink" }
+"~/.config/starship.toml" = "common/starship/starship.toml"
+"~/.config/zsh" = { source = "common/zsh", mode = "symlink-each" }
+"~/.config/bash" = { source = "common/bash", mode = "symlink-each" }
+"~/.config/uv" = { source = "common/uv", mode = "symlink-each" }
+# A copy, not a link: tools append their own entries to this file.
+"~/.config/git/ignore" = { source = "common/git/ignore", mode = "copy" }
+"~/.claude/themes/dotfiles.json" = { source = "common/claude/theme.json", mode = "template" }
+
+# ruff reads %APPDATA%\ruff on Windows, not ~/.config/ruff (it ignores XDG_CONFIG_HOME).
+[dotfiles."~/.config/ruff/ruff.toml"]
+source = "common/linters/ruff/ruff.toml"
+variants = [{ os = "windows", target = "~/AppData/Roaming/ruff/ruff.toml" }, { default = true }]
+
+# Windows
+[dotfiles."~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/startup.vbs"]
+source = "windows/startup/startup.vbs"
+variants = [{ os = "windows" }]
+
+[dotfiles."~/.config/komorebi"]
+source = "windows/komorebi"
+mode = "symlink-each"
+variants = [{ os = "windows" }]
+
+[dotfiles."~/.config/whkdrc"]
+source = "windows/whkdrc/whkdrc"
+variants = [{ os = "windows" }]
+
+[dotfiles."~/.config/yasb"]
+source = "windows/yasb"
+mode = "symlink-each"
+variants = [{ os = "windows" }]
+
+[dotfiles."~/.config/wezterm"]
+source = "windows/wezterm"
+mode = "symlink-each"
+exclude = ["wezterm.lua"]
+variants = [{ os = "windows" }]
+
+[dotfiles."~/.config/wezterm/wezterm.lua"]
+source = "windows/wezterm/wezterm.lua"
+mode = "template"
+variants = [{ os = "windows" }]
+
+# Kept after the WSL2 removal: Docker Desktop still runs on WSL2 and this sets global WSL behaviour.
+[dotfiles."~/.wslconfig"]
+source = "windows/wsl/.wslconfig"
+variants = [{ os = "windows" }]
+
+# A copy, not a link: nothing needs the copy any more, a link would work too.
+[dotfiles."~/Documents/PowerShell/profile.ps1"]
+source = "windows/powershell/profile.ps1"
+mode = "copy"
+variants = [{ os = "windows" }]
+
+[dotfiles."~/.config/powershell/conf.d"]
+source = "windows/powershell/conf.d"
+mode = "symlink-each"
+exclude = ["05-theme.ps1"]
+variants = [{ os = "windows" }]
+
+[dotfiles."~/.config/powershell/conf.d/05-theme.ps1"]
+source = "windows/powershell/conf.d/05-theme.ps1"
+mode = "template"
+variants = [{ os = "windows" }]
+
+# Glance: plain links, never templates, so its Go templates ({{ }}) stay as written.
+[dotfiles."~/.glance/glance.yml"]
+source = "common/glance/glance.yml"
+variants = [{ os = ["windows", "macos"] }]
+
+[dotfiles."~/.glance/widgets"]
+source = "common/glance/widgets"
+mode = "symlink-each"
+variants = [{ os = ["windows", "macos"] }]
+
+[dotfiles."~/.glance/bookmarks.yml"]
+source = "common/glance/bookmarks.yml"
+variants = [{ os = ["windows", "macos"] }]
+
+[dotfiles."glance-extra-pages-windows"]
+source = "windows/glance/extra-pages.yml"
+variants = [{ os = "windows", target = "~/.glance/extra-pages.yml" }]
+
+[dotfiles."glance-extra-pages-macos"]
+source = "macos/glance/extra-pages.yml"
+variants = [{ os = "macos", target = "~/.glance/extra-pages.yml" }]
+
+# macOS, and bottom on Linux
+[dotfiles.bottom]
+source = "common/bottom"
+mode = "symlink-each"
+variants = [{ os = "macos", target = "~/Library/Application Support/bottom" }, { os = "linux", target = "~/.config/bottom" }]
+
+[dotfiles."~/.config/aerospace"]
+source = "macos/aerospace"
+mode = "symlink-each"
+variants = [{ os = "macos" }]
+
+[dotfiles."~/Library/LaunchAgents"]
+source = "macos/launchagents"
+mode = "symlink-each"
+variants = [{ os = "macos" }]
+
+# Ghostty: macOS, and Linux hosts that select the linux-desktop environment (GNOME).
+[dotfiles."~/.config/ghostty/config"]
+source = "common/ghostty/config"
+mode = "template"
+variants = [{ os = "macos" }, { os = "linux", profile = "linux-desktop" }]
+
+[dotfiles."ghostty-platform-macos"]
+source = "macos/ghostty/platform"
+variants = [{ os = "macos", target = "~/.config/ghostty/platform" }]
+
+[dotfiles."ghostty-platform-linux"]
+source = "linux/ghostty/platform"
+variants = [{ os = "linux", profile = "linux-desktop", target = "~/.config/ghostty/platform" }]
 
 [tasks.setup]
 description = "Set up this machine in order"
-run = [{task = "bootstrap"}, {task = "packages"}, {task = "deploy"}, {task = "tools"}]
-
-[tasks.bootstrap]
-description = "Install the pinned Dotter binary"
-run = "mise install github:SuperCuber/dotter"
+run = [{task = "packages"}, {task = "deploy"}, {task = "tools"}]
 
 [tasks.packages]
 description = "Install OS packages from the platform manifest"
@@ -25,7 +142,7 @@ run = "bash scripts/platform.sh packages"
 run_windows = "pwsh -NoProfile -File scripts/platform.ps1 packages"
 
 [tasks.preview]
-description = "Preview Dotter changes without deploying"
+description = "Show pending dotfile changes without deploying"
 run = "bash scripts/platform.sh preview"
 run_windows = "pwsh -NoProfile -File scripts/platform.ps1 preview"
 
@@ -75,12 +192,12 @@ run = "bash scripts/platform.sh platform-list"
 run_windows = "pwsh -NoProfile -File scripts/platform.ps1 platform-list"
 
 [tasks.doctor]
-description = "Validate tool selection and Dotter configuration"
+description = "Validate tool selection and the deployed dotfiles"
 run = [{task = "health"}, {task = "preview"}]
 
 [tasks.health]
 description = "Check mise and required commands"
-run = ["mise doctor","mise which dotter","python --version","go version","node --version","rustc --version","uv --version","ruff --version","bun --version","bd --version"]
+run = ["mise doctor","python --version","go version","node --version","rustc --version","uv --version","ruff --version","bun --version","bd --version"]
 
 [tasks.firefox-autoconfig]
 description = "Install Windows Firefox policy (admin)"

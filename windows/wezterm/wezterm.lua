@@ -1,3 +1,4 @@
+{%- set theme = read_toml(path="common/theme/catppuccin-mocha.toml")["theme"] -%}
 local wezterm = require('wezterm')
 local K = require('keybinds')
 local F = require('functions')
@@ -11,7 +12,7 @@ config.launch_menu = {
     { label = 'Windows PowerShell', args = { 'powershell.exe' } },
 }
 
--- Colors come from common/theme/catppuccin-mocha.toml (dotter template variables),
+-- Colors come from common/theme/catppuccin-mocha.toml (rendered by mise, mode = "template"),
 -- mapped the same way as common/ghostty/config.
 local color_table = {
     foreground = '{{theme.text}}',

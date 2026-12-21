@@ -4,9 +4,21 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 Set-Location "$PSScriptRoot/.."
 
+# Host-only dotfiles live in mise.<hostname>.toml. -E loads that file when it exists.
+$dot = @('-E', [Environment]::MachineName.ToLowerInvariant(), 'dotfiles')
+
 switch ($Task) {
-    'preview' { mise exec -- dotter --dry-run --noconfirm }
-    'deploy' { mise exec -- dotter deploy }
+    'preview' {
+        # status --missing exits 1 when anything is pending. Templates are rendered to compare.
+        $PSNativeCommandUseErrorActionPreference = $false
+        $null = mise @dot status --missing 2>&1
+        if ($LASTEXITCODE -eq 0) { 'Nothing pending: every dotfile is deployed.'; break }
+        $PSNativeCommandUseErrorActionPreference = $true
+        # diff names every pending entry; status is the fallback for a state diff cannot show
+        $pending = mise @dot diff
+        if ($pending) { 'Pending dotfile changes:'; $pending } else { mise @dot status }
+    }
+    'deploy' { mise @dot apply --yes }
     'packages' {
         $manifest = Get-Content -Raw windows/scoop.json | ConvertFrom-Json
         $root = $env:SCOOP ?? "$HOME\scoop"

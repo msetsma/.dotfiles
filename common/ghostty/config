@@ -1,4 +1,5 @@
-# Colors come from common/theme/catppuccin-mocha.toml (dotter template variables).
+{%- set theme = read_toml(path="common/theme/catppuccin-mocha.toml")["theme"] -%}
+# Colors come from common/theme/catppuccin-mocha.toml (rendered by mise, mode = "template").
 background = {{theme.base}}
 foreground = {{theme.text}}
 cursor-color = {{theme.rosewater}}
