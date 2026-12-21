@@ -8,13 +8,12 @@ cask "aerospace"
 cask "ghostty"
 
 # Dev Tools
-brew "gh"
-brew "lazygit"
-brew "lazydocker"
 brew "gopass"
 brew "cmake"
 brew "openssl"
 brew "azure-cli"
+# jq stays here: macOS ships /usr/bin/jq, and a mise shim would shadow it in scripts and LaunchAgents too.
+brew "jq"
 
 # Runtimes & Package Managers
 # mise owns dev runtimes (python, go, node, bun, uv, ruff, terraform): see common/mise/config.toml

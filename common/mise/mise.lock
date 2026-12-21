@@ -131,6 +131,12 @@ version = "2.108.0"
 backend = "aqua:cli/cli"
 specifiers = ["latest"]
 
+[tools."aqua:cli/cli"."platforms.macos-arm64"]
+checksum = "sha256:1d64e18a3b08c9c22109179b4c7e71efee59851afdcf36a67f0dbedbb77dc509"
+url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_arm64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/892606479"
+provenance = "github-attestations"
+
 [tools."aqua:cli/cli"."platforms.windows-arm64"]
 checksum = "sha256:b5c83ab9c836e89ebbe779902495565903b9eddf98688c7bf4af8898693c087e"
 url = "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_arm64.zip"
@@ -175,6 +181,12 @@ url_api = "https://api.github.com/repos/crate-ci/typos/releases/assets/815616739
 version = "0.12.0"
 backend = "aqua:d2lang/d2"
 specifiers = ["latest"]
+
+[tools."aqua:d2lang/d2"."platforms.macos-arm64"]
+checksum = "sha256:fb53ef28bfef32df520e7840fe3ce8f5c1ae65868781ae7ebe3beb681f5d8d4f"
+url = "https://github.com/d2lang/d2/releases/download/v0.12.0/d2-v0.12.0-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/908158042"
+provenance = "github-attestations"
 
 [tools."aqua:d2lang/d2"."platforms.windows-arm64"]
 checksum = "sha256:6ee6ff65f80a44b3b64a55df3a1694d9edb4db5473b111db5d239e7665e465d3"
@@ -226,6 +238,11 @@ version = "3.8.1"
 backend = "aqua:git-lfs/git-lfs"
 specifiers = ["latest"]
 
+[tools."aqua:git-lfs/git-lfs"."platforms.macos-arm64"]
+checksum = "sha256:0ba10e897e0496412cd86eacaed4ed554c97ddc29bc5c709d28faa5eaaa2222c"
+url = "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-darwin-arm64-v3.8.1.zip"
+url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/666388058"
+
 [tools."aqua:git-lfs/git-lfs"."platforms.windows-arm64"]
 checksum = "sha256:7e70990e339efab3e793affb919355b548c9a41c5b6bb52d90267bcb84ba4784"
 checksum_source = "mise-versions"
@@ -247,6 +264,11 @@ url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/66638925
 version = "8.30.1"
 backend = "aqua:gitleaks/gitleaks"
 specifiers = ["latest"]
+
+[tools."aqua:gitleaks/gitleaks"."platforms.macos-arm64"]
+checksum = "sha256:b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5"
+url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/gitleaks/gitleaks/releases/assets/378332059"
 
 [tools."aqua:gitleaks/gitleaks"."platforms.windows-arm64"]
 checksum = "sha256:d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
@@ -293,6 +315,11 @@ version = "0.25.2"
 backend = "aqua:jesseduffield/lazydocker"
 specifiers = ["latest"]
 
+[tools."aqua:jesseduffield/lazydocker"."platforms.macos-arm64"]
+checksum = "sha256:4a54d7b4abdf255b2bce9806641eac5568d5b7fbc820c1b5d3f9e34ea1367d60"
+url = "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/lazydocker_0.25.2_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/jesseduffield/lazydocker/releases/assets/399711580"
+
 [tools."aqua:jesseduffield/lazydocker"."platforms.windows-arm64"]
 checksum = "sha256:25a4f4708b7f73a0aeadde13c8d7a172baa5a1ebabccb062765c28ae93029903"
 checksum_source = "mise-versions"
@@ -314,6 +341,11 @@ url_api = "https://api.github.com/repos/jesseduffield/lazydocker/releases/assets
 version = "0.68.0"
 backend = "aqua:jesseduffield/lazygit"
 specifiers = ["latest"]
+
+[tools."aqua:jesseduffield/lazygit"."platforms.macos-arm64"]
+checksum = "sha256:fe9fec74347dd42eb82d89c85ad0cfc8182b127d64ab1abc10168ae5c810862e"
+url = "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/jesseduffield/lazygit/releases/assets/870635626"
 
 [tools."aqua:jesseduffield/lazygit"."platforms.windows-arm64"]
 checksum = "sha256:842765e15b6fd4ac6460a689db2569bb3d051bdd59ce31742c8ff54e816804b0"
