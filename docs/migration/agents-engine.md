@@ -4,11 +4,9 @@ Part of the [migration plan](../migration-plan.md). Do not start before steps 0 
 
 Target state: `~/.dotfiles-agents` holds a `mise.toml`, one data file describing the servers, a template per client, the skill sources, the instruction sources, the Python gate, the Git hooks and the Claude mods marketplace. The Python sync engine is gone.
 
-Gate: step 5 must have shown that mise dotfiles holds up on both machines, whatever is decided about Dotter.
+This step does not depend on the Dotter decision in step 5. It runs its own feature tests, below.
 
 The engine is about 2,600 lines: `bin/agent_sync.py`, `bin/agentsync/`, `bin/agent_update.py`, `bin/agent_profile.py`, `bin/jsonc.py`. The gate (`bin/clean-python`, `bin/python_gate.py`, `bin/pygate/`, `githooks/`) is a separate tool and stays.
-
-First change in this step: remove opencode. Delete its entry in `catalog/clients.toml`, `catalog/instructions/opencode-delegation.toml`, `catalog/plugins/python-clean.toml` and `python-clean.ts`, the opencode keys in the hook and server files, and the opencode text in `AGENTS.md`, the README and `docs/`. Run the engine tests and a dry-run sync afterwards. That leaves three clients to reproduce instead of four.
 
 ## What was tested
 
@@ -30,7 +28,7 @@ Read from help or docs, not run: per-skill `dirs`, GitHub skill sources, `[boots
 | Engine behaviour | Replacement | Open point |
 |---|---|---|
 | Renders each server into Claude Code, Claude Desktop and Codex | One `servers.toml` read by a template per client, applied as merge entries | The contract below must be reproduced |
-| Replaces whole managed entries, removing stale keys, while keeping Codex `tools` approvals | Reconcile helper | Merge alone cannot do this |
+| Replaces whole managed entries, removing stale keys, while keeping Codex `tools` approvals | Reconcile helper with an ownership record | Merge alone cannot do this |
 | Tags, named excludes, client auto-detection, local overrides | Tag filtering in templates, values from the per-machine file | Auto-detection and arbitrary overrides have no direct equivalent |
 | Rewrites served servers to `http` with an `Authorization` header for some clients | Template logic plus a secret source | How the token is supplied without printing it or committing it |
 | Validates ports, collisions and the required token | A check task | Must exist before the engine is deleted |
@@ -48,6 +46,7 @@ Read from help or docs, not run: per-skill `dirs`, GitHub skill sources, `[boots
 | Retirement list | Reconcile helper | |
 | Unmanaged-items report | None | Dropped unless wanted |
 | pi packages | None | Unused today |
+| Antigravity skills, copied because it skips nested links | A copy entry per skill, tracked in the ownership record | Test real discovery in Antigravity, including mise's extra built-in skill |
 
 Rendering contract to reproduce:
 
@@ -61,19 +60,28 @@ Rendering contract to reproduce:
 
 Environment references that the client resolves at launch must stay unresolved in the rendered output.
 
+## Contracts to settle before building
+
+- **Ownership record.** Merge cannot see what was removed once the definition is gone. The reconcile helper keeps a record of every entry, key, link and block it wrote, per target, and removes what is in the record but no longer in the source. Writes are atomic. An interrupted run is detected and finished on the next run. Deletion fixtures are mandatory.
+- **Secrets.** Tokens come from Keychain or environment variables and are never in a tracked file. A rendered client config or plist may hold one when the client needs it there, written at mode 0600 outside Git. Nothing logs a rendered entry.
+- **All clients, not three.** Claude Code, Claude Desktop and Codex get MCP servers. Antigravity and pi get skills and instructions. Antigravity skips nested links, so its skills are copied, not linked. The active skill pack (`catalog/skillpacks/pstack-t3.toml`) targets Antigravity from a named branch.
+- **Private file.** Add `mise.local.toml` to the agents repo's `.gitignore` before it is first used.
+
 ## How to move it
 
-The engine's entry point imports every module, the unmanaged report imports three of them, and the updater imports the skill pack code. Deleting modules one at a time would break the kinds not yet moved. So:
+The engine's entry point imports every module, and the updater shares the catalog. An empty catalog is not a no-op: the engine treats it as "remove everything of this kind". `serve.py:69-82` unloads and deletes plists that are not in the catalog, `skills.py:34-43` removes links, and `instructions.py:89-112` removes blocks. So:
 
-1. Build the mise side beside the engine, one kind at a time, with the engine untouched and still in use.
-2. For each kind, prove equivalence on fixtures, not on live files: run the old renderer and the new one against the same empty, populated, drifted and partly removed inputs, and compare parsed values. Apply twice and require the second run to change nothing.
-3. Cut a kind over by emptying it in the catalog, so the engine has nothing to do for it, and letting mise own it. The engine keeps running for the rest.
-4. After every kind is cut over and both machines pass the baseline checks, delete the engine, its wrappers and its tests in one change. Move anything still needed out of `catalog/` first: skill folders, instruction sources, and the private local files.
-5. Replace the `Makefile` with mise tasks and have `update` in `~/.dotfiles` call the agents update task. Then Scoop `make` can go.
-6. Rewrite `AGENTS.md` and the README for the new layout.
+1. Remove opencode first: its entry in `catalog/clients.toml`, `catalog/instructions/opencode-delegation.toml` and `.md`, `catalog/plugins/python-clean.toml` and `python-clean.ts`, the renderer branches in `bin/agentsync/` (`catalog.py:157`, `common.py:141`, `instructions.py:26`, `mcp.py:32,75,81`), the comment in `bin/clean-python`, the tests that name it, and the docs. Run the tests and a dry-run sync.
+2. Add a per-kind switch to the old engine, covering the syncer, the updater and the service reconciler. With a kind switched off the engine neither writes nor removes anything of that kind. Test it.
+3. Build the mise side beside the engine, one kind at a time.
+4. For each kind, prove equivalence on fixtures, not live files: run the old renderer and the new one against the same empty, populated, drifted and partly removed inputs and compare parsed values. Apply twice and require the second run to change nothing.
+5. Cut a kind over by switching it off in the engine and on in mise. Then run both implementations twice, including an update, and confirm neither touches what the other owns. Way back: flip the switch.
+6. After every kind is cut over and both machines pass the baseline checks, delete the engine, its wrappers and its tests in one change. Move what is still needed out of `catalog/` first: skill folders, instruction sources and the private local files.
+7. Replace the `Makefile` with mise tasks. The replacement update task must work before the `Makefile` goes. Have `update` in `~/.dotfiles` call it. Then `make` can leave Windows.
+8. Rewrite `AGENTS.md` and the README for the new layout.
 
-Order of kinds: skills, skill packs, instruction blocks, MCP servers, hooks, Claude Code plugins, vendor repos, LaunchAgents, version updates including Databricks, retirement.
+Order of kinds: skills, skill packs, instruction blocks, MCP servers, hooks, Claude Code plugins, vendor repos, LaunchAgents, version updates including Databricks, retirement. LaunchAgents and version updates read the MCP server definitions, so the shared source data stays in place until they have moved.
 
-What is given up, knowingly: the unmanaged-items report, pi package management, client auto-detection, and automatic cleanup unless the reconcile helper covers it.
+What is given up, knowingly: the unmanaged-items report and client auto-detection. pi package management is unused today.
 
-- Check after each kind: fixtures match, the live result matches the baseline in redacted form, a second apply changes nothing, and the servers, skills, hooks, plugin load order and jobs from the baseline still work on both machines. The gate tests still pass.
+Check after each kind: fixtures match, the live result matches the baseline in redacted form, a second apply changes nothing, and the servers, skills, hooks, plugin load order and jobs from the baseline still work on both machines. The gate tests still pass.

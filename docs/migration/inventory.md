@@ -14,7 +14,7 @@ Sources: `common/mise/config.toml`, `windows/scoop.json`, `Brewfile`, `uv-tools.
 | uv tools | `uv tool list` | same |
 | Everything | `mise run doctor` | same |
 
-Every mise tool must resolve to the mise shims folder, and no second copy may appear on PATH.
+Every tool has one owner. Prove it by the package receipt and the resolved executable, not by PATH alone. Cargo tools resolve through the mise shims folder while Cargo owns them, and `rustc` legitimately appears twice. The lists below are the target. Tools still being placed are named at the end of each machine and are settled in the step 6 table.
 
 ## Windows PC
 
@@ -62,7 +62,7 @@ Every mise tool must resolve to the mise shims folder, and no second copy may ap
 - [ ] PowerShell 7 (`pwsh`), from the standalone installer
 - [ ] bottom (`btm`) and coreutils, from Cargo
 
-**Scoop** (each is checked against mise in step 6 and moves if mise can install it)
+**Scoop** (each is tried against mise in step 6 and moves if mise can install it. 7zip and make have registry entries)
 
 - [ ] 7zip
 - [ ] autohotkey
@@ -95,11 +95,11 @@ Every mise tool must resolve to the mise shims folder, and no second copy may ap
 
 **Gone**
 
-Neovim and its helpers (tree-sitter, luarocks, stylua, lua, lua51), gcc, cmake, Herdr, the SSH server, the WSL `Ubuntu` distro, Moshi, the Scoop copies of every tool that moved, standalone Obsidian, the old JetBrainsMono installer, Rust 1.92.0 and 1.100.1, extra mise versions.
+Neovim and its helpers (tree-sitter, luarocks, stylua, lua, lua51), gcc, cmake, Herdr with its session data, the SSH server capability and both firewall rules, the WSL `Ubuntu` distro, Moshi and its logon entry, the Scoop copies of every tool that moved, standalone Obsidian, the old JetBrainsMono installer, Rust 1.92.0 and 1.100.1, extra mise versions.
 
 **Still to place in the step 6 table**
 
-graphviz, firacode and tinynvidiaupdatechecker (in Scoop, outside the manifest). Cargo installs cargo-update, sccache and zoetrope. Chocolatey and the VS 2019 build tools.
+graphviz, firacode and tinynvidiaupdatechecker (in Scoop, outside the manifest). Cargo installs cargo-update, sccache and zoetrope. The Claude and Codex executables, the npm `vsce` package and the other npm wrappers. Chocolatey and the VS 2019 build tools. Dotter, until step 5 decides.
 
 ## Mac
 
@@ -130,7 +130,6 @@ graphviz, firacode and tinynvidiaupdatechecker (in Scoop, outside the manifest).
 - [ ] gh
 - [ ] lazygit
 - [ ] lazydocker
-- [ ] gopass
 - [ ] cmake
 - [ ] databricks (`databricks-cli`)
 - [ ] jq
@@ -138,6 +137,8 @@ graphviz, firacode and tinynvidiaupdatechecker (in Scoop, outside the manifest).
 - [ ] cloudflared
 - [ ] d2
 - [ ] llmfit
+- [ ] git-lfs
+- [ ] tflint, from a cask
 
 **mise, moving from npm globals**
 
@@ -151,14 +152,15 @@ graphviz, firacode and tinynvidiaupdatechecker (in Scoop, outside the manifest).
 - [ ] Fonts: JetBrains Mono, Hack and Fira Code Nerd Fonts
 - [ ] openssl
 - [ ] azure-cli
-- [ ] imagemagick and ghostscript
+- [ ] imagemagick and ghostscript, unless imagemagick installs through mise
+- [ ] Casks awaiting confirmation: bitwarden, obsidian, imcp, capso, git-credential-manager
 
 **uv tools**
 
 - [ ] apple-mailbox-mcp
 - [ ] entra-mcp
 - [ ] gh-insights
-- [ ] cookiecutter and litellm, moved from pipx
+- [ ] cookiecutter, moved from pipx
 
 **Outside every manager**
 
@@ -178,11 +180,11 @@ graphviz, firacode and tinynvidiaupdatechecker (in Scoop, outside the manifest).
 
 **Gone**
 
-Neovim and its helpers, lua, Herdr, Homebrew's mise, uv, node, pnpm and yarn, the uv tool copy of ruff, pipx, ccusage, ghcup and `~/.ghcup`, the Homebrew tools listed for removal in [mac-homebrew.md](mac-homebrew.md), SwiftBar and SketchyBar leftovers, Hermes.
+Neovim and its helpers, lua, Herdr and `~/.config/herdr`, Homebrew's mise, uv, node, pnpm and yarn, the uv tool copy of ruff, pipx, litellm, gopass and gnupg, ccusage, ghcup and `~/.ghcup`, the WezTerm and SuperCollider casks, the root-owned npm leftovers in `/usr/local`, the Homebrew tools listed for removal in [mac-homebrew.md](mac-homebrew.md), SwiftBar and SketchyBar leftovers, Hermes.
 
 **Still to place in the step 6 table**
 
-npm globals dsh, copilot, codex, dmux, lat.md and prime-agent. The seven taps outside the Brewfile.
+npm globals dsh, copilot, codex, dmux, lat.md and prime-agent. The unmanaged binaries in `~/.local/bin`. Docker Desktop, Postman, Shottr, VS Code and T3 Code. The casks kap, github, sf-symbols and snip, and gitleaks, which await confirmation for removal.
 
 ## Both machines, from `~/.dotfiles-agents`
 
@@ -194,6 +196,7 @@ npm globals dsh, copilot, codex, dmux, lat.md and prime-agent. The seven taps ou
 
 ## Both machines, from this repo
 
-- [ ] Every config in the deploy list is linked, and the preview shows nothing pending
-- [ ] `~/.config/git/ignore` holds the base global ignore
+- [ ] Every config in the deploy list is linked or copied as declared, and the preview shows nothing pending
+- [ ] `~/.config/git/ignore` holds the base global ignore, and `git config --global core.excludesfile` is unset
+- [ ] A second setup run installs nothing
 - [ ] A fresh shell starts without errors: PowerShell and Nushell on Windows, zsh on the Mac
