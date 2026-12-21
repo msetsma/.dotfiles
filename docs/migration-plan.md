@@ -223,6 +223,8 @@ Way back: reinstall PowerShell 7 from PowerShell 5.1 with its original installer
 
 **Additions the owner asked for.** Windows: lazydocker and git-lfs through mise, Hack Nerd Font through Scoop, plain Fira Code into the manifest. Mac: shellcheck, golangci-lint and coreutils through mise. Scope each mise entry to its machine with `os`.
 
+**Shadowing.** After each mise install, compare the shims folder before and after. A package that ships many single commands must not shadow system ones. `aqua:uutils/coreutils` does (about 100 shims such as `ls`, `date`, `sort`), so coreutils uses the `cargo:` backend, which builds one multi-call binary.
+
 **Prompt tools.** After moving Starship, carapace or vivid, regenerate the init caches (`rld -Regen`), confirm they hold no Scoop or version-folder path, and check the prompt in a fresh shell. On the Mac, check what path Starship writes into the prompt when it runs through a shim. Measure shell start time before and after.
 
 **mise on the Mac.** All 57 shims are links to `/opt/homebrew/bin/mise`. Install standalone mise, run `mise reshim --force`, and confirm with `readlink` that the shims point at the new binary. Re-run the service checks. Only then remove mise from the `Brewfile`, `README.md` and Homebrew. Way back: `brew install mise` and reshim.

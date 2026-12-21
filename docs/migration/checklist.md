@@ -51,7 +51,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Tool | Windows | Mac |
 |---|---|---|
 | Nushell | ✗ removed | |
-| PowerShell 7 | ☐ **mise** ← standalone installer | |
+| PowerShell 7 | ☐ **mise** installed. The standalone copy goes with `admin-step6.ps1` | |
 | zsh | | ☐ Manual (ships with macOS) |
 | Starship | ☑ **mise** | ☐ **mise** ← Homebrew |
 | zoxide | ✗ removed | |
@@ -171,16 +171,17 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | graphviz, sccache, AutoHotkey, yazi, claude-agent-acp | ☑ gone | |
 | The uv tool entra-mcp | ☑ gone | |
 | npm wrappers in `%APPDATA%\npm` | ☑ gone | |
-| Chocolatey and the VS 2019 build tools | ☐ gone | |
+| Chocolatey and the VS 2019 build tools | ☐ gone (`admin-step6.ps1`) | |
 | cloudflared, imagemagick, ghostscript, cookiecutter, gh-insights | | ☐ gone |
 | The `local.aerospace-watch` job and its script | | ☐ gone |
 | opencode leftovers | ☐ gone | ☐ gone |
 | Moshi, its logon entry and folders | ☑ gone | |
-| OpenSSH server, both firewall rules, the default-shell registry value | ☐ gone | |
+| OpenSSH server, both firewall rules, the default-shell registry value | ☐ gone (`admin-step2.ps1`) | |
 | WSL `Ubuntu` distro | ☑ gone | |
-| Rust 1.92.0 and 1.100.1 toolchains | ☐ gone | |
+| Rust 1.92.0 and 1.100.1 toolchains | ☑ gone | |
 | Extra mise versions (go 1.27.5, python 3.15.0, 3.12.16) | ☑ gone | |
-| Standalone Obsidian, old JetBrainsMono installer | ☐ gone | |
+| Standalone Obsidian | ☑ gone | |
+| Old JetBrainsMono installer, standalone PowerShell 7 | ☐ gone (`admin-step6.ps1`) | |
 | Old copy of every tool that moved | ☐ gone | ☐ gone |
 | Homebrew uv and node | | ☑ gone |
 | Homebrew mise, pnpm, yarn | | ☐ gone |
