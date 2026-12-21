@@ -48,7 +48,7 @@ Path policy: every breakage found so far was a version-specific path saved somew
 - Be aggressive. When something stands in the way of the rule, remove or change it.
 - Login shells and prompt tools go to mise too. See rule 3.
 - Old Rust toolchains go, including 1.100.1. au05-companion is moved to the current stable toolchain.
-- LocalSend on Windows: remove the Scoop copy and install it through mise. It is not in the registry. `github:localsend/localsend` lists versions and the release has a Windows zip, but the install itself is untested. Autostart must point at a path that survives upgrades. LocalSend on the Mac is untouched unless it is found there, and a Mac build through mise is not possible because the release is a `.dmg`.
+- LocalSend on Windows: remove the Scoop copy and install it through mise. It is not in the registry. `github:localsend/localsend` lists versions and the release has a Windows zip, but the install itself is untested. Autostart must point at a path that survives upgrades. On the Mac it is installed as a Homebrew cask and stays one, because the release is a `.dmg`, which mise cannot install.
 - Scoop gcc and cmake are removed, not moved.
 - Herdr is owned by mise on both machines. The standalone copies and their updater go, after checking what Moshi launches over SSH.
 - Dotter is replaced by mise dotfiles if the step 5 proof of concept passes, with real symlinks on Windows.
@@ -60,7 +60,14 @@ Path policy: every breakage found so far was a version-specific path saved somew
 ## Open decisions
 
 2. **Editor.** What replaces `nvim` as `EDITOR` and `VISUAL`. Recommended `code --wait`. Zed is the alternative on Windows.
-3. **Extra Homebrew tools on the Mac.** 28 leaves sit outside the Brewfile. A usage audit on the Mac produces a recommendation per tool. The owner confirms it before step 6.
+3. **Extra Homebrew tools on the Mac.** A usage audit ran on the Mac on 21 December 2026. All 28 were installed on request and no other formula needs any of them. Timestamped shell history covers only 11 May to 21 December 2026, so "no use found" is weak for anything installed before May. Recommendation, awaiting confirmation:
+   - Move to mise: databricks (as `databricks-cli`, 30 uses, last on 2 December), jq, azure-functions-core-tools (two work Makefiles run `func start`), cloudflared (one demo script), d2 (one README command), llmfit (3 uses). ccusage is not in the registry. Try the npm backend, untested.
+   - Already covered: pnpm comes from corepack in mise, so the Homebrew copy just goes.
+   - Stay in Homebrew: imagemagick and ghostscript, kept as a pair. mise offers imagemagick only through conda.
+   - Remove: semgrep, pulumi, deno, trivy, vhs, nnn, parallel, fabric-ai, tealdeer, broot, yazi, dprint, witr (with the unused `witr-fzf` function), cmake-docs, wget, zellij (37 uses, none since 21 May, config already archived).
+   - Remove pipx after moving cookiecutter and litellm to uv tools.
+   - Owner to say: ghcup. It manages `~/.ghcup` (GHC 9.10.3), used by the Neovim Tidal plugin, which is going, and by `~/dev/music/Makefile`.
+   - LocalSend is on the Mac as the Homebrew cask `localsend`, outside the Brewfile. mise cannot install a `.dmg`, so it stays a cask and is added to the Brewfile.
 
 Decisions 1 and 4 to 9 are settled and listed above. The numbers are kept because later steps refer to them.
 
