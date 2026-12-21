@@ -25,19 +25,14 @@ path=("${path_dirs[@]}" "${path[@]}")
 export PATH
 
 # ─────────────────────────────────────────────────────────────
-# 3. Terminal integrations
-# ─────────────────────────────────────────────────────────────
-source "$_zsh_source_dir/integrations/tmux/init.zsh"
-
-# ─────────────────────────────────────────────────────────────
-# 4. Secrets & aliases
+# 3. Secrets & aliases
 # ─────────────────────────────────────────────────────────────
 [[ -r "$ZDOTDIR/.secrets.zsh" ]] && source "$ZDOTDIR/.secrets.zsh"
 source "$_zsh_source_dir/adapters.zsh"
 source "$_zsh_source_dir/aliases.zsh"
 
 # ─────────────────────────────────────────────────────────────
-# 5. Zinit
+# 4. Zinit
 # ─────────────────────────────────────────────────────────────
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 _zinit_available=0
@@ -60,7 +55,7 @@ else
 fi
 
 # ─────────────────────────────────────────────────────────────
-# 6. Function & completion paths
+# 5. Function & completion paths
 # ─────────────────────────────────────────────────────────────
 # Package manager completion definitions.
 [[ -n "$PKG_PREFIX" ]] && fpath+=("$PKG_PREFIX/share/zsh/site-functions")
@@ -90,7 +85,7 @@ fpath=(
 )
 
 # ─────────────────────────────────────────────────────────────
-# 7. Completion behavior
+# 6. Completion behavior
 # ─────────────────────────────────────────────────────────────
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
@@ -106,7 +101,7 @@ fi
 (( _zinit_available )) && zinit cdreplay -q
 
 # ─────────────────────────────────────────────────────────────
-# 8. Custom function autoloads & keybindings
+# 7. Custom function autoloads & keybindings
 # ─────────────────────────────────────────────────────────────
 for func_dir in "${_zsh_function_dirs[@]}"; do
   for func_file in "$func_dir"/*(N-.); do
@@ -117,7 +112,7 @@ done
 [[ -o interactive && -t 0 ]] && source "$_zsh_source_dir/keybindings.zsh"
 
 # ─────────────────────────────────────────────────────────────
-# 9. fzf
+# 8. fzf
 # ─────────────────────────────────────────────────────────────
 # `fzf --zsh` needs fzf >= 0.48 (distro packages often ship older).
 autoload -Uz is-at-least
@@ -132,13 +127,13 @@ export FZF_CTRL_T_OPTS="
   --bind 'ctrl-/:change-preview-window(down|hidden|)'"
 
 # ─────────────────────────────────────────────────────────────
-# 10. Prompt & runtime managers
+# 9. Prompt & runtime managers
 # ─────────────────────────────────────────────────────────────
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 (( $+commands[mise] ))     && eval "$(mise activate zsh)"
 
 # ─────────────────────────────────────────────────────────────
-# 11. Sensible zsh defaults (previously provided by OMZ)
+# 10. Sensible zsh defaults (previously provided by OMZ)
 # ─────────────────────────────────────────────────────────────
 # History
 HISTFILE="$ZDOTDIR/.zsh_history"
@@ -157,7 +152,7 @@ setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_VERIFY EXTENDED_HIS
 setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_SILENT
 
 # ─────────────────────────────────────────────────────────────
-# 12. Interactive plugins (syntax highlighting must stay last)
+# 11. Interactive plugins (syntax highlighting must stay last)
 # ─────────────────────────────────────────────────────────────
 if (( _zinit_available )); then
   ZSH_AUTOSUGGEST_STRATEGY=(history completion)

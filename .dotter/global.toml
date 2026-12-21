@@ -6,7 +6,6 @@
 "common/starship" = "~/.config"
 "common/zsh" = "~/.config/zsh"
 "common/bash" = "~/.config/bash"
-"common/tmux/tmux.conf" = "~/.tmux.conf"
 "common/uv" = "~/.config/uv"
 # template (a copy, not a link): tools append their own entries to this file
 "common/git/ignore" = { target = "~/.config/git/ignore", type = "template" }

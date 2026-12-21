@@ -4,9 +4,8 @@ tap "nikitabobko/tap"
 # Window Management
 cask "aerospace"
 
-# Terminal & Multiplexer
+# Terminal
 cask "ghostty"
-brew "tmux"
 
 # Shell
 brew "starship"

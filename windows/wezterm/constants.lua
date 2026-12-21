@@ -59,7 +59,6 @@ M.process_icons = {
     ['sed'] = nerdfonts.md_text_box,
     ['sudo'] = nerdfonts.fa_hashtag,
     ['terraform'] = nerdfonts.dev_terraform,
-    ['tmux'] = nerdfonts.dev_terminal,
     ['top'] = nerdfonts.md_chart_bar,
     ['traceroute'] = nerdfonts.md_router,
     ['tsc'] = nerdfonts.dev_typescript,

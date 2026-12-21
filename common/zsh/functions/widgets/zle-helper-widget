@@ -15,7 +15,6 @@ helper_rows=(
   $'redo\tredo last undone command-line edit\tredo'
   $'start\tmove cursor to beginning of line\tstart'
   $'end\tmove cursor to end of line\tend'
-  $'tmux-output\tcopy last tmux command output\ttmux-output'
 )
 
 local row name description action
@@ -113,10 +112,6 @@ case "$selected" in
     ;;
   end)
     CURSOR=${#BUFFER}
-    ;;
-  tmux-output)
-    zle clip-widget
-    return $?
     ;;
 esac
 

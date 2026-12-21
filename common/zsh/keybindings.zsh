@@ -20,9 +20,6 @@ _zsh_bind_widget_key cmds-fzf-widget '^g'
 # Command-line editing helper.
 _zsh_bind_widget_key zle-helper-widget '^[h' '^[H' '\M-h' '\M-H'
 
-# Copy the last tmux command output.
-_zsh_bind_widget_key clip-widget '^[y' '^[Y' '\M-y' '\M-Y'
-
 unfunction _zsh_bind_widget_key
 
 # Ctrl+_ undoes (Ghostty sends it for Cmd+Z); viins self-inserts it by default.

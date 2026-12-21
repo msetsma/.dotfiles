@@ -14,7 +14,7 @@ _ccwt_root() {
   }
 }
 
-# Create a worktree + branch, sync the Python env, then launch an agent.
+# Create a worktree + branch, sync the Python env, then enter the worktree.
 # Usage: ccwt <feature-name> [--no-launch]
 ccwt() {
   local name="$1"
@@ -55,15 +55,8 @@ ccwt() {
     return 0
   fi
 
-  # In tmux: new window per agent so a lead session can read it by name.
-  # Outside tmux: just drop into the directory.
-  if [[ -n "$TMUX" ]]; then
-    tmux new-window -c "$dir" -n "$name" claude
-    echo "ccwt: launched agent in tmux window '$name'"
-  else
-    cd "$dir" || return 1
-    echo "ccwt: in $dir on $branch, launch with: claude"
-  fi
+  cd "$dir" || return 1
+  echo "ccwt: in $dir on $branch, launch with: claude"
 }
 
 # List active worktrees with their branches.
@@ -98,11 +91,6 @@ ccwt-rm() {
   if [[ "$force" == 0 ]] && [[ -n "$(git -C "$dir" status --porcelain)" ]]; then
     echo "ccwt-rm: $dir has uncommitted changes. Commit them or pass --force." >&2
     return 1
-  fi
-
-  # Close the matching tmux window if one exists.
-  if [[ -n "$TMUX" ]] && tmux list-windows -F '#W' | grep -qx "$name"; then
-    tmux kill-window -t "$name" 2>/dev/null
   fi
 
   local rm_flags=(--force)

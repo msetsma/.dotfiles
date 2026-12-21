@@ -2,7 +2,7 @@
 #
 # Convention: a worktree for feature <name> on repo <repo> lives at the sibling
 # path "<repo>-<name>" on branch "feat/<name>", so listing and teardown need no
-# bookkeeping. Inside WezTerm a new tab replaces the zsh version's tmux window.
+# bookkeeping. Inside WezTerm, ccwt launches claude in a new tab.
 
 def _ccwt-root []: nothing -> string {
     let result = ^git rev-parse --show-toplevel | complete
