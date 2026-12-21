@@ -129,7 +129,15 @@ export FZF_CTRL_T_OPTS="
 # 9. Prompt & runtime managers
 # ─────────────────────────────────────────────────────────────
 (( $+commands[starship] )) && eval "$(starship init zsh)"
-(( $+commands[mise] ))     && eval "$(mise activate zsh)"
+# Full activation only on a terminal. GUI apps (T3 Code, Claude desktop) snapshot
+# PATH from `zsh -ilc` without one, so they get only the stable shims folder.
+if (( $+commands[mise] )); then
+  if [[ -t 0 && -t 1 ]]; then
+    eval "$(mise activate zsh)"
+  else
+    eval "$(mise activate zsh --shims)"
+  fi
+fi
 
 # ─────────────────────────────────────────────────────────────
 # 10. Sensible zsh defaults (previously provided by OMZ)

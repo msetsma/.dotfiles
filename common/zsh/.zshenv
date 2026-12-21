@@ -13,7 +13,7 @@ typeset -gU path PATH
 if [[ -d "$BUN_INSTALL/bin" ]]; then
   path=("$BUN_INSTALL/bin" "${path[@]}")
 fi
-# mise shims give non-interactive shells the mise runtimes; .zshrc runs `mise activate` for interactive ones
+# mise shims give non-interactive shells the mise runtimes; .zshrc runs `mise activate` for terminal ones
 if [[ -d "$HOME/.local/share/mise/shims" ]]; then
   path=("$HOME/.local/share/mise/shims" "${path[@]}")
 fi
