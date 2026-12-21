@@ -1,0 +1,8 @@
+# Login shells only. On macOS, /etc/zprofile runs path_helper after .zshenv and
+# moves user PATH entries behind the system dirs, so put mise shims back in front.
+# Interactive shells still get `mise activate` from .zshrc, which goes ahead of these.
+if [[ -d "$HOME/.local/share/mise/shims" ]]; then
+  typeset -gU path PATH
+  path=("$HOME/.local/share/mise/shims" "${path[@]}")
+  export PATH
+fi

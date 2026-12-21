@@ -1,0 +1,2 @@
+# Pages only this machine shows, included at the end of common/glance/glance.yml.
+# The work Mac adds none; Windows deploys windows/glance/extra-pages.yml here instead.

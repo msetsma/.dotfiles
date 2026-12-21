@@ -1,11 +1,9 @@
 # Taps
 tap "nikitabobko/tap"
-tap "oven-sh/bun"
 
 # Window Management
 cask "aerospace"
 
-# Apps
 # Terminal & Multiplexer
 cask "ghostty"
 brew "tmux"
@@ -22,6 +20,7 @@ brew "fastfetch"
 
 # Dev Tools
 brew "neovim"
+brew "tree-sitter-cli"
 brew "gh"
 brew "lazygit"
 brew "lazydocker"
@@ -31,12 +30,11 @@ brew "openssl"
 brew "azure-cli"
 
 # Runtimes & Package Managers
+# mise owns dev runtimes (python, go, node, bun, lua, uv, ruff, terraform): see common/mise/config.toml
 brew "mise"
+# uv and node stay in brew because LaunchAgents, MCP configs and Hermes point at /opt/homebrew/bin directly
 brew "uv"
 brew "node"
-brew "oven-sh/bun/bun"
-brew "lua"
-brew "go"
 
 # Fonts
 cask "font-jetbrains-mono-nerd-font"

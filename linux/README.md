@@ -8,15 +8,15 @@ GUI layer for a native Linux desktop. Target machine: Surface Pro 7 (`mitch-linu
 # git + a compiler first (Fedora shown; Ubuntu: sudo apt install git curl build-essential)
 sudo dnf install -y git curl gcc
 
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-. "$HOME/.cargo/env"
-cargo install cargo-make
+curl -fsSL https://mise.run | sh
+export PATH="$HOME/.local/bin:$PATH"
 
 git clone git@github.com:msetsma/.dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
-cargo make linux-surface   # optional; reboot after
-cargo make init
-cargo make linux-desktop
+mise trust
+mise run linux-surface   # optional; reboot after
+mise run setup
+mise run linux-desktop
 ```
 
 Log out and back in so zsh (login shell), the hostname, and GNOME workspaces take effect.
@@ -36,6 +36,6 @@ Log out and back in so zsh (login shell), the hostname, and GNOME workspaces tak
 
 - **AeroSpace tiling and app-focus binds** (`ctrl+alt+cmd+<key>`): GNOME has no tiling. Hyprland would fit these, but touch and pen on the Surface are much better on GNOME.
 - **Ghostty quick terminal**: needs `wlr-layer-shell`, which GNOME does not implement.
-- **Glance**: config lives in `macos/glance/` and `windows/glance/`; add a `linux/glance/` copy plus a systemd user unit if wanted.
+- **Glance**: shared config lives in `common/glance/`, with per-OS `extra-pages.yml` in `macos/glance/` and `windows/glance/`; add a `linux/glance/extra-pages.yml` plus a systemd user unit if wanted.
 - **LaunchAgents** (`entra` cache refresh): would become a systemd user timer.
 - **Firefox Betterfox**: `windows/firefox/user.js` works here too; map it in `.dotter/mitch-linux.toml` once the profile dir exists (`~/.mozilla/firefox/<id>.default-release/user.js`).

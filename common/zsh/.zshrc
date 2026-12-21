@@ -18,8 +18,8 @@ path_dirs=(
   "$GOPATH/bin"
 )
 
+(( IS_MAC )) && path_dirs=("/usr/local/bin" "${path_dirs[@]}")  # Intel fallback, after Homebrew
 [[ -n "$PKG_PREFIX" ]] && path_dirs=("$PKG_PREFIX/bin" "${path_dirs[@]}")
-(( IS_MAC )) && path_dirs=("/usr/local/bin" "${path_dirs[@]}")  # Intel fallback
 
 path=("${path_dirs[@]}" "${path[@]}")
 export PATH
@@ -168,4 +168,4 @@ fi
 (( IS_MAC )) && export PATH="/opt/homebrew/sbin:$PATH"
 
 # opencode
-export PATH="$HOME/.opencode/bin:$PATH"
+[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"

@@ -1,0 +1,21 @@
+# Hacker News front page, filtered to AI stories by title
+- type: custom-api
+  title: AI on the HN Front Page
+  title-url: https://news.ycombinator.com
+  cache: 30m
+  url: https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=60
+  template: |
+    <ul class="list list-gap-14 collapsible-container" data-collapse-after="6">
+    {{ range sortByInt "points" "desc" (.JSON.Array "hits") }}
+      {{ if findMatch "(?i)\\b(ai|llms?|claude|gpt|openai|anthropic|gemini|models?|agents?|agentic|inference|mcp)\\b" (.String "title") }}
+      <li>
+        <a class="size-title-dynamic color-primary-if-not-visited" href="{{ if .String "url" }}{{ .String "url" }}{{ else }}https://news.ycombinator.com/item?id={{ .String "objectID" }}{{ end }}" target="_blank">{{ .String "title" }}</a>
+        <ul class="list-horizontal-text">
+          <li>{{ .Int "points" }} points</li>
+          <li><a href="https://news.ycombinator.com/item?id={{ .String "objectID" }}" target="_blank">{{ .Int "num_comments" }} comments</a></li>
+          <li {{ .String "created_at" | parseTime "rfc3339" | toRelativeTime }}></li>
+        </ul>
+      </li>
+      {{ end }}
+    {{ end }}
+    </ul>

@@ -1,0 +1,73 @@
+# Pages only this machine shows, included at the end of common/glance/glance.yml.
+# The work Mac deploys macos/glance/extra-pages.yml here instead.
+- name: Hobbies
+  columns:
+    - size: full
+      widgets:
+        - type: videos
+          title: Watches & Golf
+          style: grid-cards
+          collapse-after-rows: 2
+          channels:
+            - UCq3O2WzAtAEAXP8BU1lifxA # This Watch, That Watch
+            - UCB0NRdlQ6fBYQX8W8bQyoDA # TPI - Titleist Performance Institute
+
+        - type: rss
+          title: Watches
+          limit: 12
+          collapse-after: 6
+          cache: 2h
+          feeds:
+            - url: https://www.hodinkee.com/articles/rss.xml
+              title: Hodinkee
+            - url: https://monochrome-watches.com/feed/
+              title: Monochrome
+            - url: https://www.fratellowatches.com/feed/
+              title: Fratello
+
+    - size: small
+      widgets:
+        - type: custom-api
+          title: PGA Leaderboard
+          title-url: https://www.espn.com/golf/leaderboard
+          cache: 30m
+          url: https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard
+          template: |
+            {{ $e := index (.JSON.Array "events") 0 }}
+            <p class="color-highlight">{{ $e.String "name" }}</p>
+            <p class="size-h6 color-subdue margin-bottom-10">{{ $e.String "status.type.description" }}</p>
+            <ul class="list list-gap-4">
+            {{ range slice (sortByInt "order" "asc" ($e.Array "competitions.0.competitors")) 0 8 }}
+              <li class="flex justify-between"><span>{{ .Int "order" }}. {{ .String "athlete.displayName" }}</span><span class="color-highlight">{{ .String "score" }}</span></li>
+            {{ end }}
+            </ul>
+
+        # Sleeper's player map is ~14 MB, so this refreshes rarely
+        - type: custom-api
+          title: Trending Adds (Sleeper, 24h)
+          title-url: https://sleeper.com
+          cache: 6h
+          url: https://api.sleeper.app/v1/players/nfl/trending/add?lookback_hours=24&limit=10
+          template: |
+            {{ $players := newRequest "https://api.sleeper.app/v1/players/nfl" | getResponse }}
+            <ul class="list list-gap-4">
+            {{ range .JSON.Array "" }}
+              {{ $id := .String "player_id" }}
+              <li class="flex justify-between">
+                {{ if $players.JSON.Exists (concat $id ".full_name") }}
+                <span>{{ $players.JSON.String (concat $id ".full_name") }}
+                  <span class="color-subdue size-h6">{{ $players.JSON.String (concat $id ".position") }} {{ $players.JSON.String (concat $id ".team") }}</span></span>
+                {{ else }}<span>{{ $id }} <span class="color-subdue size-h6">DEF</span></span>{{ end }}
+                <span class="color-positive">+{{ .Int "count" | formatApproxNumber }}</span>
+              </li>
+            {{ end }}
+            </ul>
+
+        - type: rss
+          title: Dynasty
+          limit: 10
+          collapse-after: 6
+          cache: 2h
+          feeds:
+            - url: https://www.dynastynerds.com/feed/
+              title: Dynasty Nerds

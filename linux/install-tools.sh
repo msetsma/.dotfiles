@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Native Linux tool install (the Brewfile equivalent). WSL2 uses the wsl-tools
-# task in Makefile.toml instead.
-#
+# Native Linux packages and extras. WSL runs through scripts/platform.sh.
+
 # Detects dnf, apt, or pacman, installs what the distro packages, then fills
 # gaps (tools missing or too old in the repos) from cargo, go, or upstream
 # install scripts. Safe to re-run: every step skips what is already present.
@@ -31,7 +30,6 @@ install_dnf() {
   sudo dnf install -y \
     zsh fzf ripgrep fd-find bat neovim tmux mosh fastfetch gh git curl unzip \
     gcc gcc-c++ make cmake pkgconf-pkg-config openssl-devel \
-    golang lua nodejs \
     wl-clipboard xdg-utils
   # Ghostty is not in the Fedora repos yet
   if ! has ghostty; then
@@ -45,7 +43,6 @@ install_apt() {
   sudo apt-get install -y \
     zsh fzf ripgrep fd-find bat neovim tmux mosh fastfetch gh git curl unzip \
     build-essential cmake pkg-config libssl-dev \
-    golang-go lua5.1 nodejs \
     wl-clipboard xdg-utils
   # Debian renames fd and bat to avoid clashes; expose the usual names
   mkdir -p "$HOME/.local/bin"
@@ -61,8 +58,7 @@ install_pacman() {
   sudo pacman -Syu --needed --noconfirm \
     zsh fzf ripgrep fd bat eza neovim tmux mosh fastfetch github-cli git curl unzip \
     base-devel cmake openssl \
-    go lua51 nodejs \
-    starship lazygit bottom ghostty uv \
+    starship lazygit bottom ghostty \
     wl-clipboard xdg-utils
 }
 
@@ -73,8 +69,6 @@ install_fallbacks() {
   has eza || cargo install eza
   has btm || cargo install bottom
   has starship || curl -sS https://starship.rs/install.sh | sh -s -- -y
-  has uv || curl -LsSf https://astral.sh/uv/install.sh | sh
-  has bun || curl -fsSL https://bun.sh/install | bash
   has lazygit || go install github.com/jesseduffield/lazygit@latest
   has lazydocker || go install github.com/jesseduffield/lazydocker@latest
   has gopass || go install github.com/gopasspw/gopass@latest
@@ -100,25 +94,7 @@ install_fonts() {
 
 # ---------- shell + machine setup ----------
 
-install_zinit() {
-  log "Installing zinit (plugins load from .zshrc)"
-  git clone https://github.com/zdharma-continuum/zinit.git \
-    "$HOME/.local/share/zinit/zinit.git" 2>/dev/null || true
-}
-
-install_uv_tools() {
-  log "Installing Python CLI tools via uv"
-  [[ -f "$DOTFILES/uv-tools.txt" ]] || return 0
-  local uv_bin="${HOME}/.local/bin/uv"
-  has uv && uv_bin="$(command -v uv)"
-  while read -r package; do
-    [[ -n "$package" ]] && { "$uv_bin" tool install "$package" 2>/dev/null || echo "Skipping $package"; }
-  done < "$DOTFILES/uv-tools.txt"
-}
-
 setup_shell() {
-  log "Creating ZDOTDIR bootstrap"
-  echo 'export ZDOTDIR=$HOME/.config/zsh' > "$HOME/.zshenv"
 
   local zsh_path
   zsh_path="$(command -v zsh)"
@@ -135,24 +111,13 @@ setup_hostname() {
   fi
 }
 
-main() {
-  local pm
-  pm="$(detect_pm)"
-  log "Installing distro packages via $pm"
-  "install_$pm"
-
-  # cargo/go installs land here; make them visible for the rest of the run
-  export PATH="$HOME/.cargo/bin:$HOME/go/bin:$HOME/.local/bin:$HOME/.bun/bin:$PATH"
-
-  install_fallbacks
-  install_fonts
-  install_zinit
-  install_uv_tools
-  setup_shell
-  setup_hostname
-
-  log "Moshi remote-coding"
-  echo "finish Moshi setup with: bunx moshi-hooks token <YOUR_TOKEN>"
-}
-
-main "$@"
+case "$1" in
+  packages)
+    pm="$(detect_pm)"
+    "install_$pm"
+    install_fonts
+    setup_shell
+    setup_hostname ;;
+  extras) install_fallbacks ;;
+  *) exit 2 ;;
+esac

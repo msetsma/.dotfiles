@@ -1,6 +1,6 @@
 # Bookmarks widget, included from glance.yml. Edit by hand or with:
-#   uv run windows/glance/glance_add.py add <url> [-g GROUP] [-t TITLE] [-i ICON]
-#   uv run windows/glance/glance_add.py rm <url> | ls
+#   uv run common/glance/glance_add.py add <url> [-g GROUP] [-t TITLE] [-i ICON]
+#   uv run common/glance/glance_add.py rm <url> | ls
 
 - type: bookmarks
   groups:

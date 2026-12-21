@@ -1,164 +1,141 @@
 # Ruff configuration
 
 line-length = 120
-indent-width = 4
 cache-dir = "~/.cache/ruff"
-output-format = "full"
 show-fixes = true
-# target-version is intentionally unset: ruff infers it from each project's
-# requires-python, so one global config stays correct across repos on different
-# Python floors. (A global py13x floor would push newer syntax into older repos.)
-src = ["src", "."]
-exclude = [
-  ".bzr",
-  ".direnv",
-  ".eggs",
-  ".git",
-  ".git-rewrite",
-  ".hg",
-  ".ipynb_checkpoints",
-  ".mypy_cache",
-  ".nox",
-  ".pants.d",
-  ".pyenv",
-  ".pytest_cache",
-  ".pytype",
-  ".ruff_cache",
-  ".svn",
-  ".tox",
-  ".venv",
-  ".vscode",
-  "__pypackages__",
-  "_build",
-  "buck-out",
-  "build",
-  "dist",
-  "node_modules",
-  "site-packages",
-  "venv",
-  "migrations",
-]
+extend-exclude = ["build", "migrations"]
+
+# target-version is not set on purpose. Ruff reads requires-python from each
+# project, so one global config works for every Python version. A project without
+# requires-python is checked as Python 3.11, so set it in each project.
 
 # =============================================================================
 # LINTING
 # =============================================================================
 [lint]
-# Preview is enabled ONLY so named preview rules can be selected: PLR1702
-# (too-many-nested-blocks) and PLR0917 (too-many-positional-arguments).
-# `explicit-preview-rules` keeps every other preview rule off - without both
-# settings those rules silently do nothing.
-preview = true
-explicit-preview-rules = true
+# Needed only for PLR1702 (see "Size and complexity"). Uncomment all three together.
+# preview = true
+# explicit-preview-rules = true
+
 select = [
-  # Core
-  "E",
-  "W",  # pycodestyle
-  "F",  # pyflakes
-  "I",  # isort
-  "N",  # pep8-naming
-  "UP",  # pyupgrade
-  # Bug prevention
-  "B",  # flake8-bugbear
-  "A",  # flake8-builtins (shadowing builtins)
-  # "C4",   # flake8-comprehensions
-  "DTZ",  # flake8-datetimez
-  "T10",  # flake8-debugger
-  "EM",  # flake8-errmsg
-  "ISC",  # flake8-implicit-str-concat
-  "PIE",  # flake8-pie
-  "RSE",  # flake8-raise
-  "RET",  # flake8-return
-  "SIM",  # flake8-simplify
-  "TID",  # flake8-tidy-imports
-  "ARG",  # flake8-unused-arguments
-  "PTH",  # flake8-use-pathlib
-  "PGH",  # pygrep-hooks
-  "PLE",
-  "PLW",
-  "PLR",  # pylint
-  "TRY",  # tryceratops
-  "FLY",  # flynt (f-string conversion)
-  "PERF",  # perflint
-  "FURB",  # refurb
-  "LOG",  # flake8-logging
-  "RUF",  # ruff-specific
-  # Security
-  "S",  # flake8-bandit
-  # Complexity
-  "C90",  # mccabe
-  "PLR1702",  # too-many-nested-blocks (preview; threshold: [lint.pylint] max-nested-blocks)
-  "PLR0917",  # too-many-positional-arguments (preview; threshold: [lint.pylint] max-positional-args)
-  # Type hints on every signature
-  "ANN",  # flake8-annotations
-  # Observability and error handling
-  "T20",  # flake8-print (no print(); use logging)
-  "BLE",  # flake8-blind-except (no `except Exception:`)
-  # Code quality
-  "Q",  # flake8-quotes
-  "ERA",  # eradicate (commented-out code)
-  # Testing
-  "PT",  # flake8-pytest-style
+  # --- Bugs ---
+  "F",        # unused imports and variables, undefined names
+  "B",        # common traps, such as a list as a default argument
+  "PLE",      # code that is almost certainly wrong
+  "PLW",      # code that is probably wrong, such as a loop variable that is overwritten
+  "ASYNC",    # blocking calls in async code
+  "DTZ",      # datetimes without a timezone
+  "A",        # names that hide a builtin, such as list or type
+  "ISC",      # split strings that can hide a missing comma
+  "ARG",      # unused arguments (functions and methods are ignored below)
+  "FAST",     # outdated or broken FastAPI patterns
+  "NPY",      # old or removed NumPy calls
+  "RUF",      # Ruff's own mix of checks, such as unused noqa comments
+
+  # --- Errors and logging ---
+  "BLE",      # except Exception that hides errors
+  "TRY",      # raise Exception, or a try that does nothing useful
+  "RSE",      # extra brackets: raise ValueError()
+  "LOG",      # wrong use of the logging module
+  "G",        # f-strings and .format() in log calls
+  "T20",      # print() left in the code
+  "T10",      # debugger calls left in the code
+
+  # --- Security ---
+  "S",        # SQL injection, eval, unsafe XML, hardcoded passwords
+
+  # --- Simpler and newer code ---
+  "UP",       # old syntax that the project's Python version has replaced
+  "SIM",      # if, with and try blocks that can be shorter
+  "RET",      # unclear returns, and else after return
+  "PIE",      # code with no effect, such as a needless pass or range(0, n)
+  "C4",       # clumsy list, dict and set building
+  "PERF",     # slow loops
+  "FURB",     # shorter ways to use the standard library
+  "FLY",      # "".join() of fixed strings that can be an f-string
+  "PTH",      # os.path calls that can use pathlib
+
+  # --- Style and names ---
+  "E",        # basic style, such as two statements on one line
+  "W",        # whitespace and invalid escape sequences
+  "I",        # import order
+  "N",        # names: snake_case functions, CamelCase classes
+  "PLC",      # small cleanups, and imports inside functions
+  "SLF",      # use of the _private parts of another object
+  "FBT001",   # a True/False argument without its name: save(data, True)
+  "FBT002",   # the same, for an argument with a True/False default
+
+  # --- Types and suppressions ---
+  "ANN",      # missing type hints
+  "PYI",      # type hints that are not precise
+  "PGH",      # noqa or type: ignore without a rule code
+
+  # --- Size and complexity ---
+  "C90",      # too many paths through a function (limit: 10)
+  "PLR",      # too many returns (6), branches (12), statements (50), positional arguments (5)
+  # "PLR1702",  # too many nested blocks (limit: 5)
+
+  # --- Tests ---
+  "PT",       # pytest style
 ]
+
 ignore = [
-  # Formatter handles these
-  "E501",
-  "W291",
-  "W293",
-  # Stylistic preferences
-  "E731",  # lambda assignment
-  "EM101",  # string literal in exception
-  "EM102",  # f-string in exception
-  "TRY003",  # long exception messages
-  # Too noisy
-  "S101",  # assert (fine in tests and often useful)
-  "S104",  # binding to all interfaces
-  "S311",  # pseudo-random (fine for non-crypto)
-  "S603",  # subprocess without shell (fires on any non-literal argv; S602/S605 cover shell=True)
-  "PLR2004",  # magic values (too noisy for numeric code)
-  "ARG001",  # unused function arg (needed for API compatibility)
-  "ARG002",  # unused method arg
-  "TID252",  # relative imports (preference)
-  # Type checking imports - often breaks runtime needs
-  "TC001",
-  "TC002",
-  "TC003",
-  # Minor preferences
-  "PTH123",  # open() vs Path.open()
-  "ANN401",  # Any is legitimate for json.loads-style values
+  # --- The formatter handles these ---
+  "E501",     # long lines
+  "W291",     # spaces at the end of a line
+  "W293",     # spaces on a blank line
+
+  # --- Fine in my code ---
+  "ANN401",   # Any as a type: needed for values such as json.loads()
+  "ARG001",   # unused function argument: an API can require it
+  "ARG002",   # unused method argument: an API can require it
+  "DTZ007",   # strptime() without a timezone: fine for plain dates
+  "DTZ011",   # date.today(): fine in local scripts
+  "E731",     # a lambda with a name
+  "PERF203",  # try inside a loop: almost free since Python 3.11
+  "PTH123",   # open() instead of Path.open()
+  "S101",     # assert
+  "S104",     # binding to all network interfaces
+  "S311",     # random numbers that are not for security
+
+  # --- Too many false alarms ---
+  "PLR0913",  # total number of arguments: PLR0917 limits the positional ones
+  "PLR2004",  # numbers without a name
+  "S603",     # every subprocess call: S602 and S605 find the risky shell calls
+  "SIM300",   # reversed comparisons: wrong for asserts on CONSTANTS
+
+  # --- I do not like the suggested style ---
+  "SIM108",   # if/else on one line
+  "TRY003",   # no long messages in exceptions
+  "TRY300",   # return in an else block after try
+  "TRY301",   # no raise inside try
+  "TRY400",   # always log a traceback: expected errors do not need one
 ]
-fixable = ["ALL"]
-unfixable = ["ERA001", "F401", "F841"]  # Require manual review
+
+# Report these, but do not fix them automatically.
+unfixable = [
+  "F401",     # unused import
+  "F841",     # unused variable
+]
 
 [lint.per-file-ignores]
+# These files import names only to share them.
 "__init__.py" = ["F401", "F403"]
-"**/tests/**/*.py" = ["S101", "S603", "ARG", "PLR2004", "S105", "S106"]
-"**/test_*.py" = ["S101", "S603", "ARG", "PLR2004", "S105", "S106"]
-"conftest.py" = ["F401", "ARG"]
-"conf*.py" = ["ERA001", "E501"]
-"settings*.py" = ["ERA001"]
 
-[lint.mccabe]
-max-complexity = 10
+# Tests can skip type hints, print, use fake paths and passwords, call local
+# URLs, use private names, take True/False arguments, and check several things
+# in one assert.
+"**/tests/**/*.py" = ["ANN", "ARG", "FBT", "PLC0415", "PT018", "S105", "S106", "S108", "S310", "S324", "S607", "SLF", "T20"]
+"**/test_*.py" = ["ANN", "ARG", "FBT", "PLC0415", "PT018", "S105", "S106", "S108", "S310", "S324", "S607", "SLF", "T20"]
+"conftest.py" = ["ANN", "ARG", "F401", "FBT", "PLC0415", "SLF"]
 
 [lint.isort]
 combine-as-imports = true
-force-sort-within-sections = false
 lines-after-imports = 2
-# Align with [format] skip-magic-trailing-comma = true (ruff warns otherwise).
-split-on-trailing-comma = false
-
-[lint.pylint]
-max-args = 6
-max-positional-args = 5
-max-returns = 8
-max-branches = 15
-max-statements = 60
-max-locals = 20
-max-public-methods = 25
-allow-magic-value-types = ["str", "bytes", "int"]
+split-on-trailing-comma = false  # must match skip-magic-trailing-comma below
 
 [lint.flake8-bugbear]
-# Functions returning immutable values - safe as default arguments
+# B008 bans function calls as default arguments. These are safe.
 extend-immutable-calls = [
   "fastapi.Depends",
   "fastapi.Query",
@@ -172,60 +149,10 @@ extend-immutable-calls = [
   "typer.Argument",
 ]
 
-[lint.flake8-pytest-style]
-fixture-parentheses = false
-mark-parentheses = false
-parametrize-names-type = "tuple"
-parametrize-values-type = "list"
-
-[lint.pep8-naming]
-ignore-names = [
-  "setUp",
-  "tearDown",
-  "setUpClass",
-  "tearDownClass",
-  "setUpModule",
-  "tearDownModule",
-  "asyncSetUp",
-  "asyncTearDown",
-]
-classmethod-decorators = [
-  "classmethod",
-  "pydantic.validator",
-  "pydantic.field_validator",
-]
-
-[lint.flake8-type-checking]
-exempt-modules = ["typing", "typing_extensions"]
-# Classes that need type annotations at runtime
-runtime-evaluated-base-classes = [
-  "pydantic.BaseModel",
-  "pydantic_settings.BaseSettings",
-  "sqlalchemy.orm.DeclarativeBase",
-]
-runtime-evaluated-decorators = [
-  "pydantic.validate_call",
-  "attrs.define",
-  "attrs.frozen",
-]
-
-[lint.flake8-tidy-imports]
-ban-relative-imports = "parents"
-
-[lint.flake8-quotes]
-inline-quotes = "single"
-docstring-quotes = "double"
-avoid-escape = true
-
-[lint.flake8-bandit]
-hardcoded-tmp-directory-extend = ["/var/tmp", "/dev/shm"]
-
 # =============================================================================
 # FORMATTING
 # =============================================================================
 [format]
 quote-style = "single"
-indent-style = "space"
-line-ending = "auto"
-skip-magic-trailing-comma = true
-docstring-code-format = true
+skip-magic-trailing-comma = true  # join short lists and calls onto one line
+docstring-code-format = true      # also format code examples in docstrings

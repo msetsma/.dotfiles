@@ -29,8 +29,10 @@
 # ruff reads %APPDATA%\ruff on Windows, not ~/.config/ruff (ignores XDG_CONFIG_HOME)
 "common/linters/ruff/ruff.toml" = "~/AppData/Roaming/ruff/ruff.toml"
 # symbolic: glance's Go templates ({{ }}) would otherwise trip dotter's handlebars detection
-"windows/glance/glance.yml" = { target = "~/.glance/glance.yml", type = "symbolic" }
-"windows/glance/bookmarks.yml" = "~/.glance/bookmarks.yml"
+"common/glance/glance.yml" = { target = "~/.glance/glance.yml", type = "symbolic" }
+"common/glance/widgets" = { target = "~/.glance/widgets", type = "symbolic" }
+"common/glance/bookmarks.yml" = "~/.glance/bookmarks.yml"
+"windows/glance/extra-pages.yml" = { target = "~/.glance/extra-pages.yml", type = "symbolic" }
 "windows/nushell" = "~/.config/nushell"
 # template (a copy, not a link): sshd sessions skip unelevated links outside ~/.config
 "windows/powershell/profile.ps1" = { target = "~/Documents/PowerShell/profile.ps1", type = "template" }
@@ -44,7 +46,10 @@
 "common/ghostty/config" = { target = "~/.config/ghostty/config", type = "template" }
 "macos/ghostty/platform" = "~/.config/ghostty/platform"
 "macos/launchagents" = "~/Library/LaunchAgents"
-"macos/glance/glance.yml" = "~/.glance/glance.yml"
+"common/glance/glance.yml" = { target = "~/.glance/glance.yml", type = "symbolic" }
+"common/glance/widgets" = { target = "~/.glance/widgets", type = "symbolic" }
+"common/glance/bookmarks.yml" = "~/.glance/bookmarks.yml"
+"macos/glance/extra-pages.yml" = "~/.glance/extra-pages.yml"
 
 # Shared by WSL2 and native Linux
 [linux.files]

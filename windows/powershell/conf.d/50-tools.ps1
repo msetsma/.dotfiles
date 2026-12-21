@@ -42,7 +42,7 @@ function rld {
     if ($Deploy) {
         Write-Host 'deploying dotfiles...'
         Push-Location ~/.dotfiles
-        try { dotter deploy } finally { Pop-Location }
+        try { mise run deploy; if ($LASTEXITCODE) { throw "Deploy failed" } } finally { Pop-Location }
     }
     if ($Regen) {
         Get-ChildItem $PowerShellCacheDir -Filter *.ps1 | Remove-Item
@@ -53,56 +53,12 @@ function rld {
     exit
 }
 
-function _update-managers {
-    @(
-        @{ Name = 'Scoop'; Bin = 'scoop'
-           # rows after the "----" header line of `scoop status`
-           Check = { $lines = @(scoop status 6>&1 | Out-String -Stream | ForEach-Object { $_ -replace "`e\[[0-9;]*m" } |
-                         Where-Object { $_.Trim() })
-                     $header = [array]::FindIndex($lines, [Predicate[string]] { $args[0].StartsWith('----') })
-                     if ($header -lt 0) { 0 } else { $lines.Count - $header - 1 } }
-           Apply = { scoop update; scoop update --all; scoop cleanup --all } }
-        @{ Name = 'mise'; Bin = 'mise'
-           Check = { @((mise outdated --json | Out-String | ConvertFrom-Json).PSObject.Properties).Count }
-           Apply = { mise upgrade } }
-        @{ Name = 'Rust toolchains'; Bin = 'rustup'
-           Check = { @(rustup check | Select-String 'Update available').Count }
-           Apply = { rustup self update; rustup update } }
-        @{ Name = 'Cargo installs'; Bin = 'cargo-install-update'
-           Check = { @(cargo install-update -l | Where-Object { $_.TrimEnd().EndsWith('Yes') }).Count }
-           Apply = { cargo install-update -a } }
-        @{ Name = 'uv tools'; Bin = 'uv'; Check = { $null }; Apply = { uv tool upgrade --all } }
-        @{ Name = 'npm globals'; Bin = 'npm'
-           Check = { @((npm outdated -g --json | Out-String | ConvertFrom-Json).PSObject.Properties).Count }
-           Apply = { npm update -g } }
-        @{ Name = 'Bun globals'; Bin = 'bun'
-           Check = { @(bun outdated -g 2>$null | Where-Object { $_.StartsWith('│') -and $_ -notmatch 'Package|─' }).Count }
-           Apply = { bun update -g } }
-    ) | Where-Object { Get-Command $_.Bin -CommandType Application -ErrorAction SilentlyContinue }
-}
-
-# .SYNOPSIS
-# Check package managers for updates, then optionally apply them
 function update {
-    $managers = _update-managers
-    if (-not $managers) { Write-Host 'No supported package managers were found.'; return }
-
-    Write-Host 'Update summary' -ForegroundColor Yellow
-    $summary = foreach ($m in $managers) {
-        $count = try { & $m.Check } catch { $null }
-        [pscustomobject]@{ Manager = $m.Name; Outdated = $(if ($null -eq $count) { '?' } else { $count }) }
+    mise -C "$HOME/.dotfiles" run check
+    if ($LASTEXITCODE) { return }
+    if ((Read-Host 'Apply updates now? [y/N]') -eq 'y') {
+        mise -C "$HOME/.dotfiles" run update
     }
-    $summary | Format-Table -AutoSize | Out-Host
-    $known = ($summary.Outdated | Where-Object { $_ -is [int] } | Measure-Object -Sum).Sum
-    Write-Host "$known known outdated (? = no quiet check)"
-
-    if ((Read-Host 'Run updates now? [y/N]') -ne 'y') { Write-Host "`nNo updates applied."; return }
-    foreach ($m in $managers) {
-        Write-Host "--- Updating $($m.Name)" -ForegroundColor Cyan
-        try { & $m.Apply; Write-Host "$($m.Name) complete.`n" -ForegroundColor Green }
-        catch { Write-Host "$($m.Name) failed; continuing.`n" -ForegroundColor Red }
-    }
-    Write-Host 'Update run complete.' -ForegroundColor Blue
 }
 
 # .SYNOPSIS
