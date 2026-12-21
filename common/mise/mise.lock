@@ -100,6 +100,29 @@ url = "https://github.com/gastownhall/beads/releases/download/v1.4.0/beads_1.4.0
 url_api = "https://api.github.com/repos/gastownhall/beads/releases/assets/862140036"
 provenance = "github-attestations"
 
+[[tools."github:localsend/localsend"]]
+version = "1.19.1"
+backend = "github:localsend/localsend"
+specifiers = ["latest"]
+
+[tools."github:localsend/localsend"."platforms.windows-arm64"]
+checksum = "sha256:f9b7e17bb06e2e07a44fb7353ca71c4aa0cb3d466948c17a144e90f5bae45443"
+checksum_source = "mise-versions"
+url = "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-arm-64.zip"
+url_api = "https://api.github.com/repos/localsend/localsend/releases/assets/866013857"
+
+[tools."github:localsend/localsend"."platforms.windows-x64"]
+checksum = "sha256:d1053adabb90d8bf957506edb6579be72470fd9fded855b12fa5d06b59994250"
+checksum_source = "mise-versions"
+url = "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.zip"
+url_api = "https://api.github.com/repos/localsend/localsend/releases/assets/866013684"
+
+[tools."github:localsend/localsend"."platforms.windows-x64-baseline"]
+checksum = "sha256:d1053adabb90d8bf957506edb6579be72470fd9fded855b12fa5d06b59994250"
+checksum_source = "mise-versions"
+url = "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.zip"
+url_api = "https://api.github.com/repos/localsend/localsend/releases/assets/866013684"
+
 [[tools.go]]
 version = "1.26.12"
 backend = "core:go"

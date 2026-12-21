@@ -91,10 +91,6 @@
       "Source": "extras"
     },
     {
-      "Name": "localsend",
-      "Source": "extras"
-    },
-    {
       "Name": "make",
       "Source": "main"
     },
