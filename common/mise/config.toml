@@ -39,7 +39,9 @@ terraform = {version = "1.17", os = ["macos"]}
 "aqua:koalaman/shellcheck" = {version = "latest", os = ["windows"]}
 "aqua:gitleaks/gitleaks" = {version = "latest", os = ["windows"]}
 "aqua:golangci/golangci-lint" = {version = "latest", os = ["windows"]}
-"aqua:uutils/coreutils" = {version = "latest", os = ["windows"]}
+# cargo, not aqua: the aqua package ships about 100 single commands (ls, date, sort, more)
+# whose shims would shadow system ones. This builds the one multi-call binary.
+"cargo:coreutils" = {version = "latest", os = ["windows"], features = "windows"}
 "aqua:git-lfs/git-lfs" = {version = "latest", os = ["windows"]}
 "aqua:PowerShell/PowerShell" = {version = "latest", os = ["windows"]}
 

@@ -486,28 +486,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013854"
 
-[[tools."aqua:uutils/coreutils"]]
-version = "0.13.0"
-backend = "aqua:uutils/coreutils"
-specifiers = ["latest"]
-
-[tools."aqua:uutils/coreutils"."platforms.windows-arm64"]
-checksum = "sha256:ce8827a11efc8d05f0060b49b4c50a9a59cfa57d1a9a3ed0724b5ab0cb62a2f0"
-checksum_source = "mise-versions"
-url = "https://github.com/uutils/coreutils/releases/download/0.13.0/coreutils-0.13.0-aarch64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/uutils/coreutils/releases/assets/769612194"
-
-[tools."aqua:uutils/coreutils"."platforms.windows-x64"]
-checksum = "sha256:a91c36e1abc911d47a835877f58bac9ac5ad00f01a1fb076d1012a2f39b4c8d0"
-url = "https://github.com/uutils/coreutils/releases/download/0.13.0/coreutils-0.13.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/uutils/coreutils/releases/assets/770141204"
-
-[tools."aqua:uutils/coreutils"."platforms.windows-x64-baseline"]
-checksum = "sha256:a91c36e1abc911d47a835877f58bac9ac5ad00f01a1fb076d1012a2f39b4c8d0"
-checksum_source = "mise-versions"
-url = "https://github.com/uutils/coreutils/releases/download/0.13.0/coreutils-0.13.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/uutils/coreutils/releases/assets/770141204"
-
 [[tools.bun]]
 version = "1.5.0"
 backend = "core:bun"
@@ -552,6 +530,14 @@ url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/900960334"
 checksum = "sha256:b6f2774ac46a886adfc51882b1246fb2bc7ea54eda23de045877c09c65990238"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-x64-baseline.zip"
 url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/900962348"
+
+[[tools."cargo:coreutils"]]
+version = "0.13.0"
+backend = "cargo:coreutils"
+specifiers = ["latest"]
+
+[tools."cargo:coreutils".options]
+features = "windows"
 
 [[tools."github:gastownhall/beads"]]
 version = "1.4.0"
