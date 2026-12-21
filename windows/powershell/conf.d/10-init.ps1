@@ -11,7 +11,10 @@ $vendorGenerators = [ordered]@{
     # starship writes its own resolved path into the script. Through a mise shim that is a
     # version folder, which the next upgrade deletes, so point it back at the command on PATH.
     starship = {
-        $exe = (Get-Command starship -CommandType Application | Select-Object -First 1).Source
+        # Prefer the shim by name: in a shell started through a mise shim, PATH already
+        # resolves starship to its version folder.
+        $exe = Join-Path ($env:MISE_DATA_DIR ?? "$env:LOCALAPPDATA\mise") 'shims\starship.exe'
+        if (-not (Test-Path $exe)) { $exe = (Get-Command starship -CommandType Application | Select-Object -First 1).Source }
         (starship init powershell --print-full-init) -replace '[A-Za-z]:\\[^''"]*\\starship\.exe', $exe.Replace('$', '$$')
     }
     carapace = { carapace _carapace powershell }

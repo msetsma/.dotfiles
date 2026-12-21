@@ -48,6 +48,28 @@ url = "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_x8
 url_api = "https://api.github.com/repos/ClementTsang/bottom/releases/assets/696808840"
 provenance = "github-attestations"
 
+[[tools."aqua:PowerShell/PowerShell"]]
+version = "7.7.1"
+backend = "aqua:PowerShell/PowerShell"
+specifiers = ["latest"]
+
+[tools."aqua:PowerShell/PowerShell"."platforms.windows-arm64"]
+checksum = "sha256:b0717912547d5ec7c1cf02ab61543fe1034ac6d1e91a4bba96d317cab5b9fe42"
+checksum_source = "mise-versions"
+url = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-arm64.zip"
+url_api = "https://api.github.com/repos/PowerShell/PowerShell/releases/assets/851858837"
+
+[tools."aqua:PowerShell/PowerShell"."platforms.windows-x64"]
+checksum = "sha256:8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48"
+url = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-x64.zip"
+url_api = "https://api.github.com/repos/PowerShell/PowerShell/releases/assets/851859545"
+
+[tools."aqua:PowerShell/PowerShell"."platforms.windows-x64-baseline"]
+checksum = "sha256:8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48"
+checksum_source = "mise-versions"
+url = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-x64.zip"
+url_api = "https://api.github.com/repos/PowerShell/PowerShell/releases/assets/851859545"
+
 [[tools."aqua:carapace-sh/carapace-bin"]]
 version = "1.8.6"
 backend = "aqua:carapace-sh/carapace-bin"

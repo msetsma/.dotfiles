@@ -41,6 +41,7 @@ terraform = {version = "1.17", os = ["macos"]}
 "aqua:golangci/golangci-lint" = {version = "latest", os = ["windows"]}
 "aqua:uutils/coreutils" = {version = "latest", os = ["windows"]}
 "aqua:git-lfs/git-lfs" = {version = "latest", os = ["windows"]}
+"aqua:PowerShell/PowerShell" = {version = "latest", os = ["windows"]}
 
 [settings]
 idiomatic_version_file_enable_tools = ["python", "node"]
