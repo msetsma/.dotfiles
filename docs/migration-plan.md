@@ -42,6 +42,7 @@ Path policy: every breakage found so far was a version-specific path saved somew
 - [Decisions](migration/decisions.md): what is settled and the questions still waiting on the owner.
 - [Verified state](migration/state.md): what was checked on each machine on 21 December 2026.
 - [Mac Homebrew tools](migration/mac-homebrew.md): keep, move or remove for the 28 tools outside the Brewfile.
+- [Expected inventory](migration/inventory.md): what each machine should hold when the run is finished, as a checklist.
 - [Step 9 detail](migration/agents-engine.md): replacing the agents sync engine.
 
 ## Plan
@@ -60,7 +61,8 @@ Capture this before changing anything, and keep it out of Git:
 
 ### 1. Finish Windows pinning
 
-- `mise run preview`, confirm only the nine lock links, then `mise run deploy`.
+- Delete the existing `~/.config/git/ignore` on Windows. It holds one Claude settings rule repeated about sixty times, appended by a tool, and the base file in `common/git/ignore` covers that rule. Check the Mac for the same file before deploying there.
+- `mise run preview`, confirm only the nine lock links and the Git ignore copy, then `mise run deploy`.
 - `mise install`, then `mise ls --current`, `mise run doctor`, `mise run preview`.
 - Remove go 1.27.5, python 3.15.0, python 3.12.16 and every herdr version. Keep python 3.13 and node 26.12.0, which projects pin.
 - Run the extras task to refresh `UV_PYTHON_SEARCH_PATH`.
@@ -83,7 +85,7 @@ Three removals, one commit each. Neovim first.
 - Repo: delete `common/nvim`, the mapping at `.dotter/global.toml:6`, `Brewfile:22-23`, the `scoop.json` entries (neovim, tree-sitter, luarocks, stylua, lua, lua51), the mise `lua` entry, `common/tmux/tmux.conf:227-228`, the entry at `windows/ssh/trust-links.ps1:12`, the Neovim helpers at `windows/wezterm/functions.lua:5-6` and `windows/wezterm/constants.lua:46`, and `neovim` in `scripts/platform.sh:21` and `linux/install-tools.sh`. Update the `AGENTS.md` and `README.md` mentions.
 - Set the editor to `code --wait` in `common/zsh/.zshenv:1-2`, `windows/nushell/autoload/00-env.nu:6-7`, `windows/nushell/config.nu:7` (`buffer_editor`, which may need a list form for a command with arguments) and `windows/powershell/conf.d/00-env.ps1:4-5`.
 - Keep Scoop `make`. Step 9 still needs it.
-- Trim `.gitignore`. It is a generic template. Keep the macOS files, `.dotter/local.toml` and the Dotter caches (until Dotter goes), `.claude/`, `.agents/`, `.codex/`, the zsh completion dumps and `__pycache__/`. Add `mise.local.toml`. Drop the WezTerm, Starship, IDE, Node, virtualenv, `dist/`, `build/`, `target/`, Databricks and backup-file rules. The `wezterm-*.*` line carries an inline comment, which Git does not support, so it never matched anything. Check before and after that `git status --ignored` lists the same files.
+- Trim `.gitignore`. It is a generic template. Keep the macOS files, `.dotter/local.toml` and the Dotter caches (until Dotter goes), `.claude/`, `.agents/`, `.codex/`, the zsh completion dumps and `__pycache__/`. Add `mise.local.toml`, `.pytest_cache/` and `.ruff_cache/`. Drop the WezTerm, Starship, IDE, Node, virtualenv, `dist/`, `build/`, `target/`, Databricks and backup-file rules. The `wezterm-*.*` line carries an inline comment, which Git does not support, so it never matched anything. Check before and after that `git status --ignored` lists the same files.
 - Windows: uninstall those Scoop apps. Remove `~/.config/nvim` and `AppData\Local\nvim-data`. Remove the `neovim-node-host` wrapper in `%APPDATA%\npm`. Leave the npm, npx and vsce wrappers until their owner and users are known.
 - Mac: uninstall neovim, tree-sitter-cli, luajit, luv, unibilium, lpeg. Keep the `tree-sitter` library (semgrep uses it). Remove `~/.config/nvim`, `~/.local/share/nvim` (496 MB), `~/.local/state/nvim`, `~/.cache/nvim` and `/usr/local/bin/neovim-node-host` with its module.
 - Check: preview and doctor pass on both, and a search for `nvim` in the repo finds only this plan.
@@ -168,7 +170,7 @@ First produce a disposition table with one row per installed tool on each machin
 
 Known inputs to that table:
 
-- Windows candidates with a registry entry and a plausible Windows build: Nushell, PowerShell 7, bat, fd, ripgrep, fzf, eza, gh, lazygit, starship, bottom, fastfetch, cmake, zoxide, yazi, carapace, vivid, delta, jq, yq, just, typos, shellcheck, gitleaks, golangci-lint, d2, coreutils. None has been installed through mise on Windows yet. A registry entry does not prove a Windows build, so each is tried before its old copy goes.
+- Windows candidates with a registry entry and a plausible Windows build: Nushell, PowerShell 7, bat, fd, ripgrep, fzf, eza, gh, lazygit, starship, bottom, fastfetch, cmake, zoxide, yazi, carapace, vivid, just, typos, shellcheck, gitleaks, golangci-lint, d2, coreutils. None has been installed through mise on Windows yet. A registry entry does not prove a Windows build, so each is tried before its old copy goes.
 - Not in the mise registry, so they stay with the platform manager: Git, zsh, WezTerm, Ghostty, gcc, Glance, fonts. Check komorebi, whkd, yasb and AeroSpace the same way and move any that mise can install.
 - Mac: the Brewfile CLIs the registry lists, the extra leaves per [migration/mac-homebrew.md](migration/mac-homebrew.md), the npm globals, cookiecutter and litellm (now under pipx), and azure-cli, which stays in Homebrew unless a mise install is proven with the servers that call `az`.
 - Chocolatey keeps the VS 2019 Build Tools packages until Visual Studio 2022 is confirmed as the compiler in use.

@@ -1,0 +1,24 @@
+# Global Git ignore, deployed to ~/.config/git/ignore.
+# Only machine and tool leftovers belong here. Project rules go in the project.
+
+# Operating system
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Editors
+*.swp
+*.swo
+.idea/
+
+# Python caches and environments
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+
+# Per-machine tool settings
+mise.local.toml
+**/.claude/settings.local.json

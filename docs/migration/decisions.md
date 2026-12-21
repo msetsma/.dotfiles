@@ -36,3 +36,4 @@ None open.
 - The WSL `Ubuntu` distro holds nothing to keep and is unregistered. The WSL feature stays on because Docker Desktop uses it.
 - The Windows SSH server is removed. The SSH client, `ssh-agent` and keys stay, because Git remotes use SSH.
 - Herdr is removed from both machines.
+- A base global Git ignore lives in `common/git/ignore` and deploys as a copy to `~/.config/git/ignore`.
