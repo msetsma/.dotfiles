@@ -6,11 +6,6 @@
 .Trashes
 .Trash-*
 
-# Dotter
-.dotter/local.toml
-.dotter/cache*.toml
-.dotter/cache*/
-
 # Agent tools
 .claude/
 .agents/
@@ -27,3 +22,4 @@ __pycache__/
 
 # mise
 mise.local.toml
+mise.*.local.toml
