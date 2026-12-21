@@ -28,7 +28,7 @@ detect_pm() {
 
 install_dnf() {
   sudo dnf install -y \
-    zsh fzf ripgrep fd-find bat neovim tmux mosh fastfetch gh git curl unzip \
+    zsh fzf ripgrep fd-find bat tmux mosh fastfetch gh git curl unzip \
     gcc gcc-c++ make cmake pkgconf-pkg-config openssl-devel \
     wl-clipboard xdg-utils
   # Ghostty is not in the Fedora repos yet
@@ -41,7 +41,7 @@ install_dnf() {
 install_apt() {
   sudo apt-get update
   sudo apt-get install -y \
-    zsh fzf ripgrep fd-find bat neovim tmux mosh fastfetch gh git curl unzip \
+    zsh fzf ripgrep fd-find bat tmux mosh fastfetch gh git curl unzip \
     build-essential cmake pkg-config libssl-dev \
     wl-clipboard xdg-utils
   # Debian renames fd and bat to avoid clashes; expose the usual names
@@ -56,7 +56,7 @@ install_apt() {
 
 install_pacman() {
   sudo pacman -Syu --needed --noconfirm \
-    zsh fzf ripgrep fd bat eza neovim tmux mosh fastfetch github-cli git curl unzip \
+    zsh fzf ripgrep fd bat eza tmux mosh fastfetch github-cli git curl unzip \
     base-devel cmake openssl \
     starship lazygit bottom ghostty \
     wl-clipboard xdg-utils

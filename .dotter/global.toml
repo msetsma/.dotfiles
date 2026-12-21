@@ -3,7 +3,6 @@
 "common/cargo" = "~/.cargo"
 "common/fastfetch" = "~/.config/fastfetch"
 "common/mise" = "~/.config/mise"
-"common/nvim" = "~/.config/nvim"
 "common/starship" = "~/.config"
 "common/zsh" = "~/.config/zsh"
 "common/bash" = "~/.config/bash"

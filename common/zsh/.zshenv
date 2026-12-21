@@ -1,5 +1,5 @@
-export EDITOR="nvim"
-export VISUAL="nvim"
+export EDITOR="code --wait"
+export VISUAL="code --wait"
 export XDG_CONFIG_HOME="$HOME/.config"
 
 # Keep __pycache__ out of the repo. Scripts under ~/.config/bash are symlinks

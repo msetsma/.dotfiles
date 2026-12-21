@@ -107,23 +107,7 @@
       "Source": "extras"
     },
     {
-      "Name": "lua",
-      "Source": "main"
-    },
-    {
-      "Name": "lua51",
-      "Source": "versions"
-    },
-    {
-      "Name": "luarocks",
-      "Source": "main"
-    },
-    {
       "Name": "make",
-      "Source": "main"
-    },
-    {
-      "Name": "neovim",
       "Source": "main"
     },
     {
@@ -148,14 +132,6 @@
     },
     {
       "Name": "starship",
-      "Source": "main"
-    },
-    {
-      "Name": "stylua",
-      "Source": "main"
-    },
-    {
-      "Name": "tree-sitter",
       "Source": "main"
     },
     {

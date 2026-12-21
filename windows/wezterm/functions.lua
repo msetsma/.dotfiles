@@ -2,10 +2,6 @@ local wezterm = require('wezterm')
 local nerdfonts = wezterm.nerdfonts
 local F = {}
 
-function F.is_vim(pane)
-    return pane:get_user_vars().IS_NVIM == 'true'
-end
-
 function F.detect_os()
     local os_name = package.config:sub(1, 1)
     if os_name == '\\' then

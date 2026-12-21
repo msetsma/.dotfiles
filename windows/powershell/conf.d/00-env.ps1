@@ -1,8 +1,8 @@
 # Environment: editors, tool homes, PATH, telemetry opt-outs.
 # Mirrors windows/nushell/autoload/00-env.nu.
 
-$env:EDITOR = 'nvim'
-$env:VISUAL = 'nvim'
+$env:EDITOR = 'code --wait'
+$env:VISUAL = 'code --wait'
 $env:GOPATH = Join-Path $HOME 'go'
 $env:BUN_INSTALL = Join-Path $HOME '.bun'
 # Keep __pycache__ out of repos (scripts under ~/.config link into .dotfiles)

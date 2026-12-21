@@ -3,8 +3,8 @@
 
 use std/util "path add"
 
-$env.EDITOR = "nvim"
-$env.VISUAL = "nvim"
+$env.EDITOR = "code --wait"
+$env.VISUAL = "code --wait"
 $env.GOPATH = $nu.home-dir | path join go
 $env.BUN_INSTALL = $nu.home-dir | path join .bun
 # Keep __pycache__ out of repos (scripts under ~/.config link into .dotfiles)

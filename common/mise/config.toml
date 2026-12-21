@@ -7,7 +7,6 @@ go = "1.26"
 node = "26"
 rust = "stable"
 bun = "1"
-lua = {version = "5.1", os = ["linux", "macos"]}
 uv = "0.14"
 ruff = "0.17"
 herdr = "0.9"

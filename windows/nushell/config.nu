@@ -4,7 +4,7 @@
 
 $env.config.show_banner = false
 $env.config.edit_mode = "emacs"
-$env.config.buffer_editor = "nvim"
+$env.config.buffer_editor = ["code", "--wait"]
 $env.config.auto_cd_implicit = true
 $env.config.footer_mode = "auto"
 $env.config.error_style = "fancy"

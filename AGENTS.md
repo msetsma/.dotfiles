@@ -11,7 +11,7 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 
 ## Layout
 
-- `common/`: cross-platform configs (zsh, Neovim, tmux, CLI tools). Unix-first; Windows runs them through WSL2.
+- `common/`: cross-platform configs (zsh, tmux, CLI tools). Unix-first; Windows runs them through WSL2.
 - `macos/`, `linux/`, `windows/`: platform GUI layer only. `linux/` is native Linux (GNOME, Surface Pro 7); WSL2 bits stay in `windows/wsl/`.
 - `.dotter/`: dotter deploy config (`global.toml`, per-host `<hostname>.toml`). Add new files here to deploy them.
 - `mise.toml`: run `mise tasks`. Use `mise run preview` before `mise run deploy`.

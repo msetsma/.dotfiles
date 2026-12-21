@@ -8,8 +8,7 @@
 param(
     [string[]]$Roots = @(
         (Join-Path $env:USERPROFILE ".config"),
-        (Join-Path $env:USERPROFILE ".glance"),
-        (Join-Path $env:USERPROFILE "AppData\Local\nvim")
+        (Join-Path $env:USERPROFILE ".glance")
     ),
     [string]$ScoopApps = (Join-Path $env:USERPROFILE "scoop\apps")
 )

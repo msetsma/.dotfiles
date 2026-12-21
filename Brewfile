@@ -19,8 +19,6 @@ brew "bottom"
 brew "fastfetch"
 
 # Dev Tools
-brew "neovim"
-brew "tree-sitter-cli"
 brew "gh"
 brew "lazygit"
 brew "lazydocker"
@@ -30,7 +28,7 @@ brew "openssl"
 brew "azure-cli"
 
 # Runtimes & Package Managers
-# mise owns dev runtimes (python, go, node, bun, lua, uv, ruff, terraform): see common/mise/config.toml
+# mise owns dev runtimes (python, go, node, bun, uv, ruff, terraform): see common/mise/config.toml
 brew "mise"
 # uv and node stay in brew because LaunchAgents and MCP configs (from ~/.dotfiles-agents) point at /opt/homebrew/bin directly
 brew "uv"
