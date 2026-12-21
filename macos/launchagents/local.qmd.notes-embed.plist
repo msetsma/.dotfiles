@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.qmd.notes-embed</string>
+
+  <!-- Hourly: reindex the notes vault, then embed new chunks. qmd comes from mise. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"; mkdir -p "$HOME/.cache/qmd"; { "$HOME/.local/share/mise/shims/qmd" update &amp;&amp; "$HOME/.local/share/mise/shims/qmd" embed; } >> "$HOME/.cache/qmd/embed.log" 2>&amp;1</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StartInterval</key>
+  <integer>3600</integer>
+</dict>
+</plist>

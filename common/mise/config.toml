@@ -13,7 +13,7 @@ terraform = {version = "1.17", os = ["macos"]}
 "github:gastownhall/beads" = "1.4"
 "npm:corepack" = "0.37"
 "npm:@bitwarden/cli" = {version = "2026", os = ["windows"]}
-"npm:@tobilu/qmd" = {version = "2", os = ["windows"]}
+"npm:@tobilu/qmd" = {version = "2", os = ["windows", "macos"]}
 # The zip ships a settings.json that switches LocalSend to portable mode, which keeps
 # settings inside the version folder. Deleting it makes LocalSend use %APPDATA%\LocalSend.
 "github:localsend/localsend" = {version = "latest", os = ["windows"], postinstall = 'cmd /c del /q "%MISE_TOOL_INSTALL_PATH%\settings.json"'}
