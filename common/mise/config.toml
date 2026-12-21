@@ -36,14 +36,21 @@ terraform = {version = "1.17", os = ["macos"]}
 "aqua:d2lang/d2" = {version = "latest", os = ["windows", "macos"]}
 "aqua:casey/just" = {version = "latest", os = ["windows"]}
 "aqua:crate-ci/typos" = {version = "latest", os = ["windows"]}
-"aqua:koalaman/shellcheck" = {version = "latest", os = ["windows"]}
+"aqua:koalaman/shellcheck" = {version = "latest", os = ["windows", "macos"]}
 "aqua:gitleaks/gitleaks" = {version = "latest", os = ["windows", "macos"]}
-"aqua:golangci/golangci-lint" = {version = "latest", os = ["windows"]}
+"aqua:golangci/golangci-lint" = {version = "latest", os = ["windows", "macos"]}
 # cargo, not aqua: the aqua package ships about 100 single commands (ls, date, sort, more)
 # whose shims would shadow system ones. This builds the one multi-call binary.
 "cargo:coreutils" = {version = "latest", os = ["windows"], features = "windows"}
 "aqua:git-lfs/git-lfs" = {version = "latest", os = ["windows", "macos"]}
 "aqua:PowerShell/PowerShell" = {version = "latest", os = ["windows"]}
+
+# Mac only.
+"aqua:Kitware/CMake" = {version = "latest", os = ["macos"]}
+"github:AlexsJones/llmfit" = {version = "latest", os = ["macos"]}
+"aqua:databricks/cli" = {version = "latest", os = ["macos"]}
+"vfox:jdx/vfox-azure-functions-core-tools" = {version = "latest", os = ["macos"]}
+"aqua:terraform-linters/tflint" = {version = "latest", os = ["macos"]}
 
 [settings]
 idiomatic_version_file_enable_tools = ["python", "node"]

@@ -9,7 +9,6 @@ cask "ghostty"
 
 # Dev Tools
 brew "gopass"
-brew "cmake"
 brew "openssl"
 brew "azure-cli"
 # jq stays here: macOS ships /usr/bin/jq, and a mise shim would shadow it in scripts and LaunchAgents too.
