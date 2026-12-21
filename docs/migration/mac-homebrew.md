@@ -41,7 +41,7 @@ pnpm (5 uses, last on 9 December) needs no move. Corepack in mise supplies it, a
 | gopass | Owner: not used. gnupg and 13 libraries are removed with it. Confirm nothing else needs `gpg` first |
 | pipx | Move cookiecutter to a uv tool first. litellm is removed, not moved |
 | yarn | Corepack in mise supplies it |
-| gitleaks | Recommended. See question 2 in the decisions |
+| gitleaks | No local use. The secrets check runs in GitHub Actions. Owner: remove |
 
 Removing semgrep and pipx also removes Homebrew `python@3.14`. azure-cli keeps `python@3.13`.
 
@@ -49,22 +49,22 @@ Leftover config folders to delete with their tools: `~/.config/{zellij,yazi,broo
 
 ## Casks
 
-Twelve casks are installed outside the Brewfile. Last opened dates come from Spotlight, which may miss some launches.
+Twelve casks are installed outside the Brewfile. The owner confirmed every disposition below. Last opened dates come from Spotlight, which may miss some launches.
 
 | Cask | Evidence | Disposition |
 |---|---|---|
-| bitwarden | Running, login item, opened 46 times | Keep. Add to the Brewfile. Awaiting confirmation |
-| obsidian | Running, opened 146 times. The notes MCP works on its vault | Keep. Add to the Brewfile. Awaiting confirmation |
-| imcp | Running with three servers, login item, opened 55 times | Keep. See question 3 in the decisions |
-| capso | Running, login item, installed 10 December | Keep. Add to the Brewfile. Awaiting confirmation |
-| git-credential-manager | Git's credential helper for Azure DevOps in `~/.gitconfig`. Installed 2.8.0, cask ships 3.0.2 | Keep. Add to the Brewfile. Awaiting confirmation |
+| bitwarden | Running, login item, opened 46 times | Keep. Add to the Brewfile |
+| obsidian | Running, opened 146 times. The notes MCP works on its vault | Keep. Add to the Brewfile |
+| imcp | Running with three servers, login item, opened 55 times | Keep. Add to the Brewfile. Correct its entry in the agents `catalog/retired.toml` |
+| capso | Running, login item, installed 10 December | Keep. Add to the Brewfile |
+| git-credential-manager | Git's credential helper for Azure DevOps in `~/.gitconfig`. Installed 2.8.0, cask ships 3.0.2 | Keep. Add to the Brewfile |
 | tflint | Never used. In the registry as `aqua:terraform-linters/tflint` | Move to mise. Owner decided |
 | wezterm@nightly | Last opened August 2025 | Remove. Owner decided |
 | supercollider | Never opened. Part of the Tidal setup | Remove. Owner decided |
-| kap | Last opened August 2025. Capso and Shottr cover it | Remove. Awaiting confirmation |
-| github | Opened 3 times, last in March | Remove. Awaiting confirmation |
-| sf-symbols | Never opened | Remove. Awaiting confirmation |
-| snip | 4 uses, all on 11 May. Not in the registry | Remove. Awaiting confirmation |
+| kap | Last opened August 2025. Capso and Shottr cover it | Remove |
+| github | Opened 3 times, last in March | Remove |
+| sf-symbols | Never opened | Remove |
+| snip | 4 uses, all on 11 May. Not in the registry | Remove |
 
 LocalSend is also installed as a cask outside the Brewfile. The release is a `.dmg`, which mise cannot install. It stays a cask and is added to the Brewfile.
 

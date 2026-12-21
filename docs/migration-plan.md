@@ -15,7 +15,7 @@ Configuration is deployed by Dotter today. Step 5 decides whether mise dotfiles 
 - [Decisions](migration/decisions.md): everything the owner has settled.
 - [Verified state](migration/state.md): what was checked on each machine.
 - [Mac Homebrew tools](migration/mac-homebrew.md): keep, move or remove for every formula and cask outside the Brewfile.
-- [Expected inventory](migration/inventory.md): the checklist for when the run is finished.
+- [Ownership checklist](migration/checklist.md): every tool on each machine, who owns it, and the gaps not yet covered.
 - [Step 9 detail](migration/agents-engine.md): replacing the agents sync engine.
 
 ## Standing rules
@@ -186,7 +186,7 @@ If it passes: migrate, remove Dotter, keep the `preview`, `deploy` and `doctor` 
 
 ### 6. Apply the ownership rule
 
-First fill in the disposition table in the inventory: one row per installed tool on each machine, with current owner, target owner, mise backend, the executable, and the command that proves it works. The owner reviews it before anything moves. It must also place the tools not yet placed: Claude and Codex executables, the npm `vsce` package, the remaining npm wrappers, the Cargo tools, and the leftover apps listed in the state document.
+First close the gaps in the [ownership checklist](migration/checklist.md): give every item in its two gap tables an owner or a removal, and walk the installed programs that were never checked. The owner reviews the checklist before anything moves. Record the mise backend for each move as it is proven.
 
 Then move one tool at a time, per rule 5.
 
@@ -219,7 +219,7 @@ Way back: reinstall either shell from PowerShell 5.1 with its original installer
 
 Finally change CLIs to `latest`, keeping lines for Python, Node and Go.
 
-Check: every row of the table has one owner by receipt, each executable runs from it, and a second setup run installs nothing.
+Check: every row of the checklist is ticked, each tool has one owner by receipt, and a second setup run installs nothing.
 
 ### 7. Build the new `update`
 

@@ -4,9 +4,7 @@ Part of the [migration plan](../migration-plan.md).
 
 ## Questions for the owner
 
-1. **Mac casks.** Confirm the recommendation in [mac-homebrew.md](mac-homebrew.md): keep bitwarden, obsidian, imcp, capso and git-credential-manager, remove kap, github, sf-symbols and snip.
-2. **gitleaks on the Mac.** No local use was found. The secrets check runs in GitHub Actions and needs no local copy. Recommended: remove it on the Mac. It stays on Windows, where it is in the Scoop manifest, and moves to mise there.
-3. **iMCP.** It is running and used daily, but the agents repo lists it in `catalog/retired.toml`. Keep the app, or retire it?
+None open. The gaps in the [ownership checklist](checklist.md) each need an answer in step 6.
 
 ## Settled
 
@@ -37,6 +35,8 @@ Part of the [migration plan](../migration-plan.md).
 **Removed on the Mac**
 
 - gopass, litellm, ccusage, ghcup with `~/.ghcup` and the SuperCollider cask (Tidal is not used), the WezTerm cask (only Ghostty is used), cbonsai, dive, git-filter-repo, ascii-image-converter, and the formulae listed for removal in [mac-homebrew.md](mac-homebrew.md).
+- gitleaks. It stays on Windows. The secrets check runs in GitHub Actions.
+- The casks kap, github, sf-symbols and snip.
 - Hermes, moved to the Trash on 21 December 2026.
 - The broken project virtual environments are not rebuilt. They are left where they are.
 
@@ -45,6 +45,10 @@ Part of the [migration plan](../migration-plan.md).
 - LocalSend on Windows goes to mise through `github:localsend/localsend`. On the Mac it stays a Homebrew cask, because the release is a `.dmg`.
 - tflint and git-lfs on the Mac go to mise.
 - mise on the Mac leaves Homebrew and becomes standalone.
+
+**Kept on the Mac as Homebrew casks, added to the Brewfile**
+
+- bitwarden, obsidian, capso, git-credential-manager and iMCP. iMCP stays even though the agents repo lists it in `catalog/retired.toml`, so that entry needs correcting.
 
 **Configuration**
 
