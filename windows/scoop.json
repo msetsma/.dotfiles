@@ -155,6 +155,10 @@
       "Source": "main"
     },
     {
+      "Name": "tree-sitter",
+      "Source": "main"
+    },
+    {
       "Name": "typos",
       "Source": "main"
     },
