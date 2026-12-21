@@ -67,7 +67,17 @@ Capture this before changing anything, and keep it out of Git:
 - Run the extras task to refresh `UV_PYTHON_SEARCH_PATH`.
 - Check: doctor passes, preview is empty, tracked files are unchanged, fresh PowerShell and Nushell resolve python, go, node, rustc, uv and bd to mise and each reports the locked version, and duckyPad-Configurator selects Python 3.13.
 
-### 2. Scrap Neovim on both machines
+### 2. Scrap Neovim, WSL2 and Moshi
+
+Three removals, one commit each. Neovim first.
+
+**WSL2** (no longer used). In the repo: `windows/wsl/`, `.dotter/mitch-wsl.toml`, the WSL package and mappings in `.dotter/global.toml`, the WSL branches in `common/zsh` (`platform.zsh`, `adapters.zsh`, `aliases.zsh`, `.zshrc`, the `cmds`, `gimmie` and `repo` functions and `tests/test-repo.zsh`), the `/proc/version` check in `scripts/platform.sh`, WSL tasks in `mise.toml`, the WSL domain in `windows/wezterm/wezterm.lua` and `functions.lua`, and the WSL notes in `linux/README.md` and `linux/install-tools.sh`. On the machine: the ignored `.dotter/cache-wsl.toml`. Unregistering the WSL distro deletes everything inside it, so that waits on the owner (question 2 in the decisions). Read each zsh branch before deleting it, because the Mac and native Linux share those files.
+
+**Moshi** (no longer used). In the repo: the README section and its diagram, `docs/ssh-mosh-setup-guide.md`, `common/zsh/functions/public/moshi`, the `MOSHI_CLIENT` lines in `common/tmux/tmux.conf` (86-87, 113-114), and the Moshi parts of `windows/ssh/setup-sshd.ps1`. On Windows: the `moshi-hook` service and any hook it added to Claude, the Moshi key in `administrators_authorized_keys`, and the "Windows SSH (Moshi)" firewall rule. Whether sshd, `windows/ssh/trust-links.ps1` and Herdr go too depends on question 3 in the decisions. If sshd goes, the SSH login tests in steps 1 and 6 go with it.
+
+**Docs.** Rewrite the README layout section and its architecture diagram for native Windows, the Mac and native Linux only. Drop the WSL and Moshi gotchas from `AGENTS.md`, and the SSH one if sshd goes.
+
+**Neovim.**
 
 - Repo: delete `common/nvim`, the mapping at `.dotter/global.toml:6`, `Brewfile:22-23`, the `scoop.json` entries (neovim, tree-sitter, luarocks, stylua, lua, lua51), the mise `lua` entry, `common/tmux/tmux.conf:227-228`, the entry at `windows/ssh/trust-links.ps1:12`, the Neovim helpers at `windows/wezterm/functions.lua:5-6` and `windows/wezterm/constants.lua:46`, and `neovim` in `scripts/platform.sh:21` and `linux/install-tools.sh`. Update the `AGENTS.md` and `README.md` mentions.
 - Set the editor to `code --wait` in `common/zsh/.zshenv:1-2`, `windows/nushell/autoload/00-env.nu:6-7`, `windows/nushell/config.nu:7` (`buffer_editor`, which may need a list form for a command with arguments) and `windows/powershell/conf.d/00-env.ps1:4-5`.

@@ -4,7 +4,9 @@ Part of the [migration plan](../migration-plan.md).
 
 ## Questions for the owner
 
-1. **Unfinished gate change.** The Windows copy of `~/.dotfiles-agents` holds uncommitted work from 18 December 2026. When the gate runs ruff with its own config file, ruff stops reading a project's `requires-python` and assumes its default Python version. The change reads `requires-python` from the nearest `pyproject.toml` and passes it to ruff. It adds `bin/pygate/target_version.py` and a test, and edits `bin/pygate/ruff.py`, `bin/python_gate.py` and the README. The full test suite passes with it (342 passed, 2 skipped). Recommended: commit it. Blocks step 4.
+1. **Native Linux.** `linux/` targets a Surface Pro 7 running GNOME. Is that machine still in use? If not, `linux/`, the Linux Dotter packages and the Linux branches go in step 2 with WSL2.
+2. **The WSL distro.** Unregistering it deletes every file inside it. Is there anything in it to keep, or can it be unregistered and the WSL feature turned off?
+3. **SSH into the PC and Herdr.** Moshi was the reason for Windows sshd, `trust-links.ps1` and the Herdr setup. With Moshi gone, does anything else connect to the PC over SSH, and do you still use Herdr on either machine? If not, sshd is disabled and Herdr is removed in step 2.
 
 ## Settled
 
@@ -30,3 +32,6 @@ Part of the [migration plan](../migration-plan.md).
 - `catalog/local.toml.bak-hq` in the Windows copy of `~/.dotfiles-agents` is deleted in step 4.
 - The eight unpushed commits in the Mac `vendor/` repos (`notes-mcp`, `sharepoint-mcp`, `teams-mcp`) are pushed in step 4.
 - `.gitignore` is trimmed in step 2 to what this repo can produce.
+- The unfinished gate change from 18 December is committed in `~/.dotfiles-agents`.
+- This repo takes commits straight to `main`. No PR for the plan.
+- WSL2 and Moshi are no longer used and are scrapped in step 2.
