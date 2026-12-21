@@ -19,6 +19,14 @@ if [[ -d "$HOME/.local/share/mise/shims" ]]; then
 fi
 export PATH
 
+# uv finds mise Pythons through their minor-version links (installs/python/3.14),
+# so venvs and uv tools record a home that survives a patch upgrade. This replaces
+# PATH for uv's Python search only; uv-managed Pythons are still found.
+() {
+  local -a pys=(${MISE_DATA_DIR:-$HOME/.local/share/mise}/installs/python/3.<->(N@nOn))
+  (( $#pys )) && export UV_PYTHON_SEARCH_PATH=${(j.:.)pys/%//bin}
+}
+
 export HOMEBREW_NO_ENV_HINTS=1
 
 # Telemetry Opt-Out (wide spread list, might not have tools installed)
