@@ -157,7 +157,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Scoop | ☐ Manual | |
 | Homebrew | | ☐ Manual |
 | rustup | ☐ Manual, driven by mise | ☐ Manual, driven by mise |
-| Dotter | ☐ **mise**, until step 5 decides | ☐ **mise**, until step 5 decides |
+| Dotter | ☑ Removed: mise `[dotfiles]` deploys the configs, Dotter uninstalled | ☐ Replaced in the repo. The Mac still runs on Dotter's links until the [Mac steps](dotter-poc.md#mac-steps) are run |
 
 ## Removed
 

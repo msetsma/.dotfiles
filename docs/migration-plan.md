@@ -8,7 +8,7 @@ It covers two repositories: `~/.dotfiles` (this one) and `~/.dotfiles-agents`. T
 
 mise owns every tool it can install. Scoop and Homebrew own only what mise cannot. One `update` command brings everything current on both machines without breaking them. The Python sync engine in `~/.dotfiles-agents` is replaced by mise.
 
-Configuration is deployed by Dotter today. Step 5 decides whether mise dotfiles replaces it.
+Configuration was deployed by Dotter. Step 5 replaced it with mise dotfiles.
 
 ## Supporting documents
 
@@ -183,7 +183,7 @@ This comes before any blanket update, so the services that call Homebrew `uv` an
 
 Build it in a scratch copy, not the live home directory.
 
-Status: Windows passes every gate item. The Mac passes all but adopting `~/.config/mise` without `--force`. The Linux run is open. Results and the draft config are in [migration/dotter-poc.md](migration/dotter-poc.md).
+Status: migrated. The owner approved it with the Linux run still open. The repo and the Windows PC use mise `[dotfiles]` since 2026-12-21 and Dotter is gone from both. The Mac keeps Dotter's links until the Mac steps in [migration/dotter-poc.md](migration/dotter-poc.md) are run. Linux is untested.
 
 What mise offers, from its help and docs: `[dotfiles]` entries with modes `symlink`, `symlink-each`, `copy`, `template` (Tera) and `absent`, the commands `mise dot diff`, `apply`, `status` and `unapply`, per-OS variants, and `mise bootstrap`.
 

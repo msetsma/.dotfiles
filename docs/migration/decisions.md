@@ -65,7 +65,7 @@ None open. The gaps in the [ownership checklist](checklist.md) each need an answ
 
 **Configuration**
 
-- Dotter is replaced by mise dotfiles if the step 5 proof of concept passes, with real symlinks on Windows.
+- Dotter is replaced by mise dotfiles if the step 5 proof of concept passes, with real symlinks on Windows. Approved and done on Windows on 2026-12-21, before the Linux fixture was run.
 - A base global Git ignore lives in `common/git/ignore` and deploys as a copy to `~/.config/git/ignore`.
 - `.gitignore` is trimmed to what this repo can produce.
 - Per-machine values in the agents repo: non-secret choices go in a committed file per machine, `mise.<role>.toml`, selected by `MISE_ENV`. Role names, not hostnames, because the repo is public. A gitignored `mise.local.toml` holds private paths.

@@ -1,6 +1,8 @@
 # Dotter to mise dotfiles: proof of concept
 
-Step 5 of the [migration plan](../migration-plan.md). Run on Windows on 2026-12-21 in scratch clones and scratch homes. Nothing in the real home changed.
+Step 5 of the [migration plan](../migration-plan.md).
+
+Status: migrated on 2026-12-21. The owner approved it with the Linux run still open. The repo and the Windows PC deploy with mise `[dotfiles]`, and Dotter is removed from both. The Mac still runs on the links Dotter made until the [Mac steps](#mac-steps) are run. Linux is untested. The sections from "Result" to "Not tested" are the proof of concept as it was written, kept as history: it ran on Windows on 2026-12-21 in scratch clones and scratch homes.
 
 ## Result
 
@@ -155,3 +157,69 @@ Host file `mise.mitch-pc.toml`, replacing `.dotter/mitch-pc.toml`:
 ## Not tested
 
 A real `mise upgrade` writing the lock, symlinks with Developer Mode off, and a real Linux machine. The Linux run on the Mac rewrote `os = "linux"` to `macos` in a copy of the draft, so it proves the mapping and the `desktop` profile, not Linux itself.
+
+## Migration
+
+What the repo holds now, where it differs from the draft above:
+
+- `[dotfiles]` is in the root `mise.toml`, with `dotfiles.windows_symlinks = true`. The Dotter tool entry, the `bootstrap` task and the four `.dotter/*.toml` files are gone.
+- Host selection: `scripts/platform.ps1` and `scripts/platform.sh` run `mise -E <hostname> dotfiles ...`, with the short hostname in lowercase. `mise.mitch-pc.toml` holds the Firefox mapping. A host with no file, such as the Mac, loads nothing extra. On `mitch-linux` the script also selects `linux-desktop`, which the two Ghostty entries wait for (`profile = "linux-desktop"`, not the draft's `desktop`).
+- `preview` prints "Nothing pending" when `mise dot status --missing` exits 0, else the output of `mise dot diff`. It exits 0 either way. `deploy` is `mise dot apply --yes`, so a copy that was edited in place (`~/.config/git/ignore`) is overwritten: read `preview` first.
+- The palette table is `[theme]` in `common/theme/catppuccin-mocha.toml`. The first line of each themed file is `{%- set theme = read_toml(path="common/theme/catppuccin-mocha.toml")["theme"] -%}`.
+- `common/mise/.gitignore` ignores everything in that folder but itself, `config.toml`, `mise.lock` and `locks/`.
+
+### Windows result
+
+Reference and results are in `~/.migration-baseline/2026-12-21/` on the PC (`dotter-state-windows.txt`, `mise-state-windows-stage-a.txt`, `mise-state-windows.txt`).
+
+- First deploy, with only the Tera conversion: 72 of Dotter's 81 targets kept their type, link target and SHA256, including all five copies and templates. The other nine: the 8 files of `~/.config/mise` are now reached through one junction, same SHA256, and the dangling `witr-fzf` link is gone, as Dotter would have removed it.
+- mise also removed two dangling links from older deploys that Dotter's cache did not list: `~/.config/zsh/functions/set_theme` and `~/.config/komorebi/komorebi.bar.monitor1.json`. The Mac may show the same kind of "stale link to remove" lines.
+- `~/.config/mise` held Dotter's 8 links and one empty folder chain (`locks/npm-agentclientprotocol-claude-agent-acp/0.118.1`). Both were removed before the apply.
+- Line endings: on the PC 13 `.ps1` and `.ahk` files were LF and `wezterm.lua` was CRLF in the working tree, against `.gitattributes`. The index was already right, so nothing is committed for it: the working tree was rewritten to what a fresh clone checks out. The second deploy then changed three files: `profile.ps1` and `05-theme.ps1` became CRLF, `wezterm.lua` became LF, and the two templates gained their reworded comment line. `windows/komorebi/komorebi.json` and `windows/whkdrc/whkdrc` are CRLF in the index, check out the same everywhere, and were left alone.
+
+### Mac steps
+
+Not run yet. After a `git pull` the old links keep working, because they point at files that still exist, but `mise run deploy` uses the new config. Run these in order on the Mac and stop at anything unexpected.
+
+1. Record the reference before pulling. Dotter's cache is not tracked, so the pull leaves it in place.
+
+   ```sh
+   base=~/.migration-baseline/2026-12-21; mkdir -p "$base"
+   cp -p ~/.dotfiles/.dotter/cache.toml "$base/dotter-cache-mac.toml"
+   state() {
+     sed -nE 's/^".*" = "(.*)"$/\1/p' "$base/dotter-cache-mac.toml" | sort | while IFS= read -r t; do
+       if [ -L "$t" ] && [ ! -e "$t" ]; then printf '%s\tlink\t%s\tDANGLING\n' "$t" "$(readlink "$t")"
+       elif [ -L "$t" ]; then printf '%s\tlink\t%s\t%s\n' "$t" "$(readlink "$t")" "$(shasum -a 256 < "$t" | cut -d' ' -f1)"
+       elif [ -f "$t" ]; then printf '%s\tfile\t\t%s\n' "$t" "$(shasum -a 256 < "$t" | cut -d' ' -f1)"
+       else printf '%s\tMISSING\n' "$t"; fi
+     done
+   }
+   state > "$base/dotter-state-mac.txt"; wc -l "$base/dotter-state-mac.txt"
+   ```
+
+2. `cd ~/.dotfiles && git pull --rebase`, then `mise trust` and `mise --version` (2026.12.11 or newer).
+3. `mise run preview`. Expect `~/.config/mise` as "exists but is not a symlink", `~/.config/ghostty/config` with one changed comment line, and perhaps "stale link to remove" lines for dangling links. Anything else: stop.
+4. Check `~/.config/mise`. Every file in it must be a link into `~/.dotfiles/common/mise` (the proof of concept counted 8). If the second command prints anything, stop and report it.
+
+   ```sh
+   find ~/.config/mise -type l -exec sh -c 'printf "%s -> %s\n" "$1" "$(readlink "$1")"' _ {} \;
+   find ~/.config/mise ! -type d ! -lname "$HOME/.dotfiles/common/mise/*"
+   ```
+
+5. Remove those links and the empty folders. `rmdir` fails on a folder that still holds something, which is the wanted safety.
+
+   ```sh
+   find ~/.config/mise -type l -lname "$HOME/.dotfiles/common/mise/*" -delete
+   find ~/.config/mise -depth -type d -exec rmdir {} \;
+   ```
+
+6. `mise run preview` again (`~/.config/mise` is now "missing"), then `mise run deploy`. A second `mise run deploy` must say "all files are applied" and `mise run preview` must say "Nothing pending".
+7. Compare: `state > "$base/mise-state-mac.txt"; diff "$base/dotter-state-mac.txt" "$base/mise-state-mac.txt"`. Expected differences only: the `~/.config/mise/*` rows turn from `link` to `file` with the same SHA256 (they are reached through the folder link, and `readlink ~/.config/mise` prints the repo folder), `~/.config/ghostty/config` has a new SHA256 (the comment line), dangling rows turn to `MISSING`, and files this change edited have a new SHA256 behind an unchanged link (`uv.toml`, `.zshenv`, `rld`, `glance.yml`, `releases.yml`).
+8. Verify: `cd ~ && mise install && mise ls --missing` (empty), `git -C ~/.dotfiles status --short` (only `?? .dotter/`), `mise -C ~/.dotfiles run doctor`, `zsh -lic 'whence -w update'` with no error output, and the LaunchAgents still loaded: `launchctl list local.qmd.notes`, `launchctl list local.qmd.notes-embed`, `launchctl list com.msetsma.entra-cache-refresh` and `curl -sSg http://[::1]:8181/health`. The plists are the same links as before, so nothing needs a reload.
+9. Remove Dotter: `mise uninstall github:SuperCuber/dotter@0.13.4`, then move the untracked `~/.dotfiles/.dotter` folder (Dotter's cache) into `$base`.
+
+Way back, on either machine: `git revert --no-edit d353aba^..8349aac` (the three migration commits: Dotter cannot render the Tera lines), `mise install github:SuperCuber/dotter@0.13.4`, remove the `~/.config/mise` folder link (`rm ~/.config/mise` on the Mac, never `rm -r`), then `mise exec -- dotter deploy`. It was not needed on Windows.
+
+### Untested on Linux
+
+Nothing here ran on a Linux machine. Open: `os = "linux"` matching, `uname -n` giving `mitch-linux`, the `linux-desktop` environment selecting the two Ghostty entries, the rendered `~/.config/ghostty/config`, and adopting the links Dotter made there (`~/.config/mise` needs the same link removal as the Mac). The proof of concept emulated the mapping on the Mac only.
