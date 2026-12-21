@@ -30,28 +30,10 @@ function F.get_default_program()
     return { 'zsh' }
 end
 
--- foreground_process_name walks the process tree on Windows, and format-tab-title
--- runs on every repaint (including mouse moves), so cache the result per pane.
-local PANE_TYPE_TTL_SECONDS = 2
-local pane_type_cache = {}
-
-function F.get_pane_type(pane)
-    local now = os.time()
-    local cached = pane_type_cache[pane.pane_id]
-    if cached and now - cached.at < PANE_TYPE_TTL_SECONDS then
-        return cached.kind
-    end
-    local proc = (pane.foreground_process_name or ''):lower()
-    local kind = proc:match('wsl') and 'wsl' or 'windows'
-    pane_type_cache[pane.pane_id] = { kind = kind, at = now }
-    return kind
-end
-
 function F.get_tab_title(tab, tabs)
     local colors = wezterm.GLOBAL.color_table
     local tab_number = tostring(tab.tab_index + 1)
-    local pane_type = F.get_pane_type(tab.active_pane)
-    local env_icon = pane_type == 'wsl' and nerdfonts.dev_linux or nerdfonts.md_microsoft_windows
+    local env_icon = nerdfonts.md_microsoft_windows
 
     if tab.is_active then
         return {

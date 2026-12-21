@@ -8,8 +8,6 @@ local count="${1:-75}"
 local clip_cmd
 if (( ${IS_MAC:-0} )) && (( $+commands[pbcopy] )); then
   clip_cmd="pbcopy"
-elif (( ${IS_WSL_INTEROP:-0} )) && (( $+commands[clip.exe] )); then
-  clip_cmd="clip.exe"
 elif (( $+commands[wl-copy] )); then
   clip_cmd="wl-copy"
 elif command -v xclip &>/dev/null; then

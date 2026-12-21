@@ -11,14 +11,14 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 
 ## Layout
 
-- `common/`: cross-platform configs (zsh, CLI tools). Unix-first; Windows runs them through WSL2.
-- `macos/`, `linux/`, `windows/`: platform GUI layer only. `linux/` is native Linux (GNOME, Surface Pro 7); WSL2 bits stay in `windows/wsl/`.
+- `common/`: configs shared across platforms (CLI tools, plus zsh for macOS and Linux). Native Windows uses PowerShell 7 (`windows/powershell/`).
+- `macos/`, `linux/`, `windows/`: platform layer. `linux/` is native Linux (GNOME, Surface Pro 7). `windows/wsl/.wslconfig` stays only because Docker Desktop runs on WSL2.
 - `.dotter/`: dotter deploy config (`global.toml`, per-host `<hostname>.toml`). Add new files here to deploy them.
 - `mise.toml`: run `mise tasks`. Use `mise run preview` before `mise run deploy`.
 
 ## Gotchas
 
-- **Line endings:** shell scripts must stay LF (`.gitattributes`); the repo is shared with WSL2 via `/mnt/c`.
+- **Line endings:** shell scripts must stay LF (`.gitattributes`); macOS, Linux and Git Bash on Windows all run them.
 - **dotter templating:** files containing `{{ }}` (e.g. Glance Go templates) must be deployed with `type = "symbolic"` or dotter's handlebars pass mangles them.
 - **Glance (Windows):** `~/.glance/glance.yml` is a symlink into this repo, and Glance's file watcher misses edits made through it. After editing, validate and restart:
 
@@ -36,7 +36,7 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 - **Glance tokens:** the GitHub widgets read `GITHUB_TOKEN` (personal, `msetsma`) and `GITHUB_TOKEN_WORK` (`msetsma-steelcase`, SSO-authorized for the Steelcase enterprise). Glance refuses to start if either is unset, and a newly set user variable only reaches a Glance started after it.
 - **Glance bookmarks:** manage with `uv run common/glance/glance_add.py add|rm|ls`; groups are kept alphabetical.
 
-- **Linux vs WSL2:** `scripts/platform.sh` checks `/proc/version`; dotter packages are `linux` (shared) plus `linux-desktop` (native only).
+- **Linux:** `scripts/platform.sh` hands Linux package work to `linux/install-tools.sh`; the dotter packages are `linux` plus `linux-desktop` (GNOME desktop).
 - **Ghostty:** `common/ghostty/config` is the shared base; it includes `platform` from `macos/ghostty/` or `linux/ghostty/`.
 - **PowerShell 7:** `windows/powershell/profile.ps1` deploys as a copy to `~/Documents/PowerShell/profile.ps1` and dot-sources `~/.config/powershell/conf.d/*.ps1` in name order. It returns early under `-NonInteractive` so agents and scripts keep stock `cat`/`ls`. Tool init is cached in `~/.cache/powershell`; run `rld -Regen` after upgrading starship/carapace/vivid. Test with `pwsh -NoLogo -Command '. $PROFILE.CurrentUserAllHosts; ...'`.
 

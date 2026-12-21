@@ -108,8 +108,3 @@ run_windows = "pwsh -NoProfile -File scripts/platform.ps1 linux-desktop"
 description = "Install Surface kernel on native Linux"
 run = "bash scripts/platform.sh linux-surface"
 run_windows = "pwsh -NoProfile -File scripts/platform.ps1 linux-surface"
-
-[tasks.wsl-config]
-description = "Configure WSL hostname and wsl.conf"
-run = "bash scripts/platform.sh wsl-config"
-run_windows = "pwsh -NoProfile -File scripts/platform.ps1 wsl-config"

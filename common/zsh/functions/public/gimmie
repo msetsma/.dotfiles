@@ -105,9 +105,8 @@ local -a first=($fd_cmd)
 (( $#o_dirs )) && first+=(--type d)
 
 local opener=xdg-open clip="cat >/dev/null" c
-if (( ${IS_MAC:-0} )); then opener=open
-elif (( ${IS_WSL_INTEROP:-0} )); then opener=wslview; fi
-for c in pbcopy clip.exe wl-copy "xclip -selection clipboard"; do
+if (( ${IS_MAC:-0} )); then opener=open; fi
+for c in pbcopy wl-copy "xclip -selection clipboard"; do
   (( $+commands[${c%% *}] )) && { clip=$c; break }
 done
 

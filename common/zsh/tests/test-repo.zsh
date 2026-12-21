@@ -27,7 +27,6 @@ chmod +x "$fake_bin/open"
 
 export PATH="$fake_bin:$PATH"
 export IS_MAC=1
-export IS_WSL_INTEROP=0
 export OPENED_URL_FILE="$opened_url_file"
 
 fpath=("$FUNCTION_DIR" $fpath)

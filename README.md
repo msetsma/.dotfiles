@@ -3,12 +3,12 @@
 # Dotfiles
 
 [![License: MIT](https://img.shields.io/github/license/msetsma/.dotfiles)](LICENSE)
-![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows%20(WSL2)-blue)
+![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-blue)
 [![Managed with dotter](https://img.shields.io/badge/managed%20with-dotter-orange)](https://github.com/SuperCuber/dotter)
 [![Tasks: mise](https://img.shields.io/badge/tasks-mise-orange)](https://mise.jdx.dev/)
 ![Last commit](https://img.shields.io/github/last-commit/msetsma/.dotfiles)
 
-Unix-first dotfiles for macOS, Linux, and Windows (via WSL2).
+Dotfiles for macOS, Linux, and native Windows.
 
 > [!WARNING]
 > Feel free to take what you want, but review before installing. `mise run setup` installs packages and symlinks configs into your home directory.
@@ -17,7 +17,7 @@ Unix-first dotfiles for macOS, Linux, and Windows (via WSL2).
 
 ## Architecture
 
-The core dev environment (zsh, CLI tools) targets unix; Windows reaches it through WSL2. Both platforms converge on the same `common/` configs, and only the GUI layer differs.
+macOS and Linux run zsh; native Windows runs PowerShell 7. All three share the CLI tool configs in `common/`, and each has its own GUI layer.
 
 ```mermaid
 flowchart LR
@@ -28,18 +28,18 @@ flowchart LR
         L[Ghostty, GNOME]
     end
     subgraph Windows
-        W[WezTerm, komorebi] --> WSL[WSL2]
+        W[WezTerm, komorebi, PowerShell 7]
     end
-    M --> C["common/<br/>zsh, CLI tools"]
+    M --> C["common/<br/>CLI tools, zsh on macOS and Linux"]
     L --> C
-    WSL --> C
+    W --> C
 ```
 
 ---
 
 ## Principles
 
-1. **Unix-first**: configs are written for unix. Windows uses WSL2 to run them.
+1. **Native shells**: zsh on macOS and Linux, PowerShell 7 on Windows. No WSL2 layer.
 2. **Performance-first**: preference for modern, Rust-based tools (eza, bat, ripgrep, fd).
 3. **Easy installation**: `dotter` for symlinks, `mise` for setup automation.
 
@@ -59,7 +59,7 @@ mise run setup
 mise run doctor
 ```
 
-Review the repository before trusting it. Dotter picks `.dotter/<hostname>.toml` unless `.dotter/local.toml` exists. Configure the host before previewing. For WSL use the shared Windows checkout and run `mise run wsl-config` first if you want to copy wsl.conf and set the hostname to mitch-wsl. WSL has its own Dotter cache.
+Review the repository before trusting it. Dotter picks `.dotter/<hostname>.toml` unless `.dotter/local.toml` exists. Configure the host before previewing.
 
 Setup installs Dotter, installs platform packages, deploys the links, then installs the newly linked global tools and extras. It may request system permissions and change your login shell on Linux. Open a fresh terminal afterward.
 
@@ -119,11 +119,9 @@ Shell configs use `common/zsh/platform.zsh` to detect the runtime environment:
 | Variable | Environment |
 |---|---|
 | `IS_MAC` | macOS (Darwin) |
-| `IS_WSL` | WSL2 (Linux with Microsoft kernel) |
-| `IS_WSL_INTEROP` | WSL2 with Windows interop enabled |
-| `IS_LINUX` | generic Linux |
+| `IS_LINUX` | Linux |
 
-This drives platform-specific behavior like clipboard (`pbcopy` vs `clip.exe`), URL opening (`open` vs `wslview`), and credential storage (Keychain vs env files).
+This drives platform-specific behavior like clipboard (`pbcopy` vs `wl-copy`), URL opening (`open` vs `xdg-open`), and credential storage (Keychain vs env files).
 
 ---
 
@@ -134,26 +132,14 @@ This drives platform-specific behavior like clipboard (`pbcopy` vs `clip.exe`), 
 
 - **macOS**: Clang (via Xcode command line tools)
 - **Windows**: MSVC (Visual Studio Build Tools, "Desktop development with C++" workload)
-- **WSL2/Linux**: GCC (installed by `mise run setup`: `build-essential`, `gcc gcc-c++`, or `base-devel`)
+- **Linux**: GCC (installed by `mise run setup`: `build-essential`, `gcc gcc-c++`, or `base-devel`)
 
 </details>
 
 <details>
-<summary><b>WSL2 line endings</b></summary>
+<summary><b>Line endings</b></summary>
 
-The repo uses `.gitattributes` to enforce LF line endings for shell scripts. This prevents issues when the repo lives on the Windows filesystem and is accessed from WSL2 via `/mnt/c`.
-
-</details>
-
-<details>
-<summary><b>WSL2 hostname</b></summary>
-
-Dotter uses hostname-based machine configs (`.dotter/<hostname>.toml`). If your WSL2 hostname matches your Windows hostname, set a distinct one in `/etc/wsl.conf`:
-
-```ini
-[network]
-hostname = <host>-wsl
-```
+The repo uses `.gitattributes` to enforce LF line endings for shell scripts, so a checkout made on Windows still runs under Git Bash, macOS and Linux.
 
 </details>
 

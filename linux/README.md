@@ -1,6 +1,6 @@
 # Linux (native)
 
-GUI layer for a native Linux desktop. Target machine: Surface Pro 7 (`mitch-linux`) running GNOME with the [linux-surface](https://github.com/linux-surface/linux-surface) kernel. WSL2 config lives in `windows/wsl/` instead.
+GUI layer for a native Linux desktop. Target machine: Surface Pro 7 (`mitch-linux`) running GNOME with the [linux-surface](https://github.com/linux-surface/linux-surface) kernel.
 
 ## Fresh machine
 
@@ -30,7 +30,7 @@ Log out and back in so zsh (login shell), the hostname, and GNOME workspaces tak
 | AeroSpace | GNOME + `gnome/settings.sh` | `alt+1..7` workspace, `alt+shift+1..7` move window, `alt+f` maximize, `super+Return` Ghostty |
 | Keychain (`security`) | `~/.config/databricks/.env-<env>` | already handled by `_use_databricks` |
 | `pbcopy` / `open` | `wl-copy` / `xdg-open` | already handled by `common/zsh/adapters.zsh` |
-| `~/Library/Application Support/bottom` | `~/.config/bottom` | via the shared `linux` dotter package |
+| `~/Library/Application Support/bottom` | `~/.config/bottom` | via the `linux` dotter package |
 
 ## Not ported (yet)
 

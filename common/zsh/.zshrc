@@ -91,10 +91,9 @@ zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
 # Cached compinit; run the full security check once per day.
-# WSL: /mnt/c (DrvFs) reports every dir as world-writable, so skip the check.
 autoload -Uz compinit
 if [[ -n "$ZDOTDIR/.zcompdump"(#qN.mh+24) ]]; then
-  if [[ -n "$WSL_DISTRO_NAME" ]]; then compinit -u; else compinit; fi
+  compinit
 else
   compinit -C
 fi

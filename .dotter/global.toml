@@ -23,6 +23,7 @@
 "windows/wezterm/functions.lua" = "~/.config/wezterm/functions.lua"
 "windows/wezterm/keybinds.lua" = "~/.config/wezterm/keybinds.lua"
 "windows/wezterm/wezterm.lua" = { target = "~/.config/wezterm/wezterm.lua", type = "template" }
+# kept after the WSL2 removal: Docker Desktop still runs on WSL2 and this sets global WSL behaviour
 "windows/wsl/.wslconfig" = "~/.wslconfig"
 # ruff reads %APPDATA%\ruff on Windows, not ~/.config/ruff (ignores XDG_CONFIG_HOME)
 "common/linters/ruff/ruff.toml" = "~/AppData/Roaming/ruff/ruff.toml"
@@ -47,12 +48,11 @@
 "common/glance/bookmarks.yml" = "~/.glance/bookmarks.yml"
 "macos/glance/extra-pages.yml" = "~/.glance/extra-pages.yml"
 
-# Shared by WSL2 and native Linux
+# Native Linux
 [linux.files]
 "common/bottom" = "~/.config/bottom"
-"windows/wsl/.hushlogin" = "~/.hushlogin"
 
-# Native Linux desktop (GNOME); WSL2 skips this package
+# Native Linux desktop (GNOME)
 [linux-desktop.files]
 "common/ghostty/config" = { target = "~/.config/ghostty/config", type = "template" }
 "linux/ghostty/platform" = "~/.config/ghostty/platform"

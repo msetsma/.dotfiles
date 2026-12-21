@@ -6,16 +6,12 @@ _repo_open_url() {
 
   if (( ${IS_MAC:-0} )) && (( $+commands[open] )); then
     command open "$url"
-  elif (( ${IS_WSL_INTEROP:-0} )) && (( $+commands[wslview] )); then
-    command wslview "$url"
   elif (( $+commands[xdg-open] )); then
     command xdg-open "$url"
-  elif (( ${IS_WSL_INTEROP:-0} )) && (( $+commands[wslview] )); then
-    command wslview "$url"
   elif (( $+commands[open] )); then
     command open "$url"
   else
-    echo "No URL opener found. Enable WSL interop for wslview or install xdg-utils for Linux." >&2
+    echo "No URL opener found. Install xdg-utils for Linux." >&2
     return 1
   fi
 }

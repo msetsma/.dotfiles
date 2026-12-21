@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Native Linux packages and extras. WSL runs through scripts/platform.sh.
+# Native Linux packages and extras, called from scripts/platform.sh.
 
 # Detects dnf, apt, or pacman, installs what the distro packages, then fills
 # gaps (tools missing or too old in the repos) from cargo, go, or upstream
