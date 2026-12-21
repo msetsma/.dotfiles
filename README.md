@@ -95,10 +95,10 @@ Run these from `~/.dotfiles` or use `mise -C ~/.dotfiles run <task>` elsewhere.
 | `mise run tools` | Install missing runtime and CLI dependencies |
 | `mise run audit` | List selected runtimes, uv tools and platform packages |
 | `mise run check` | Check available updates without installing them |
-| `mise run update` | Upgrade platform packages, mise tools, stable Rust and uv tools |
+| `mise run update` | Check, ask once, back up the mise locks, upgrade every manager, verify, then clean up |
 | `mise run doctor` | Check tool versions and preview links |
 
-The shell command `update` checks first and asks before applying updates. Manage any remaining Cargo, npm, Bun and pipx globals separately. Use Git directly to review, commit and push selected files.
+The shell command `update` runs `mise run update`: one check, one question, then mise itself, mise tools, Rust, Cargo tools, uv tools, the agents repo and Scoop, Homebrew or the Linux package manager, under one lock. It stops at the first failure and names the manager. `update --check` only reports, `update --yes` skips the question. The mise config and locks are copied to the state folder (`%LOCALAPPDATA%\dotfiles-update` or `~/.local/state/dotfiles-update`) before anything is applied. Manage any remaining npm, Bun and pipx globals separately. Use Git directly to review, commit and push selected files.
 
 ### What belongs where
 

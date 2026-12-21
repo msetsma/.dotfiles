@@ -47,12 +47,10 @@ function rld {
     exit
 }
 
+# .SYNOPSIS
+# Check every manager, ask once, then update, verify and clean up (--check, --yes)
 function update {
-    mise -C "$HOME/.dotfiles" run check
-    if ($LASTEXITCODE) { return }
-    if ((Read-Host 'Apply updates now? [y/N]') -eq 'y') {
-        mise -C "$HOME/.dotfiles" run update
-    }
+    mise -C "$HOME/.dotfiles" run update @args
 }
 
 # .SYNOPSIS

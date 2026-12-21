@@ -42,16 +42,6 @@ case "$1" in
     elif command -v dpkg-query >/dev/null; then dpkg-query -W
     elif command -v rpm >/dev/null; then rpm -qa
     else pacman -Qe; fi ;;
-  platform-check)
-    if [[ $platform == Darwin ]]; then brew update --quiet && brew outdated
-    elif command -v apt >/dev/null; then apt list --upgradable
-    elif command -v dnf >/dev/null; then dnf check-update || [[ $? == 100 ]]
-    else pacman -Qu || [[ $? == 1 ]]; fi ;;
-  platform-update)
-    if [[ $platform == Darwin ]]; then brew update; brew upgrade
-    elif command -v apt-get >/dev/null; then sudo apt-get update; sudo apt-get upgrade
-    elif command -v dnf >/dev/null; then sudo dnf upgrade
-    else sudo pacman -Syu; fi ;;
   linux-desktop|linux-surface)
     [[ $platform == Linux ]] || exit 2
     if [[ $1 == linux-desktop ]]; then bash linux/gnome/settings.sh

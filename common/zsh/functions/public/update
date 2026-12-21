@@ -1,7 +1,4 @@
 emulate -L zsh
-mise -C "$HOME/.dotfiles" run check || return
-local answer
-read -r "answer?Apply updates now? [y/N] " || return
-if [[ $answer == [yY] ]]; then
-  mise -C "$HOME/.dotfiles" run update
-fi
+# One call: the orchestrator checks, asks once, updates, verifies and cleans up.
+# Pass --check to stop after the summary, or --yes to skip the question.
+mise -C "$HOME/.dotfiles" run update "$@"

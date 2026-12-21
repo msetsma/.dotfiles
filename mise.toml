@@ -47,31 +47,19 @@ description = "Install tools that need the runtimes"
 run = "bash scripts/platform.sh extras"
 run_windows = "pwsh -NoProfile -File scripts/platform.ps1 extras"
 
+# check and update are one orchestrator (scripts/update) under one lock. `raw`
+# hands it the terminal, so its one question reaches the user.
 [tasks.check]
 description = "Report available updates without applying them"
-run = [{task = "versions"}, {task = "platform-check"}]
-
-[tasks.versions]
-description = "Check mise and Rust versions"
-run = ["mise outdated","rustup check","uv tool list --outdated"]
-
-[tasks.platform-check]
-description = "Check platform packages"
-run = "bash scripts/platform.sh platform-check"
-run_windows = "pwsh -NoProfile -File scripts/platform.ps1 platform-check"
+dir = "{{config_root}}/scripts"
+run = "uv run --no-project python -m update.cli --check"
+raw = true
 
 [tasks.update]
-description = "Upgrade managed tools and platform packages"
-run = [{task = "platform-update"}, {task = "upgrade"}]
-
-[tasks.upgrade]
-description = "Upgrade development tools"
-run = ["mise upgrade","rustup update stable","uv tool upgrade --all","git status --short -- common/mise"]
-
-[tasks.platform-update]
-description = "Upgrade platform packages"
-run = "bash scripts/platform.sh platform-update"
-run_windows = "pwsh -NoProfile -File scripts/platform.ps1 platform-update"
+description = "Check, ask once, then upgrade, verify and clean up every manager"
+dir = "{{config_root}}/scripts"
+run = "uv run --no-project python -m update.cli"
+raw = true
 
 [tasks.audit]
 description = "Show selected versions and platform inventory"
