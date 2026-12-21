@@ -106,7 +106,7 @@ setup_shell() {
 
 setup_hostname() {
   if [[ "$(hostname)" != "$HOSTNAME_TARGET" ]]; then
-    log "Setting hostname to $HOSTNAME_TARGET for dotter"
+    log "Setting hostname to $HOSTNAME_TARGET for the dotfiles deploy"
     sudo hostnamectl set-hostname "$HOSTNAME_TARGET"
   fi
 }

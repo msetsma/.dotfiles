@@ -30,7 +30,7 @@ Log out and back in so zsh (login shell), the hostname, and GNOME workspaces tak
 | AeroSpace | GNOME + `gnome/settings.sh` | `alt+1..7` workspace, `alt+shift+1..7` move window, `alt+f` maximize, `super+Return` Ghostty |
 | Keychain (`security`) | `~/.config/databricks/.env-<env>` | already handled by `_use_databricks` |
 | `pbcopy` / `open` | `wl-copy` / `xdg-open` | already handled by `common/zsh/adapters.zsh` |
-| `~/Library/Application Support/bottom` | `~/.config/bottom` | via the `linux` dotter package |
+| `~/Library/Application Support/bottom` | `~/.config/bottom` | the `bottom` entry in `mise.toml` |
 
 ## Not ported (yet)
 
@@ -38,4 +38,4 @@ Log out and back in so zsh (login shell), the hostname, and GNOME workspaces tak
 - **Ghostty quick terminal**: needs `wlr-layer-shell`, which GNOME does not implement.
 - **Glance**: shared config lives in `common/glance/`, with per-OS `extra-pages.yml` in `macos/glance/` and `windows/glance/`; add a `linux/glance/extra-pages.yml` plus a systemd user unit if wanted.
 - **LaunchAgents** (`entra` cache refresh): would become a systemd user timer.
-- **Firefox Betterfox**: `windows/firefox/user.js` works here too; map it in `.dotter/mitch-linux.toml` once the profile dir exists (`~/.mozilla/firefox/<id>.default-release/user.js`).
+- **Firefox Betterfox**: `windows/firefox/user.js` works here too; map it in a `mise.mitch-linux.toml` once the profile dir exists (`~/.mozilla/firefox/<id>.default-release/user.js`).

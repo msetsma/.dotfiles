@@ -14,13 +14,15 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 - `common/`: configs shared across platforms (CLI tools, plus zsh for macOS and Linux). Native Windows uses PowerShell 7 (`windows/powershell/`).
 - `macos/`, `linux/`, `windows/`: platform layer. `linux/` is native Linux (GNOME, Surface Pro 7). `windows/wsl/.wslconfig` stays only because Docker Desktop runs on WSL2.
 - Tools: mise first (`common/mise/config.toml`), then `windows/scoop.json` or `Brewfile` for what mise cannot install; Linux packages come from `linux/install-tools.sh`.
-- `.dotter/`: dotter deploy config (`global.toml`, per-host `<hostname>.toml`). Add new files here to deploy them.
-- `mise.toml`: run `mise tasks`. Use `mise run preview` before `mise run deploy`.
+- `mise.toml`: tasks (`mise tasks`) and the `[dotfiles]` entries that deploy every config. Add new files there, scoped with `variants = [{ os = ... }]`; a new file in a `symlink-each` folder needs no entry. Entries for one host go in `mise.<hostname>.toml`.
+- Use `mise run preview` before `mise run deploy`. Both run `mise -E <hostname> dotfiles ...` through `scripts/platform.*`; a bare `mise dot apply` skips the host file.
 
 ## Gotchas
 
 - **Line endings:** shell scripts must stay LF (`.gitattributes`); macOS, Linux and Git Bash on Windows all run them.
-- **dotter templating:** files containing `{{ }}` (e.g. Glance Go templates) must be deployed with `type = "symbolic"` or dotter's handlebars pass mangles them.
+- **Templates:** only `[dotfiles]` entries with `mode = "template"` are rendered (Tera), so files containing `{{ }}` such as the Glance Go templates are plain links. A themed file loads the palette on its first line with `read_toml()`.
+- **`~/.config/mise`:** one folder link (a junction on Windows) to `common/mise`, so anything mise writes to its config folder lands in the repo. `common/mise/.gitignore` ignores all but the config and the lock tree.
+- **Line endings on deploy:** copies and templates carry the source's line endings, so keep the working tree as `.gitattributes` says (`*.ps1` CRLF, `*.lua` LF).
 - **Glance (Windows):** `~/.glance/glance.yml` is a symlink into this repo, and Glance's file watcher misses edits made through it. After editing, validate and restart:
 
   ```sh
@@ -37,7 +39,7 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 - **Glance tokens:** the GitHub widgets read `GITHUB_TOKEN` (personal, `msetsma`) and `GITHUB_TOKEN_WORK` (`msetsma-steelcase`, SSO-authorized for the Steelcase enterprise). Glance refuses to start if either is unset, and a newly set user variable only reaches a Glance started after it.
 - **Glance bookmarks:** manage with `uv run common/glance/glance_add.py add|rm|ls`; groups are kept alphabetical.
 
-- **Linux:** `scripts/platform.sh` hands Linux package work to `linux/install-tools.sh`; the dotter packages are `linux` plus `linux-desktop` (GNOME desktop).
+- **Linux:** `scripts/platform.sh` hands Linux package work to `linux/install-tools.sh`; the `[dotfiles]` entries for Linux are `os = "linux"`, plus the `linux-desktop` environment (GNOME desktop) that `scripts/platform.sh` selects on `mitch-linux`.
 - **Ghostty:** `common/ghostty/config` is the shared base; it includes `platform` from `macos/ghostty/` or `linux/ghostty/`.
 - **PowerShell 7:** `windows/powershell/profile.ps1` deploys as a copy to `~/Documents/PowerShell/profile.ps1` and dot-sources `~/.config/powershell/conf.d/*.ps1` in name order. It returns early under `-NonInteractive` so agents and scripts keep stock `cat`/`ls`. Tool init is cached in `~/.cache/powershell`; run `rld -Regen` after upgrading starship/carapace/vivid. Test with `pwsh -NoLogo -Command '. $PROFILE.CurrentUserAllHosts; ...'`.
 

@@ -8,7 +8,7 @@ case "${1:-}" in
     ;;
   -h|--help)
     print "usage: rld [--deploy]"
-    print "  --deploy  run dotter before reloading the shell"
+    print "  --deploy  deploy the dotfiles before reloading the shell"
     return 0
     ;;
   "")

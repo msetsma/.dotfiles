@@ -20,7 +20,7 @@ pwsh -File windows/glance/register-task.ps1
 
 ## Firefox
 
-- `firefox/user.js`: [Betterfox](https://github.com/yokoffing/Betterfox) plus personal overrides (see `MY OVERRIDES`). Symlinked into the profile by dotter; the profile path is per host, so it is mapped in `.dotter/<hostname>.toml`.
+- `firefox/user.js`: [Betterfox](https://github.com/yokoffing/Betterfox) plus personal overrides (see `MY OVERRIDES`). Symlinked into the profile by `mise run deploy`; the profile path is per host, so it is mapped in `mise.<hostname>.toml`.
 - `firefox/autoconfig/`: makes Glance (`http://localhost:8280/`) the real new-tab page, so the address bar stays empty and focused. Needs admin to copy into the Firefox install dir:
 
   ```cmd

@@ -193,7 +193,7 @@ def _save(path: Path, doc: Any) -> None:
 
 
 def poke_glance(source: Path, deployed: Path = DEPLOYED_FILE) -> bool:
-    """Re-create the dotter symlink so glance reloads.
+    """Re-create the deployed symlink so glance reloads.
 
     Glance watches the deployed dir; writes through a symlink land in the repo dir
     and fire no event there. Returns True if the link was re-created.
