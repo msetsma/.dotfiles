@@ -1,3 +1,4 @@
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -12,7 +13,7 @@ from update.tests.support import RecordingRunner, deps, machine
 SHARED = ['mise', 'mise tools', 'rust', 'cargo tools', 'uv tools', 'agents']
 # Leading words of every command check may run. None installs, upgrades or removes a tool.
 READ_ONLY = {
-    'mise version',
+    'mise version --json',
     'mise outdated',
     'rustup check',
     'cargo install-update --list',
@@ -21,6 +22,7 @@ READ_ONLY = {
     'scoop status',
     'brew update --quiet',
     'brew outdated',
+    'python -m update.casks --plan',
     'apt list --upgradable',
 }
 
@@ -69,7 +71,8 @@ def test_linux_falls_back_to_dnf_then_pacman(tmp_path: Path) -> None:
 def test_check_commands_are_read_only(tmp_path: Path, platform: str) -> None:
     for manager in build(tmp_path, platform):
         for check in manager.checks:
-            text = check.command.text().replace(check.command.argv[0], Path(check.command.argv[0]).stem, 1)
+            program = 'python' if check.command.argv[0] == sys.executable else Path(check.command.argv[0]).stem
+            text = check.command.text().replace(check.command.argv[0], program, 1)
             assert any(text.startswith(allowed) for allowed in READ_ONLY), text
 
 
@@ -79,7 +82,26 @@ def test_apply_turns_off_each_managers_own_cleanup(tmp_path: Path) -> None:
     assert windows['mise tools'].apply[0].argv == ('mise', 'upgrade', '--no-prune')
     assert windows['mise tools'].cleanup[0].argv == ('mise', 'prune', '--tools', '--yes')
     assert [command.argv for command in windows['scoop'].apply] == [('scoop', 'update'), ('scoop', 'update', '--all')]
-    assert mac['homebrew'].apply[0].env == (('HOMEBREW_NO_INSTALL_CLEANUP', '1'),)
+    assert [command.argv for command in mac['homebrew'].apply] == [
+        ('brew', 'upgrade', '--formula'),
+        (sys.executable, '-m', 'update.casks'),
+    ]
+    assert all(command.env == (('HOMEBREW_NO_INSTALL_CLEANUP', '1'),) for command in mac['homebrew'].apply)
+
+
+@pytest.mark.parametrize(
+    ('output', 'behind'),
+    [
+        ('{"version": "2026.12.11 macos-arm64 (2026-12-17)", "latest": "2026.12.14"}', True),
+        ('{"version": "2026.12.14 macos-arm64 (2026-12-20)", "latest": "2026.12.14"}', False),
+        ('{"version": "2026.12.14 macos-arm64 (2026-12-20)"}', False),
+        ('mise 2026.12.14 available', True),
+    ],
+)
+def test_mise_self_check_reads_the_json_latest(tmp_path: Path, output: str, behind: bool) -> None:
+    check = build(tmp_path, 'macos')[0].checks[0]
+    assert check.command.argv == ('mise', 'version', '--json')
+    assert check.pending(CommandResult(0, output)) is behind
 
 
 def test_agents_runs_through_git_bash_on_windows(tmp_path: Path) -> None:

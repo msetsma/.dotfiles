@@ -15,7 +15,11 @@ What each real command does was read from its own help on 2026-12-21:
   `scoop cleanup`. Scoop often exits 0 when an app fails; `scoop status`, which
   the next check runs, is what shows it.
 - `brew upgrade` runs `brew cleanup` by itself unless
-  HOMEBREW_NO_INSTALL_CLEANUP is set.
+  HOMEBREW_NO_INSTALL_CLEANUP is set. It also upgrades casks, quitting or
+  replacing apps that are running, so apply upgrades formulae with
+  `--formula` and hands casks to update.casks.
+- `mise version` prints "available" only on a terminal; `--json` always
+  carries the latest release.
 
 Check and index refresh: `scoop update` updates Scoop itself as well as the
 buckets, so check does not run it. `scoop status` fetches the remote state and
@@ -25,7 +29,9 @@ is blind without it, so check runs it. The apt index needs sudo, so check reads
 the index as it is.
 """
 
+import json
 import re
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -66,10 +72,21 @@ def _absent(machine: Machine, *executables: str) -> str | None:
     return f'{", ".join(gone)} not on PATH' if gone else None
 
 
+def _mise_behind(result: CommandResult) -> bool:
+    """`mise version --json` names the latest release; plain `mise version` says
+    "available" only on a terminal, so a captured check never saw it."""
+    try:
+        found = json.loads(result.output)
+        current, latest = str(found['version']).split()[0], found.get('latest')
+    except (ValueError, KeyError, TypeError, IndexError):
+        return True  # unreadable is not current
+    return bool(latest) and latest != current
+
+
 def _mise_self(machine: Machine) -> Manager:
     return Manager(
         name='mise',
-        checks=(Check(Command(('mise', 'version')), _matches(r'available')),),
+        checks=(Check(Command(('mise', 'version', '--json')), _mise_behind),),
         apply=(Command(('mise', 'self-update', '--yes')),),
         missing=_absent(machine, 'mise'),
     )
@@ -156,14 +173,18 @@ def _scoop(machine: Machine) -> Manager:
 
 
 def _homebrew(machine: Machine) -> Manager:
+    """Formulae in one step; casks through update.casks, which leaves running apps alone."""
     keep_old = (('HOMEBREW_NO_INSTALL_CLEANUP', '1'),)
+    scripts = machine.repo / 'scripts'
+    casks = (sys.executable, '-m', 'update.casks')
     return Manager(
         name='homebrew',
         checks=(
             Check(Command(('brew', 'update', '--quiet')), _never, note='index refresh'),
             Check(Command(('brew', 'outdated')), _has_output),
+            Check(Command((*casks, '--plan'), cwd=scripts), _never, note='casks: what apply would skip'),
         ),
-        apply=(Command(('brew', 'upgrade'), env=keep_old),),
+        apply=(Command(('brew', 'upgrade', '--formula'), env=keep_old), Command(casks, cwd=scripts, env=keep_old)),
         cleanup=(Command(('brew', 'cleanup')),),
         missing=_absent(machine, 'brew'),
     )
