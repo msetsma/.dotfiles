@@ -14,6 +14,7 @@ Configuration is deployed by Dotter today. Whether mise dotfiles replaces Dotter
 
 - Both repos live on `main` at `msetsma/.dotfiles` and `msetsma/.dotfiles-agents`. Follow each repo's `AGENTS.md`. Commit and push only when asked. No em or en dashes in prose, comments or commit messages.
 - Windows PC is `mitch-pc`. Mac is `APF1YN4YGV37`, reached through the linked T3 Code environment. Test Mac changes on the Mac.
+- A move changes who owns a tool, never which machine has it. Do not install on one machine something that is only on the other. Do not state that something is installed without having checked it on that machine.
 - The machines do not need identical software. Keep Raycast installed on the Mac and out of the repo. SketchyBar and SwiftBar are not used.
 - A service or config that depends on a non-mise copy of a tool may break during this work and be fixed later. That is accepted. Everything else that works today should keep working.
 - Never print credentials. Compare secret-bearing files (client configs with `Authorization` headers, the `local.mcp.*` plists) only in redacted form, and use synthetic values in prototypes.
@@ -47,19 +48,21 @@ Path policy: every breakage found so far was a version-specific path saved somew
 - Be aggressive. When something stands in the way of the rule, remove or change it.
 - Login shells and prompt tools go to mise too. See rule 3.
 - Old Rust toolchains go, including 1.100.1. au05-companion is moved to the current stable toolchain.
+- LocalSend on Windows: remove the Scoop copy and install it through mise. It is not in the registry. `github:localsend/localsend` lists versions and the release has a Windows zip, but the install itself is untested. Autostart must point at a path that survives upgrades. LocalSend on the Mac is untouched unless it is found there, and a Mac build through mise is not possible because the release is a `.dmg`.
+- Scoop gcc and cmake are removed, not moved.
+- Herdr is owned by mise on both machines. The standalone copies and their updater go, after checking what Moshi launches over SSH.
+- Dotter is replaced by mise dotfiles if the step 5 proof of concept passes, with real symlinks on Windows.
+- No stale entries. The reconcile helper in step 9 is built, so a removed server, key, hook or skill disappears from every client on the next apply.
+- The Python gate stays for now.
+- Per-machine values: non-secret choices (which clients, which tags, tool paths) go in a committed file per machine, `mise.<name>.toml`, selected by `MISE_ENV` set once on each machine. Use short role names, not hostnames, because the repo is public. Secrets never go in a file: Keychain on the Mac, user environment variables on Windows. A gitignored `mise.local.toml` holds only private paths that should not be public, such as the notes vault location. A fresh machine then needs one variable and its secrets, nothing copied by hand. How `MISE_ENV` behaves for a GUI client started outside a shell is to be confirmed in step 9.
 - opencode is no longer used. Its client entry, its instruction file, its `python-clean.ts` plugin and every other opencode reference leave `~/.dotfiles-agents`. The rest of the Python gate stays.
 
 ## Open decisions
 
-1. **LocalSend.** Repoint its autostart at the Scoop `current` path and check it during `update`, or remove LocalSend from both machines.
 2. **Editor.** What replaces `nvim` as `EDITOR` and `VISUAL`. Recommended `code --wait`. Zed is the alternative on Windows.
-3. **Extra Homebrew tools on the Mac.** 28 leaves sit outside the Brewfile. Name the ones to keep. Step 6 gives each a disposition.
-4. **Scoop gcc and cmake.** Nothing in the repo uses them outside Neovim. cmake moves to mise under the rule. gcc is not in the registry, so keep it in Scoop or remove it. `make` must stay until step 9 retires the agents `Makefile`.
-5. **Herdr on Windows.** Under the rule mise owns it, and the standalone copy and its updater go. Confirm, and check what Moshi launches over SSH first.
-6. **Dotter.** Replace it with mise dotfiles if the step 5 proof of concept passes. Recommended yes, with real symlinks on Windows.
-7. **Reconcile helper.** mise merge entries never remove a key. Reproducing the engine's cleanup needs a small helper that removes owned entries before each apply (see step 9). Accept a helper of that size, or accept drift and remove retired items by hand.
-8. Settled. The gate stays without its opencode plugin. See decisions made.
-9. **Per-machine values.** Where the contents of `catalog/local.toml` live after step 9. Candidate: a gitignored `mise.local.toml`, which is not ignored today.
+3. **Extra Homebrew tools on the Mac.** 28 leaves sit outside the Brewfile. A usage audit on the Mac produces a recommendation per tool. The owner confirms it before step 6.
+
+Decisions 1 and 4 to 9 are settled and listed above. The numbers are kept because later steps refer to them.
 
 ## Verified state on 21 December 2026
 
@@ -166,7 +169,7 @@ Capture this before changing anything, and keep it out of Git:
 | Problem | Fix | Check |
 |---|---|---|
 | T3 Code and Claude desktop cache mise install folders | In `.zshrc`, run `mise activate zsh` only when stdin is a terminal, else `mise activate zsh --shims`. Restart both apps. Trace the Windows equivalent | A new agent session's PATH has the shims folder and no `installs/` folder. `node` and `uv` run from mise |
-| LocalSend autostart points at a version folder | Per decision 1 | Autostart path contains `current`, or LocalSend is gone |
+| LocalSend autostart points at a version folder (Windows) | Remove the Scoop copy, install through mise, recreate autostart on a stable path | LocalSend starts at login and still does after an upgrade |
 | Phoenix on a deleted Python | Change `phoenix_service.sh` so it requests uv-managed Python 3.12 explicitly, then re-run it from a current shell | The job runs on uv-managed 3.12 and Phoenix answers a request |
 | Two Mac project venvs | Rebuild on mise or uv-managed Python | `pyvenv.cfg` has no Homebrew path |
 | `com.email-mcp.fts` uses a uv cache path | Re-run the apple-mailbox-mcp installer from its uv tool Python | The job's program path is outside `~/.cache/uv` |
@@ -210,7 +213,7 @@ This comes before any blanket update, so the services that call Homebrew `uv` an
 
 ### 5. Dotter proof of concept
 
-Decides decision 6. Build it in a scratch copy, not in the live home directory.
+Decides whether Dotter goes. Build it in a scratch copy, not in the live home directory.
 
 What mise 2026.12.11 offers, from its help output and docs: `[dotfiles]` entries with modes `symlink`, `symlink-each`, `copy`, `template` (Tera) and `absent`, commands `mise dot diff`, `apply`, `status` and `unapply`, per-OS target variants, and `mise bootstrap` for packages, dotfiles, LaunchAgents and tools. The top-level commands are not marked experimental. Declared skills are.
 
@@ -255,7 +258,7 @@ Then, per tool: install through mise, confirm the executable runs from the shim 
 - After moving Starship, zoxide, carapace or vivid: regenerate the shell init caches (`rld --regen` in Nushell, `rld -Regen` in PowerShell), confirm the generated files hold no Scoop path, and check the prompt renders in a fresh shell and over SSH.
 - Measure fresh shell start and prompt render time before and after. Shims add a lookup on every call, and the prompt calls several tools.
 - Mac: install mise standalone, remove it from the Brewfile and `README.md:50`. Clear the hiddenbar and vscodium receipts. Adopt Ghostty into Homebrew. Remove Homebrew pnpm and yarn, the uv tool `ruff`, `~/.local/bin/herdr` and the dangling `pip` link. Remove the SwiftBar and SketchyBar leftovers.
-- Windows: remove standalone Obsidian 1.12.7 (check where its vault settings live first), the JetBrainsMono 3.3.0 installer, and rustup toolchains 1.92.0 and 1.100.1. Before removing 1.100.1, change `rust-toolchain.toml` in au05-companion to the current stable release and run its build and tests. Scan for other `rust-toolchain` files and overrides first. Herdr per decision 5.
+- Windows: remove standalone Obsidian 1.12.7 (check where its vault settings live first), the JetBrainsMono 3.3.0 installer, and rustup toolchains 1.92.0 and 1.100.1. Before removing 1.100.1, change `rust-toolchain.toml` in au05-companion to the current stable release and run its build and tests. Scan for other `rust-toolchain` files and overrides first. Herdr moves to mise.
 - Change CLIs to `latest`. Keep lines for Python, Node and Go. The lock changes are committed only when asked.
 - Check: every row of the disposition table has one owner, and each executable runs from its target owner.
 
@@ -309,8 +312,8 @@ Read from help or docs, not run: per-skill `dirs`, GitHub skill sources, `[boots
 | Engine behaviour | Replacement | Open point |
 |---|---|---|
 | Renders each server into Claude Code, Claude Desktop and Codex | One `servers.toml` read by a template per client, applied as merge entries | The contract below must be reproduced |
-| Replaces whole managed entries, removing stale keys, while keeping Codex `tools` approvals | Reconcile helper, or accepted drift (decision 7) | Merge alone cannot do this |
-| Tags, named excludes, client auto-detection, local overrides | Tag filtering in templates, values from a per-machine file (decision 9) | Auto-detection and arbitrary overrides have no direct equivalent |
+| Replaces whole managed entries, removing stale keys, while keeping Codex `tools` approvals | Reconcile helper | Merge alone cannot do this |
+| Tags, named excludes, client auto-detection, local overrides | Tag filtering in templates, values from the per-machine file | Auto-detection and arbitrary overrides have no direct equivalent |
 | Rewrites served servers to `http` with an `Authorization` header for some clients | Template logic plus a secret source | How the token is supplied without printing it or committing it |
 | Validates ports, collisions and the required token | A check task | Must exist before the engine is deleted |
 | Writes the three LaunchAgents at mode 0600 and reloads them | `[bootstrap.macos.launchd.agents]` | Not tested. Mode, environment and reload behaviour to confirm on the Mac |
@@ -324,7 +327,7 @@ Read from help or docs, not run: per-skill `dirs`, GitHub skill sources, `[boots
 | uv tool updates (apple-mailbox-mcp, entra-mcp) | `uv tool upgrade` in `update` | Ownership per step 4.3 |
 | npm server version bumps | `npm:` tools in the global mise config, launched from shims | A project-level tool is invisible to a GUI client started elsewhere, so these belong in the global config |
 | Re-sync after an update | The `update` task applies after upgrading | |
-| Retirement list | Reconcile helper, or manual (decision 7) | |
+| Retirement list | Reconcile helper | |
 | Unmanaged-items report | None | Dropped unless wanted |
 | pi packages | None | Unused today |
 
@@ -353,7 +356,7 @@ The engine's entry point imports every module, the unmanaged report imports thre
 
 Order of kinds: skills, skill packs, instruction blocks, MCP servers, hooks, Claude Code plugins, vendor repos, LaunchAgents, version updates including Databricks, retirement.
 
-What is given up, knowingly: the unmanaged-items report, pi package management, client auto-detection, and automatic cleanup unless the helper in decision 7 is accepted.
+What is given up, knowingly: the unmanaged-items report, pi package management, client auto-detection, and automatic cleanup unless the reconcile helper covers it.
 
 - Check after each kind: fixtures match, the live result matches the baseline in redacted form, a second apply changes nothing, and the servers, skills, hooks, plugin load order and jobs from the baseline still work on both machines. The gate tests still pass.
 
