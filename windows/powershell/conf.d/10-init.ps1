@@ -2,7 +2,7 @@
 #
 # Init scripts are generated once into ~/.cache/powershell instead of on every
 # startup. After upgrading one of these tools run `rld -Regen`.
-# mise is absent on purpose (as in nushell): its shims dir on PATH covers it.
+# mise is absent on purpose: its shims dir on PATH covers it.
 
 $PowerShellCacheDir = Join-Path $HOME '.cache/powershell'
 $null = New-Item -ItemType Directory -Force $PowerShellCacheDir

@@ -1,5 +1,5 @@
 # Environment: editors, tool homes, PATH, telemetry opt-outs.
-# Mirrors windows/nushell/autoload/00-env.nu.
+# Mirrors common/zsh/.zshenv and the PATH block in .zshrc.
 
 $env:EDITOR = 'code --wait'
 $env:VISUAL = 'code --wait'

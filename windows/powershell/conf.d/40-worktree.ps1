@@ -1,4 +1,4 @@
-# Claude Code worktree helpers, ported from windows/nushell/autoload/30-worktree.nu.
+# Claude Code worktree helpers, ported from common/zsh/functions/public/work-tree.
 #
 # Convention: a worktree for feature <name> on repo <repo> lives at the sibling
 # path "<repo>-<name>" on branch "feat/<name>", so listing and teardown need no

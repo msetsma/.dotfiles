@@ -115,10 +115,6 @@
       "Source": "main"
     },
     {
-      "Name": "nu",
-      "Source": "main"
-    },
-    {
       "Name": "obsidian",
       "Source": "extras"
     },

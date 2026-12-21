@@ -43,7 +43,6 @@ M.process_icons = {
     ['mysql'] = nerdfonts.dev_mysql,
     ['netstat'] = nerdfonts.md_chart_line,
     ['node'] = nerdfonts.dev_nodejs_small,
-    ['nu'] = nerdfonts.oct_command_palette,
     ['packer'] = nerdfonts.md_package,
     ['perl'] = nerdfonts.custom_perl,
     ['php'] = nerdfonts.dev_php,

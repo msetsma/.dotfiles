@@ -31,7 +31,6 @@
 "common/glance/widgets" = { target = "~/.glance/widgets", type = "symbolic" }
 "common/glance/bookmarks.yml" = "~/.glance/bookmarks.yml"
 "windows/glance/extra-pages.yml" = { target = "~/.glance/extra-pages.yml", type = "symbolic" }
-"windows/nushell" = "~/.config/nushell"
 # template (a copy, not a link): sshd sessions skip unelevated links outside ~/.config
 "windows/powershell/profile.ps1" = { target = "~/Documents/PowerShell/profile.ps1", type = "template" }
 # 05-theme.ps1 holds {{theme.*}} colors, so dotter templates it automatically

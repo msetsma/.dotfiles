@@ -1,4 +1,4 @@
-# Git helpers: gcm, gfzf, gitnav, repo. Ported from windows/nushell/autoload/20-git.nu.
+# Git helpers: gcm, gfzf, gitnav, repo.
 #
 # fzf runs --preview through $SHELL (Git Bash) or cmd.exe, so previews stay
 # plain `git ... && git ...` lines that parse in both.

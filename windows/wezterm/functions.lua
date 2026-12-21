@@ -25,7 +25,7 @@ end
 function F.get_default_program()
     local os = F.detect_os()
     if os == 'windows' then
-        return { 'nu.exe' }
+        return { 'pwsh.exe', '-NoLogo' }
     end
     return { 'zsh' }
 end

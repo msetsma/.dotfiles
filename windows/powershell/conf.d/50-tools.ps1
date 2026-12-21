@@ -1,5 +1,4 @@
 # General tools: copy, ltcopy, archive, rld, update, ruff helpers, emoji2ascii.
-# Ported from windows/nushell/autoload/40-tools.nu.
 
 # .SYNOPSIS
 # Copy piped input to the clipboard (OSC 52 over SSH, so it reaches the client)

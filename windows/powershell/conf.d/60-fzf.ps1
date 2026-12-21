@@ -1,5 +1,5 @@
 # fzf pickers: cmds, history, file insert, line helper.
-# Ported from windows/nushell/autoload/50-fzf.nu; bound to keys in 70-keybinds.ps1.
+# Bound to keys in 70-keybinds.ps1.
 
 # One-line description of a dotfiles function: its .SYNOPSIS, else its body
 function _cmds-detail([System.Management.Automation.FunctionInfo]$Command) {

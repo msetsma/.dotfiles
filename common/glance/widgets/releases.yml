@@ -5,7 +5,6 @@
   repositories:
     - anthropics/claude-code
     - LGUG2Z/komorebi
-    - nushell/nushell
     - starship/starship
     - SuperCuber/dotter
     - glanceapp/glance
