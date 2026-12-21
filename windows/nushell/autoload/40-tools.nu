@@ -33,7 +33,7 @@ def archive []: nothing -> nothing {
 # Reload the shell; optionally redeploy dotfiles or regenerate tool init files
 def rld [
     --deploy  # run dotter first
-    --regen   # regenerate starship/zoxide/carapace/vivid init files
+    --regen   # regenerate starship/carapace/vivid init files
 ]: nothing -> nothing {
     if $deploy {
         print "deploying dotfiles..."
@@ -42,7 +42,7 @@ def rld [
     }
     if $regen {
         let vendor_dir = $nu.vendor-autoload-dirs | last
-        [starship zoxide carapace vivid] | each {|t| $vendor_dir | path join $"($t).nu" } | where { path exists } | each { rm $in } | ignore
+        [starship carapace vivid] | each {|t| $vendor_dir | path join $"($t).nu" } | where { path exists } | each { rm $in } | ignore
     }
     print "Reloading nu..."
     exec $nu.current-exe

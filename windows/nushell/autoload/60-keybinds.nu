@@ -14,5 +14,4 @@ $env.config.keybindings ++= [
     (_host-binding cmds_fzf control char_g "cmds")
     (_host-binding line_helper alt char_h "_line-helper")
     (_host-binding fzf_file control char_t "_fzf-insert-file")
-    (_host-binding zoxide_pick alt char_c "zi")
 ]

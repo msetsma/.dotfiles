@@ -169,10 +169,6 @@
     {
       "Name": "yazi",
       "Source": "main"
-    },
-    {
-      "Name": "zoxide",
-      "Source": "main"
     }
   ]
 }

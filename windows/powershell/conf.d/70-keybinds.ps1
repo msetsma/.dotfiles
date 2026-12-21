@@ -1,6 +1,6 @@
 # Keybindings, mirroring common/zsh/keybindings.zsh plus the fzf zsh defaults.
 #   ctrl-g cmds picker    ctrl-t insert files    ctrl-r fzf history
-#   alt-c  zoxide jump    alt-h  line helper
+#   alt-h  line helper
 
 if (-not (Get-Module PSReadLine)) { return }
 
@@ -32,11 +32,6 @@ Set-PSReadLineKeyHandler -Chord Ctrl+r -BriefDescription fzf-history -ScriptBloc
     $pick = _fzf-history (_rl-buffer).Line
     [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
     if ($pick) { _rl-replace $pick }
-}
-
-Set-PSReadLineKeyHandler -Chord Alt+c -BriefDescription zoxide-pick -ScriptBlock {
-    _rl-replace 'zi'
-    [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
 }
 
 Set-PSReadLineKeyHandler -Chord Alt+h -BriefDescription line-helper -ScriptBlock {

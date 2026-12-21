@@ -8,7 +8,6 @@
 
 let vendor_generators = {
     starship: {|| ^starship init nu }
-    zoxide: {|| ^zoxide init nushell }
     carapace: {|| ^carapace _carapace nushell }
     vivid: {|| $"$env.LS_COLORS = (^vivid generate catppuccin-mocha | str trim | to nuon)\n" }
 }

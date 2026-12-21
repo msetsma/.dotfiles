@@ -1,4 +1,4 @@
-# Tool init: starship, zoxide, carapace, vivid LS_COLORS, PSReadLine options.
+# Tool init: starship, carapace, vivid LS_COLORS, PSReadLine options.
 #
 # Init scripts are generated once into ~/.cache/powershell instead of on every
 # startup. After upgrading one of these tools run `rld -Regen`.
@@ -9,7 +9,6 @@ $null = New-Item -ItemType Directory -Force $PowerShellCacheDir
 
 $vendorGenerators = [ordered]@{
     starship = { starship init powershell --print-full-init }
-    zoxide   = { zoxide init powershell }
     carapace = { carapace _carapace powershell }
     vivid    = { "`$env:LS_COLORS = '$((vivid generate catppuccin-mocha).Trim())'" }
 }
