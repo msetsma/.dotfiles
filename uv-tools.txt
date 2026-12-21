@@ -1,2 +1,1 @@
 entra-mcp
-ruff

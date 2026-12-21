@@ -1,6 +1,22 @@
 [tools]
-# languages
-python = "latest"
-go = "latest"
-lua = { version = '5.1', os = ['linux', 'macos'] } # neovim; vfox-lua build fails on windows
+python = [{version = "3.14", os = ["macos"]}, {version = "latest", os = ["windows", "linux"]}]
+go = [{version = "1.26", os = ["macos"]}, {version = "latest", os = ["windows", "linux"]}]
+node = "lts"
+rust = "stable"
+bun = "latest"
+lua = {version = "5.1", os = ["linux", "macos"]}
+uv = "latest"
+ruff = "latest"
 herdr = "latest"
+terraform = {version = "latest", os = ["macos"]}
+"github:gastownhall/beads" = "1.4.0"
+"npm:corepack" = "latest"
+"npm:@bitwarden/cli" = {version = "latest", os = ["windows"]}
+"npm:@agentclientprotocol/claude-agent-acp" = {version = "latest", os = ["windows"]}
+"npm:@tobilu/qmd" = {version = "latest", os = ["windows"]}
+
+[settings]
+idiomatic_version_file_enable_tools = ["python", "node"]
+
+[settings.self_update]
+auto = false

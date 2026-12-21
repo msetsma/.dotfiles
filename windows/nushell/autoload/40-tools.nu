@@ -37,7 +37,8 @@ def rld [
 ]: nothing -> nothing {
     if $deploy {
         print "deploying dotfiles..."
-        do { cd ($nu.home-dir | path join .dotfiles); ^dotter deploy }
+        ^mise -C ($nu.home-dir | path join .dotfiles) run deploy
+        if $env.LAST_EXIT_CODE != 0 { return }
     }
     if $regen {
         let vendor_dir = $nu.vendor-autoload-dirs | last
@@ -47,73 +48,13 @@ def rld [
     exec $nu.current-exe
 }
 
-# Check package managers for updates, then optionally apply them
 def update []: nothing -> nothing {
-    def count-lines []: string -> int { lines | where { str trim | is-not-empty } | length }
-
-    # check: closure returning the outdated count, or null when it cannot tell
-    let managers = [
-        {
-            name: "Scoop", bin: "scoop"
-            check: {|| ^scoop status | complete | get stdout | ansi strip | lines | skip until { str starts-with "----" } | skip 1 | str join "\n" | count-lines }
-            # nu itself is skipped while running (exe is locked); update it from pwsh
-            apply: {|| ^scoop update; ^scoop update --all; ^scoop cleanup --all }
-        }
-        {
-            name: "mise", bin: "mise"
-            check: {|| ^mise outdated --json | from json | columns | length }
-            apply: {|| ^mise upgrade }
-        }
-        {
-            name: "Rust toolchains", bin: "rustup"
-            check: {|| ^rustup check | complete | get stdout | lines | where { $in =~ "Update available" } | length }
-            apply: {|| ^rustup self update; ^rustup update }
-        }
-        {
-            name: "Cargo installs", bin: "cargo-install-update"
-            check: {|| ^cargo install-update -l | lines | where { str ends-with "Yes" } | length }
-            apply: {|| ^cargo install-update -a }
-        }
-        {
-            name: "uv tools", bin: "uv"
-            check: {|| null }
-            apply: {|| ^uv tool upgrade --all }
-        }
-        {
-            name: "npm globals", bin: "npm"
-            check: {|| ^npm outdated -g --json | complete | get stdout | from json | columns | length }
-            apply: {|| ^npm update -g }
-        }
-        {
-            name: "Bun globals", bin: "bun"
-            check: {|| ^bun outdated -g | complete | get stdout | lines | where { $in starts-with "│" and $in !~ "Package|─" } | length }
-            apply: {|| ^bun update -g }
-        }
-    ] | where {|m| which $m.bin | is-not-empty }
-
-    if ($managers | is-empty) { print "No supported package managers were found."; return }
-
-    print $"(ansi yellow)Update summary(ansi reset)"
-    let summary = $managers | each {|m|
-        let count = try { do $m.check } catch { null }
-        {manager: $m.name, outdated: ($count | default "?")}
+    let root = ($nu.home-dir | path join .dotfiles)
+    ^mise -C $root run check
+    if $env.LAST_EXIT_CODE != 0 { return }
+    if ((input "Apply updates now? [y/N] ") in ["y" "Y"]) {
+        ^mise -C $root run update
     }
-    print ($summary | table --index false)
-    let known = $summary | get outdated | where { ($in | describe) == "int" } | math sum
-    print $"($known) known outdated \(? = no quiet check\)"
-
-    if (input --numchar 1 "Run updates now? [y/N] " | str lowercase) != "y" {
-        print "\nNo updates applied."
-        return
-    }
-    print ""
-    for m in $managers {
-        print $"(ansi cyan)--- Updating ($m.name)(ansi reset)"
-        try { do $m.apply; print $"(ansi green)($m.name) complete.(ansi reset)\n" } catch {
-            print $"(ansi red)($m.name) failed; continuing.(ansi reset)\n"
-        }
-    }
-    print $"(ansi blue)Update run complete.(ansi reset)"
 }
 
 # ruff check --fix, then ruff format (default target: .)

@@ -8,15 +8,15 @@ GUI layer for a native Linux desktop. Target machine: Surface Pro 7 (`mitch-linu
 # git + a compiler first (Fedora shown; Ubuntu: sudo apt install git curl build-essential)
 sudo dnf install -y git curl gcc
 
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-. "$HOME/.cargo/env"
-cargo install cargo-make
+curl -fsSL https://mise.run | sh
+export PATH="$HOME/.local/bin:$PATH"
 
 git clone git@github.com:msetsma/.dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
-cargo make linux-surface   # optional; reboot after
-cargo make init
-cargo make linux-desktop
+mise trust
+mise run linux-surface   # optional; reboot after
+mise run setup
+mise run linux-desktop
 ```
 
 Log out and back in so zsh (login shell), the hostname, and GNOME workspaces take effect.

@@ -24,7 +24,7 @@ pwsh -File windows/glance/register-task.ps1
 - `firefox/autoconfig/`: makes Glance (`http://localhost:8280/`) the real new-tab page, so the address bar stays empty and focused. Needs admin to copy into the Firefox install dir:
 
   ```cmd
-  cargo make firefox-autoconfig
+  mise run firefox-autoconfig
   ```
 
   Re-run after a Firefox reinstall, then restart Firefox.

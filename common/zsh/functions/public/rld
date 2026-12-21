@@ -25,13 +25,7 @@ if (( $# )); then
 fi
 
 if (( deploy )); then
-  if ! command -v dotter >/dev/null 2>&1; then
-    print -u2 "dotter is not available"
-    return 127
-  fi
-
-  print "deploying dotfiles..."
-  dotter || return
+  mise -C "$HOME/.dotfiles" run deploy || return
 fi
 
 print "Reloading zsh..."

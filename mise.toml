@@ -1,0 +1,115 @@
+# Bootstrap Dotter before it links the global tool config.
+[tools."github:SuperCuber/dotter"]
+version = "0.13.4"
+bin = "dotter"
+platforms.windows-x64.asset_pattern = "dotter-windows-x64-msvc.exe"
+platforms.macos-arm64.asset_pattern = "dotter-macos-arm64.arm"
+platforms.linux-x64.asset_pattern = "dotter-linux-x64-musl"
+platforms.linux-arm64.asset_pattern = "dotter-linux-arm64-musl"
+
+[settings]
+task.run_auto_install = false
+exec_auto_install = false
+
+[tasks.setup]
+description = "Set up this machine in order"
+run = [{task = "bootstrap"}, {task = "packages"}, {task = "deploy"}, {task = "tools"}]
+
+[tasks.bootstrap]
+description = "Install the pinned Dotter binary"
+run = "mise install github:SuperCuber/dotter"
+
+[tasks.packages]
+description = "Install OS packages from the platform manifest"
+run = "bash scripts/platform.sh packages"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 packages"
+
+[tasks.preview]
+description = "Preview Dotter changes without deploying"
+run = "bash scripts/platform.sh preview"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 preview"
+
+[tasks.deploy]
+description = "Link configuration for this host"
+run = "bash scripts/platform.sh deploy"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 deploy"
+
+[tasks.tools]
+description = "Install runtimes and CLI tools"
+run = [{task = "runtimes"}, {task = "extras"}]
+
+[tasks.runtimes]
+description = "Install linked global tools"
+run = "mise install"
+
+[tasks.extras]
+description = "Install tools that need the runtimes"
+run = "bash scripts/platform.sh extras"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 extras"
+
+[tasks.check]
+description = "Report available updates without applying them"
+run = [{task = "versions"}, {task = "platform-check"}]
+
+[tasks.versions]
+description = "Check mise and Rust versions"
+run = ["mise outdated","rustup check"]
+
+[tasks.platform-check]
+description = "Check platform packages"
+run = "bash scripts/platform.sh platform-check"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 platform-check"
+
+[tasks.update]
+description = "Upgrade managed tools and platform packages"
+run = [{task = "platform-update"}, {task = "upgrade"}]
+
+[tasks.upgrade]
+description = "Upgrade development tools"
+run = ["mise upgrade","rustup update stable","uv tool upgrade --all"]
+
+[tasks.platform-update]
+description = "Upgrade platform packages"
+run = "bash scripts/platform.sh platform-update"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 platform-update"
+
+[tasks.audit]
+description = "Show selected versions and platform inventory"
+run = [{task = "inventory"}, {task = "platform-list"}]
+
+[tasks.inventory]
+description = "List configured runtimes and Python tools"
+run = ["mise ls --current","uv tool list"]
+
+[tasks.platform-list]
+description = "List installed platform packages"
+run = "bash scripts/platform.sh platform-list"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 platform-list"
+
+[tasks.doctor]
+description = "Validate tool selection and Dotter configuration"
+run = [{task = "health"}, {task = "preview"}]
+
+[tasks.health]
+description = "Check mise and required commands"
+run = ["mise doctor","mise which dotter","python --version","go version","node --version","rustc --version","uv --version","ruff --version","bun --version","bd --version"]
+
+[tasks.firefox-autoconfig]
+description = "Install Windows Firefox policy (admin)"
+run = "bash scripts/platform.sh firefox-autoconfig"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 firefox-autoconfig"
+
+[tasks.linux-desktop]
+description = "Apply native GNOME settings"
+run = "bash scripts/platform.sh linux-desktop"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 linux-desktop"
+
+[tasks.linux-surface]
+description = "Install Surface kernel on native Linux"
+run = "bash scripts/platform.sh linux-surface"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 linux-surface"
+
+[tasks.wsl-config]
+description = "Configure WSL hostname and wsl.conf"
+run = "bash scripts/platform.sh wsl-config"
+run_windows = "pwsh -NoProfile -File scripts/platform.ps1 wsl-config"

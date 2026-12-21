@@ -14,7 +14,7 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 - `common/`: cross-platform configs (zsh, Neovim, tmux, CLI tools). Unix-first; Windows runs them through WSL2.
 - `macos/`, `linux/`, `windows/`: platform GUI layer only. `linux/` is native Linux (GNOME, Surface Pro 7); WSL2 bits stay in `windows/wsl/`.
 - `.dotter/`: dotter deploy config (`global.toml`, per-host `<hostname>.toml`). Add new files here to deploy them.
-- `Makefile.toml`: cargo-make tasks (`cargo make help`).
+- `mise.toml`: run `mise tasks`. Use `mise run preview` before `mise run deploy`.
 
 ## Gotchas
 
@@ -36,10 +36,10 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 - **Glance tokens:** the GitHub widgets read `GITHUB_TOKEN` (personal, `msetsma`) and `GITHUB_TOKEN_WORK` (`msetsma-steelcase`, SSO-authorized for the Steelcase enterprise). Glance refuses to start if either is unset, and a newly set user variable only reaches a Glance started after it.
 - **Glance bookmarks:** manage with `uv run common/glance/glance_add.py add|rm|ls`; groups are kept alphabetical.
 
-- **Linux vs WSL2:** cargo-make reports both as `linux`. Tasks split with `condition_script` on `/proc/version`; dotter packages are `linux` (shared) plus `linux-desktop` (native only).
+- **Linux vs WSL2:** `scripts/platform.sh` checks `/proc/version`; dotter packages are `linux` (shared) plus `linux-desktop` (native only).
 - **Ghostty:** `common/ghostty/config` is the shared base; it includes `platform` from `macos/ghostty/` or `linux/ghostty/`.
 - **Nushell (native Windows):** `windows/nushell/` deploys to `~/.config/nushell` (via `XDG_CONFIG_HOME`). Commands live in `autoload/*.nu`, sourced alphabetically after `config.nu`. `env.nu` caches starship/zoxide/carapace/vivid init into `%APPDATA%\nushell\vendor\autoload`; run `rld --regen` after upgrading those tools. Don't cache `mise activate nu` (it bakes in PATH; shims cover mise).
-- **SSH and links (Windows):** sshd sessions run with RedirectionGuard and won't follow symlinks or junctions created unelevated ("untrusted mount point"), which breaks nushell config and scoop `current` paths over Moshi. Run `windows/ssh/trust-links.ps1` after `dotter deploy` adds links or `scoop update`.
+- **SSH and links (Windows):** sshd sessions run with RedirectionGuard and won't follow symlinks or junctions created unelevated ("untrusted mount point"), which breaks nushell config and scoop `current` paths over Moshi. Run `windows/ssh/trust-links.ps1` after `mise run deploy` adds links or `scoop update`.
 - **PowerShell 7:** `windows/powershell/profile.ps1` deploys as a copy to `~/Documents/PowerShell/profile.ps1` and dot-sources `~/.config/powershell/conf.d/*.ps1` in name order (a port of the nushell commands). It returns early under `-NonInteractive` so agents and scripts keep stock `cat`/`ls`. Tool init is cached in `~/.cache/powershell`; run `rld -Regen` after upgrading starship/zoxide/carapace/vivid. Test with `pwsh -NoLogo -Command '. $PROFILE.CurrentUserAllHosts; ...'`.
 - **Nushell checks:** `nu -c` skips autoloads, so test with `nu -e '<cmds>; exit'`. Git for Windows' `usr\bin` is on PATH, so a removed nu builtin (e.g. `fmt`) silently falls through to a coreutils binary.
 

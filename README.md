@@ -3,13 +3,13 @@
 [![License: MIT](https://img.shields.io/github/license/msetsma/.dotfiles)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows%20(WSL2)-blue)
 [![Managed with dotter](https://img.shields.io/badge/managed%20with-dotter-orange)](https://github.com/SuperCuber/dotter)
-[![Tasks: cargo-make](https://img.shields.io/badge/tasks-cargo--make-orange)](https://github.com/sagiegurari/cargo-make)
+[![Tasks: mise](https://img.shields.io/badge/tasks-mise-orange)](https://mise.jdx.dev/)
 ![Last commit](https://img.shields.io/github/last-commit/msetsma/.dotfiles)
 
 Unix-first dotfiles for macOS, Linux, and Windows (via WSL2).
 
 > [!WARNING]
-> Feel free to take what you want, but review before installing. `cargo make init` installs packages and symlinks configs into your home directory.
+> Feel free to take what you want, but review before installing. `mise run setup` installs packages and symlinks configs into your home directory.
 
 ---
 
@@ -39,128 +39,51 @@ flowchart LR
 
 1. **Unix-first**: configs are written for unix. Windows uses WSL2 to run them.
 2. **Performance-first**: preference for modern, Rust-based tools (eza, bat, ripgrep, fd).
-3. **Easy installation**: `dotter` for symlinks, `cargo-make` for setup automation.
+3. **Easy installation**: `dotter` for symlinks, `mise` for setup automation.
 
 ---
 
 ## Install
 
-### Prerequisites
+Install Git and [mise](https://mise.jdx.dev/installing-mise.html) first. On Windows use standalone mise, put its shims ahead of Scoop on PATH, and install PowerShell 7.3+, Scoop and the MSVC build tools. On macOS install the Xcode command line tools and Homebrew, then `brew install mise`. Linux needs a compiler, curl and Git.
 
-Install Rust and cargo-make:
-
-```bash
-# Install Rust
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-# Verify
-rustc --version && cargo --version
-
-# Install cargo-make
-cargo install cargo-make
+```sh
+git clone git@github.com:msetsma/.dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+mise trust
+mise run bootstrap
+mise run preview
+mise run setup
+mise run doctor
 ```
 
-### Clone and init
+Review the repository before trusting it. Dotter picks `.dotter/<hostname>.toml` unless `.dotter/local.toml` exists. Configure the host before previewing. For WSL use the shared Windows checkout and run `mise run wsl-config` first if you want to copy wsl.conf and set the hostname to mitch-wsl. WSL has its own Dotter cache.
 
-```bash
-git clone git@github.com:msetsma/.dotfiles.git
-cd .dotfiles
-cargo make init
-```
+Setup installs Dotter, installs platform packages, deploys the links, then installs the newly linked global tools and extras. It may request system permissions and change your login shell on Linux. On Windows run `windows/ssh/trust-links.ps1` as administrator after new links or Scoop updates if you use SSH. Open a fresh terminal afterward.
 
-### Linux (native)
+## Common tasks
 
-Tested target: Surface Pro 7 on GNOME (Fedora or Ubuntu with the [linux-surface](https://github.com/linux-surface/linux-surface) kernel). `linux/install-tools.sh` detects `dnf`, `apt`, or `pacman`.
+Run these from `~/.dotfiles` or use `mise -C ~/.dotfiles run <task>` elsewhere.
 
-```bash
-cargo make linux-surface   # optional: linux-surface kernel + iptsd (reboot after)
-cargo make init            # packages, zinit, fonts, zsh as login shell, hostname mitch-linux, dotter
-cargo make linux-desktop   # GNOME keybinds that mirror AeroSpace
-```
+| Command | Effect |
+|---|---|
+| `mise tasks` | List tasks |
+| `mise run preview` | Show pending Dotter changes |
+| `mise run deploy` | Apply only the configuration links |
+| `mise run tools` | Install missing runtime and CLI dependencies |
+| `mise run audit` | List selected runtimes, uv tools and platform packages |
+| `mise run check` | Check available updates without installing them |
+| `mise run update` | Upgrade platform packages, mise tools, stable Rust and uv tools |
+| `mise run doctor` | Check tool versions and preview links |
 
-Details in [linux/README.md](linux/README.md).
+The shell command `update` checks first and asks before applying updates. Manage any remaining Cargo, npm, Bun and pipx globals separately. Use Git directly to review, commit and push selected files.
 
-### Windows (two-step setup)
+### What belongs where
 
-On Windows, run init twice: once on the Windows host for native apps, and once inside WSL2 for the dev environment.
-
-```bash
-# 1. Windows host (PowerShell/cmd): installs Scoop packages, WezTerm, komorebi
-cargo make init
-
-# 2. Inside WSL2: installs zsh, zinit, CLI tools, symlinks common/ configs
-cargo make init
-```
-
-The repo lives on the Windows filesystem and is accessed from WSL2 via `/mnt/c/Users/<you>/.dotfiles`. Extra Windows tweaks are in [windows/README.md](windows/README.md).
-
-### View available commands
-
-```bash
-cargo make help    # Quick reference
-cargo make info    # All commands
-```
-
----
-
-## Common Tasks
-
-<details>
-<summary><b>Setup & updates</b></summary>
-
-```bash
-cargo make init            # Complete environment setup
-cargo make update          # Update all tools and packages
-cargo make check-outdated  # Check for available updates
-cargo make doctor          # System health check
-```
-
-</details>
-
-<details>
-<summary><b>Package management (cross-platform)</b></summary>
-
-```bash
-cargo make pkg-export      # Export packages
-cargo make pkg-import      # Import packages
-cargo make pkg-cleanup     # Cleanup old versions
-cargo make pkg-doctor      # Check for issues
-```
-
-Platform-specific: `brew-*` (macOS), `scoop-*` (Windows), `apt` (WSL2/Linux).
-
-</details>
-
-<details>
-<summary><b>Dotfile deployment</b></summary>
-
-```bash
-dotter # Deploy dotfiles via dotter
-```
-
-</details>
-
-<details>
-<summary><b>Python CLI tools (uv)</b></summary>
-
-```bash
-cargo make uv-tools-list     # List installed tools
-cargo make uv-tools-export   # Export to uv-tools.txt
-cargo make uv-tools-install  # Install from uv-tools.txt
-cargo make uv-tools-upgrade  # Upgrade all
-```
-
-</details>
-
-<details>
-<summary><b>Utilities</b></summary>
-
-```bash
-cargo make clean           # Cleanup caches
-cargo make info            # Show all available commands
-```
-
-</details>
+- `mise.toml` contains repository tasks and the pinned Dotter release. `common/mise/config.toml` becomes the global configuration. Use its OS filters for host-specific selections. Python and Node also respect project version files.
+- `windows/scoop.json` and `Brewfile` list intentional installations. Keep personal applications outside the manifests. Avoid exporting the entire machine or pruning unlisted packages.
+- `uv-tools.txt` lists Python applications. On Windows the extras task sets the user variables `UV_CONFIG_FILE` and `UV_PYTHON_SEARCH_PATH` so uv finds mise Python ahead of other installations. Rerun it after adding a Python minor version.
+- Existing machines can run `mise trust`, `mise run bootstrap`, `mise run runtimes` and `mise run doctor` before choosing whether to deploy pending changes. The Mac keeps Homebrew Node and uv for services with absolute paths.
 
 ---
 
@@ -171,7 +94,7 @@ cargo make info            # Show all available commands
 
 ### Common (all platforms)
 
-[Neovim](https://neovim.io/) | [Zsh](https://www.zsh.org/) + [zinit](https://github.com/zdharma-continuum/zinit) | [tmux](https://github.com/tmux/tmux) | [Mise](https://github.com/jdx/mise) | [Dotter](https://github.com/SuperCuber/dotter) | [Cargo-Make](https://github.com/sagiegurari/cargo-make) | [Starship](https://github.com/starship/starship) | [fzf](https://github.com/junegunn/fzf) | [eza](https://github.com/eza-community/eza) | [bat](https://github.com/sharkdp/bat) | [ripgrep](https://github.com/BurntSushi/ripgrep) | [fd](https://github.com/sharkdp/fd) | [lazygit](https://github.com/jesseduffield/lazygit) | [Bottom](https://github.com/ClementTsang/bottom) | [Ruff](https://github.com/astral-sh/ruff) | [Glance](https://github.com/glanceapp/glance) | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)
+[Neovim](https://neovim.io/) | [Zsh](https://www.zsh.org/) + [zinit](https://github.com/zdharma-continuum/zinit) | [tmux](https://github.com/tmux/tmux) | [Mise](https://github.com/jdx/mise) | [Dotter](https://github.com/SuperCuber/dotter) | [Starship](https://github.com/starship/starship) | [fzf](https://github.com/junegunn/fzf) | [eza](https://github.com/eza-community/eza) | [bat](https://github.com/sharkdp/bat) | [ripgrep](https://github.com/BurntSushi/ripgrep) | [fd](https://github.com/sharkdp/fd) | [lazygit](https://github.com/jesseduffield/lazygit) | [Bottom](https://github.com/ClementTsang/bottom) | [Ruff](https://github.com/astral-sh/ruff) | [Glance](https://github.com/glanceapp/glance) | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono)
 
 ### macOS-only (GUI layer)
 
@@ -222,7 +145,7 @@ This drives platform-specific behavior like clipboard (`pbcopy` vs `clip.exe`), 
 
 - **macOS**: Clang (via Xcode command line tools)
 - **Windows**: MSVC (Visual Studio Build Tools, "Desktop development with C++" workload)
-- **WSL2/Linux**: GCC (installed by `cargo make init`: `build-essential`, `gcc gcc-c++`, or `base-devel`)
+- **WSL2/Linux**: GCC (installed by `mise run setup`: `build-essential`, `gcc gcc-c++`, or `base-devel`)
 
 </details>
 
