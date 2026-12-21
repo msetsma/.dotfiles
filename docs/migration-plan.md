@@ -1,6 +1,6 @@
 # Migration plan: mise-first ownership and a safe blanket update
 
-Written 21 December 2026, revised the same day after an independent audit, and revised again after the owner's review of that audit. This is the working document for the migration. A new session should be able to start from this file alone.
+Written 21 December 2026. This is the working document for the migration. A new session starts here and follows the links.
 
 It covers two repositories: `~/.dotfiles` (this one) and `~/.dotfiles-agents`. They stay separate.
 
@@ -19,7 +19,7 @@ Configuration is deployed by Dotter today. Whether mise dotfiles replaces Dotter
 - A service or config that depends on a non-mise copy of a tool may break during this work and be fixed later. That is accepted. Everything else that works today should keep working.
 - Never print credentials. Compare secret-bearing files (client configs with `Authorization` headers, the `local.mcp.*` plists) only in redacted form, and use synthetic values in prototypes.
 - Never run two update checks at once. Scoop races on a Git ref.
-- Refresh the state before each step. The "Verified state" section is a snapshot and has already drifted once.
+- Refresh the state before each step. [migration/state.md](migration/state.md) is a snapshot and has already drifted once.
 - Ask before anything that cannot be undone: deleting application data, uninstalling an application that holds user state, pushing unpublished commits, deleting a directory that holds untracked or ignored files.
 - Do not discard the uncommitted and untracked work in the Windows copy of `~/.dotfiles-agents`, its ignored `catalog/local.toml`, or the unpushed commits in the Mac `vendor/` repos. A clean parent repo says nothing about ignored nested repos.
 
@@ -37,107 +37,12 @@ Version policy: CLIs track `latest`. Python, Node and Go keep release lines, bec
 
 Path policy: every breakage found so far was a version-specific path saved somewhere that outlived the version. Long-lived things may reference only stable paths: mise shims first (they are real `.exe` files on Windows), Scoop `current` for what stays in Scoop, uv-managed Python.
 
-## Decisions made
+## Supporting documents
 
-- mise-first ownership as written above, with mise removed from Homebrew.
-- Neovim is scrapped on both machines. Its config stays in Git history.
-- No hold list. Updates cover everything.
-- `~/.dotfiles-agents` is not merged into `~/.dotfiles`. It may be modified.
-- The Python sync engine in `~/.dotfiles-agents` is to be replaced by mise.
-- Hermes was moved to the Mac Trash on 21 December 2026. Its backups under `~/.dotfiles-backup` and `~/archive` are untouched.
-- Be aggressive. When something stands in the way of the rule, remove or change it.
-- Login shells and prompt tools go to mise too. See rule 3.
-- Old Rust toolchains go, including 1.100.1. au05-companion is moved to the current stable toolchain.
-- LocalSend on Windows: remove the Scoop copy and install it through mise. It is not in the registry. `github:localsend/localsend` lists versions and the release has a Windows zip, but the install itself is untested. Autostart must point at a path that survives upgrades. On the Mac it is installed as a Homebrew cask and stays one, because the release is a `.dmg`, which mise cannot install.
-- Scoop gcc and cmake are removed, not moved.
-- Herdr is owned by mise on both machines. The standalone copies and their updater go, after checking what Moshi launches over SSH.
-- Dotter is replaced by mise dotfiles if the step 5 proof of concept passes, with real symlinks on Windows.
-- No stale entries. The reconcile helper in step 9 is built, so a removed server, key, hook or skill disappears from every client on the next apply.
-- The Python gate stays for now.
-- Per-machine values: non-secret choices (which clients, which tags, tool paths) go in a committed file per machine, `mise.<name>.toml`, selected by `MISE_ENV` set once on each machine. Use short role names, not hostnames, because the repo is public. Secrets never go in a file: Keychain on the Mac, user environment variables on Windows. A gitignored `mise.local.toml` holds only private paths that should not be public, such as the notes vault location. A fresh machine then needs one variable and its secrets, nothing copied by hand. How `MISE_ENV` behaves for a GUI client started outside a shell is to be confirmed in step 9.
-- opencode is no longer used. Its client entry, its instruction file, its `python-clean.ts` plugin and every other opencode reference leave `~/.dotfiles-agents`. The rest of the Python gate stays.
-
-## Open decisions
-
-2. **Editor.** What replaces `nvim` as `EDITOR` and `VISUAL`. Recommended `code --wait`. Zed is the alternative on Windows.
-3. **Extra Homebrew tools on the Mac.** A usage audit ran on the Mac on 21 December 2026. All 28 were installed on request and no other formula needs any of them. Timestamped shell history covers only 11 May to 21 December 2026, so "no use found" is weak for anything installed before May. Recommendation, awaiting confirmation:
-   - Move to mise: databricks (as `databricks-cli`, 30 uses, last on 2 December), jq, azure-functions-core-tools (two work Makefiles run `func start`), cloudflared (one demo script), d2 (one README command), llmfit (3 uses). ccusage is not in the registry. Try the npm backend, untested.
-   - Already covered: pnpm comes from corepack in mise, so the Homebrew copy just goes.
-   - Stay in Homebrew: imagemagick and ghostscript, kept as a pair. mise offers imagemagick only through conda.
-   - Remove: semgrep, pulumi, deno, trivy, vhs, nnn, parallel, fabric-ai, tealdeer, broot, yazi, dprint, witr (with the unused `witr-fzf` function), cmake-docs, wget, zellij (37 uses, none since 21 May, config already archived).
-   - Remove pipx after moving cookiecutter and litellm to uv tools.
-   - Owner to say: ghcup. It manages `~/.ghcup` (GHC 9.10.3), used by the Neovim Tidal plugin, which is going, and by `~/dev/music/Makefile`.
-   - LocalSend is on the Mac as the Homebrew cask `localsend`, outside the Brewfile. mise cannot install a `.dmg`, so it stays a cask and is added to the Brewfile.
-
-Decisions 1 and 4 to 9 are settled and listed above. The numbers are kept because later steps refer to them.
-
-## Verified state on 21 December 2026
-
-Windows claims were checked twice, once by the author and once by an independent reviewer. Mac claims come from delegated audits on the Mac and were not re-checked.
-
-### Both machines
-
-- Tracked files clean at `083bbf73af7ab3ab0b79a7069d64c6344af53df2`, equal to `origin/main`. This plan is the only pending change.
-- mise 2026.12.11 on both. 2026.12.14 is available.
-- `bash scripts/test-migration.sh` passes. `mise run check` passes, and it refreshes Scoop or Homebrew metadata when it runs.
-- Locked versions: bun 1.5.0, beads 1.4.0, go 1.26.12, herdr 0.9.5, node 26.15.1, corepack 0.37.0, python 3.14.11, ruff 0.17.8, uv 0.14.0, rust stable. Dotter 0.13.4 is pinned in the root `mise.toml` and is not in the lock. Mac only: terraform 1.17.3. Mac and Linux: lua 5.1. Windows only: Bitwarden CLI 2026.11.2, claude-agent-acp 0.118.1, qmd 2.9.0.
-- New release lines exist for Python (3.15) and Go (1.27). Dotter 0.13.5 exists.
-
-### Windows
-
-- The lockfile is not deployed. `mise run preview` shows exactly nine pending links: `common/mise/mise.lock` plus eight files under `common/mise/locks`. `~/.config/mise/config.toml` is a symlink into the repo.
-- Go 1.26.12 is installed. It was missing in the morning and was installed as a side effect of a prototype run on 21 December (a `mise x` call outside this repo, where auto-install is on). `mise ls --missing` is now empty.
-- Extra mise versions installed: go 1.27.5, python 3.15.0, 3.13.18, 3.12.16, node 26.12.0, herdr 0.9.3.
-- Project pins found in `~/dev` and `~/source` to depth 3: DuckStack and duckyPad-Configurator pin Python 3.13. au05-companion pins Node 26.12.0 and Rust 1.100.1 (`rust-toolchain.toml`). The highest Python floor is `>=3.14`. No project at that depth has a `go.mod`. A nested test fixture under `~/dev/t3code/.repos/alchemy` asks for Go 1.27.1.
-- uv: user variables `UV_CONFIG_FILE` and `UV_PYTHON_SEARCH_PATH` are set. The search path still lists the 3.15 and 3.12 folders. uv-managed Pythons 3.14.8, 3.13.16 and 3.12.15 exist. One uv tool: `entra-mcp`.
-- Scoop reports 24 updates, including Nushell 0.116.1 to 0.118.0 and ripgrep 15.2 to 16.0.
-- Scoop apps not in `windows/scoop.json`: d2, graphviz, firacode, tinynvidiaupdatechecker.
-- Cargo installs: bottom, cargo-update, coreutils, sccache, zoetrope. rustup has extra toolchains 1.92.0 and 1.100.1.
-- Duplicates: Obsidian standalone 1.12.7 beside Scoop 1.15.1. JetBrainsMono installer 3.3.0 beside Scoop 3.5.1. `wget` beside `wget2` (different executables). Herdr standalone 0.9.4 and 0.9.5 in `~/.herdr`, plus `herdr-app` and `herdr-core`, beside mise Herdr.
-- `%APPDATA%\npm` holds npm, npx, vsce and neovim-node-host wrappers. Only the last is clearly Neovim's.
-- Chocolatey remains and owns the VS 2019 Build Tools packages. No manager owns Git for Windows 2.47.1, PowerShell 7.6, rustup or Visual Studio 2022. Glance runs from `~/.glance/glance.exe` through the `\Glance` scheduled task, with no recorded install or update owner.
-- Saved paths that outlive versions: the LocalSend autostart Run key points at `scoop\apps\localsend\1.17.0`. The Starship init caches for PowerShell (`~/.cache/powershell/starship.ps1`) and Nushell (`%APPDATA%\nushell\vendor\autoload\starship.nu`) hold the absolute Scoop Starship path. `windows/ssh/setup-sshd.ps1:6` and `windows/herdr/config.toml:25` hold the Scoop Nushell path.
-- The T3 Code agent session PATH has a standalone Herdr folder and old Volta, Node and pnpm folders beside the mise shims. Not yet traced.
-
-### Mac
-
-- Zero pending Dotter changes. `mise.lock` and the lock files are linked. Doctor passes in a fresh login shell.
-- mise comes from Homebrew (`/opt/homebrew/bin/mise`). Nothing hardcodes that path.
-- `brew outdated`: 138 (124 formulae, 14 casks). Only 19 formulae are Brewfile entries. 40 are their dependencies. 65 belong to things outside the Brewfile.
-- The mise registry lists these Brewfile CLIs: tmux, starship, fzf, ripgrep, fd, bat, eza, bottom, fastfetch, gh, lazygit, lazydocker, gopass, cmake, azure-cli, uv, node. It does not list openssl or wget.
-- 28 Homebrew leaves sit outside the Brewfile: azure-functions-core-tools@4 broot ccusage cloudflared cmake-docs d2 databricks deno dprint fabric-ai ghcup ghostscript imagemagick jq llmfit nnn parallel pipx pnpm pulumi semgrep tealdeer trivy vhs wget witr yazi zellij. Nine have no exact registry entry: azure-functions-core-tools@4, ccusage, cmake-docs, databricks, fabric-ai, ghostscript, nnn, parallel, wget. The registry is not a complete list of what mise can install.
-- Broken cask receipts: hiddenbar and vscodium are registered but their apps are missing. Ghostty is in the Brewfile but was installed by hand.
-- Homebrew duplicates of mise tools: node 26.0.0, uv 0.11.18, pnpm, yarn, deno, pipx (owns cookiecutter and litellm). Other formulae need python@3.13 (azure-cli) and python@3.14 (semgrep, pipx).
-- Other duplicates: uv tool `ruff` 0.15.15, `~/.local/bin/herdr`, `/usr/local` npm 11.1.0 and corepack 0.30.0 with no Node, a dangling `/usr/local/bin/pip`.
-- npm globals in `~/.local`: dsh, copilot, codex, qmd 2.8.3, dmux, lat.md, prime-agent. uv tools: apple-mailbox-mcp, entra-mcp, gh-insights, ruff. prime-agent needs Python 3.11, provided by uv-managed CPython 3.11.15.
-- VS Code's global Python selection points at mise Python 3.14.5, which mise is about to prune.
-- Leftovers: SwiftBar Application Support folder and prefs, `sketchybar-app-font.ttf`. Glance config is linked but no Glance binary exists.
-- Stale PATH root cause: T3 Code runs `zsh -ilc` once at launch and caches the result in `~/.t3/userdata/shell-environment-cache.json`. Claude desktop does the same. `mise activate` at `common/zsh/.zshrc:138` puts version-specific install folders on PATH, so the snapshot freezes paths the next upgrade deletes.
-- Broken project venvs: `~/dev/ai-gateway-demo/.venv` and `~/dev/dbconnect/.venv` point at a deleted Homebrew python@3.12.
-
-LaunchAgents and where each comes from:
-
-| Label | Depends on | Source |
-|---|---|---|
-| local.mcp.notes, local.mcp.sharepoint-mcp, local.mcp.teams-browser | `/opt/homebrew/bin/uv` | Generated by `~/.dotfiles-agents/bin/agentsync/serve.py`. A sync overwrites hand edits |
-| com.msetsma.personal-agent.watch | `/opt/homebrew/bin/uv` | `~/dev/personal-agent/launchd/` |
-| com.specparser.phoenix | `/opt/homebrew/bin/uvx`, and a cached env on a deleted python@3.12 keg | `~/dev/hedbeeeeerg/parsing/scripts/run/phoenix_service.sh` |
-| local.qmd.notes (port 8181), local.qmd.notes-embed | `~/.local/bin/qmd` (npm global) on mise Node | Hand-written, in no repo |
-| com.msetsma.entra-cache-refresh | uv tool `entra` | `~/.dotfiles/macos/launchagents` |
-| com.email-mcp.fts | a Python inside `~/.cache/uv/archive-v0` | Written by apple-mailbox-mcp itself |
-| local.aerospace-watch | `/bin/bash`, script in `~/.cache` | Hand-written, in no repo |
-
-Claude MCP servers in `~/.claude.json` on the Mac use Homebrew `uv` (databricks, browser) and `npx` (azure-devops, azure, context7).
-
-### `~/.dotfiles-agents`
-
-- What it is: a catalog (`catalog/`) of MCP servers, skills, skill packs, plugins, hooks and instructions, and a Python engine that renders it into Claude Code, Claude Desktop, Codex, opencode, Antigravity and pi. opencode is being removed. It also holds the Python gate and the global Git hooks. Custom servers are separate repos cloned into the gitignored `vendor/`. Per-machine values live in the ignored `catalog/local.toml`. Both repos are public.
-- Mac copy: clean at `784c28b`. `vendor/notes-mcp`, `vendor/sharepoint-mcp` and `vendor/teams-mcp` have unpushed commits (2, 3 and 3).
-- Windows copy: at `db45a82`, two commits behind (the upstream changes touch `AGENTS.md` and `README.md`). Modified: `README.md`, `bin/pygate/ruff.py`, `bin/python_gate.py`. Untracked: `bin/pygate/target_version.py`, `bin/tests/test_pygate_target_version.py`, `catalog/local.toml.bak-hq`. The gate files are not old. They were written on 18 December 2026 and make the gate pass a project's `requires-python` to ruff. Together with the three modified files they are one unfinished change. Only the `.bak-hq` file, from 9 December, is a leftover. Ignored and in use: `catalog/local.toml`. The local README edit may conflict with the upstream rewrite.
-- Every Homebrew path it generates comes from `catalog/paths.toml:9-10` (`npx`, `uv`), `catalog/paths.toml:19` (`SERVE_PATH`), `catalog/clients.toml:98` (`inject_path`), and the defaults in `bin/agent-sync:7` and `bin/agent-update:6`. `AGENTS.md:151-229` documents the Homebrew path.
-- The Windows `catalog/local.toml` maps `node` to a Scoop `nodejs` folder that does not exist.
-- Live hooks: `~/.claude/settings.json` holds exactly the two catalog `clean-python` hooks on both machines. `~/.codex/hooks.json` on Windows has none.
-- Profiles: Windows selects Claude Code, Claude Desktop, Codex and Antigravity and excludes the `work` and `macos` tags. The Mac selects Claude Code, Claude Desktop and pi and excludes `personal`.
+- [Decisions](migration/decisions.md): what is settled and the questions still waiting on the owner.
+- [Verified state](migration/state.md): what was checked on each machine on 21 December 2026.
+- [Mac Homebrew tools](migration/mac-homebrew.md): keep, move or remove for the 28 tools outside the Brewfile.
+- [Step 9 detail](migration/agents-engine.md): replacing the agents sync engine.
 
 ## Plan
 
@@ -165,7 +70,7 @@ Capture this before changing anything, and keep it out of Git:
 ### 2. Scrap Neovim on both machines
 
 - Repo: delete `common/nvim`, the mapping at `.dotter/global.toml:6`, `Brewfile:22-23`, the `scoop.json` entries (neovim, tree-sitter, luarocks, stylua, lua, lua51), the mise `lua` entry, `common/tmux/tmux.conf:227-228`, the entry at `windows/ssh/trust-links.ps1:12`, the Neovim helpers at `windows/wezterm/functions.lua:5-6` and `windows/wezterm/constants.lua:46`, and `neovim` in `scripts/platform.sh:21` and `linux/install-tools.sh`. Update the `AGENTS.md` and `README.md` mentions.
-- Replace the editor (decision 2) in `common/zsh/.zshenv:1-2`, `windows/nushell/autoload/00-env.nu:6-7`, `windows/nushell/config.nu:7` (`buffer_editor`, which may need a list form for a command with arguments) and `windows/powershell/conf.d/00-env.ps1:4-5`.
+- Replace the editor (question 1) in `common/zsh/.zshenv:1-2`, `windows/nushell/autoload/00-env.nu:6-7`, `windows/nushell/config.nu:7` (`buffer_editor`, which may need a list form for a command with arguments) and `windows/powershell/conf.d/00-env.ps1:4-5`.
 - Keep Scoop `make`. Step 9 still needs it.
 - Windows: uninstall those Scoop apps. Remove `~/.config/nvim` and `AppData\Local\nvim-data`. Remove the `neovim-node-host` wrapper in `%APPDATA%\npm`. Leave the npm, npx and vsce wrappers until their owner and users are known.
 - Mac: uninstall neovim, tree-sitter-cli, luajit, luv, unibilium, lpeg. Keep the `tree-sitter` library (semgrep uses it). Remove `~/.config/nvim`, `~/.local/share/nvim` (496 MB), `~/.local/state/nvim`, `~/.cache/nvim` and `/usr/local/bin/neovim-node-host` with its module.
@@ -253,7 +158,7 @@ Known inputs to that table:
 
 - Windows candidates with a registry entry and a plausible Windows build: Nushell, PowerShell 7, bat, fd, ripgrep, fzf, eza, gh, lazygit, starship, bottom, fastfetch, cmake, zoxide, yazi, carapace, vivid, delta, jq, yq, just, typos, shellcheck, gitleaks, golangci-lint, d2, coreutils. None has been installed through mise on Windows yet. A registry entry does not prove a Windows build, so each is tried before its old copy goes.
 - Not in the mise registry, so they stay with the platform manager: Git, zsh, WezTerm, Ghostty, gcc, Glance, fonts. Check komorebi, whkd, yasb and AeroSpace the same way and move any that mise can install.
-- Mac: the Brewfile CLIs the registry lists, the 28 extra leaves per decision 3, the npm globals, cookiecutter and litellm (now under pipx), and azure-cli, which stays in Homebrew unless a mise install is proven with the servers that call `az`.
+- Mac: the Brewfile CLIs the registry lists, the extra leaves per [migration/mac-homebrew.md](migration/mac-homebrew.md), the npm globals, cookiecutter and litellm (now under pipx), and azure-cli, which stays in Homebrew unless a mise install is proven with the servers that call `az`.
 - Chocolatey keeps the VS 2019 Build Tools packages until Visual Studio 2022 is confirmed as the compiler in use.
 - Give Git for Windows and Glance an owner or a README line.
 - `wget2` does not provide `wget`. Check for callers before removing `wget`.
@@ -291,81 +196,7 @@ Run it, read the verify output, fix what falls out. Review the lock diff and tes
 
 ### 9. Replace the agents sync engine with mise
 
-Target state: `~/.dotfiles-agents` holds a `mise.toml`, one data file describing the servers, a template per client, the skill sources, the instruction sources, the Python gate, the Git hooks and the Claude mods marketplace. The Python sync engine is gone.
-
-Gate: step 5 must have shown that mise dotfiles holds up on both machines, whatever is decided about Dotter.
-
-The engine is about 2,600 lines: `bin/agent_sync.py`, `bin/agentsync/`, `bin/agent_update.py`, `bin/agent_profile.py`, `bin/jsonc.py`. The gate (`bin/clean-python`, `bin/python_gate.py`, `bin/pygate/`, `githooks/`) is a separate tool and stays.
-
-First change in this step: remove opencode. Delete its entry in `catalog/clients.toml`, `catalog/instructions/opencode-delegation.toml`, `catalog/plugins/python-clean.toml` and `python-clean.ts`, the opencode keys in the hook and server files, and the opencode text in `AGENTS.md`, the README and `docs/`. Run the engine tests and a dry-run sync afterwards. That leaves three clients to reproduce instead of four.
-
-#### What was tested
-
-Three throwaway prototypes on Windows with mise 2026.12.11, against scratch files only. Nothing was run on the Mac or against a real client config.
-
-Run and observed:
-
-- A `merge = true` entry deep-merged objects into JSON, JSONC and TOML targets and kept hand-made entries and other keys. It kept a comment in a JSONC file, which `agent-sync` refuses to write.
-- `template = "tera"` works together with `merge`. `read_toml()` loaded one server table, and two templates rendered it into a Claude JSON fragment and a Codex TOML fragment, filtered by tag and using shim paths from `[vars]`. One definition per server can therefore be kept. Relative paths worked. `config_root` was empty in that context.
-- Arrays are replaced, not appended. A merged hook array deleted a hand-made hook in it.
-- Merge never removes. A server dropped from the source stayed in the target, and so would a single key dropped from inside a server that remains.
-- A `block` entry wrote a marked block into a Markdown file. With `comment = "<!--"` the marker lines have no closing `-->`.
-- `[skills.<name>]` with a `path:` source needed `experimental = true`. `mise skills sync --dir` linked skills into a named folder, and also linked mise's built-in `mise` skill.
-
-Read from help or docs, not run: per-skill `dirs`, GitHub skill sources, `[bootstrap.repos]`, `[bootstrap.macos.launchd.agents]`, `npm:` tools as MCP launchers.
-
-#### What the engine does today, and what replaces it
-
-| Engine behaviour | Replacement | Open point |
-|---|---|---|
-| Renders each server into Claude Code, Claude Desktop and Codex | One `servers.toml` read by a template per client, applied as merge entries | The contract below must be reproduced |
-| Replaces whole managed entries, removing stale keys, while keeping Codex `tools` approvals | Reconcile helper | Merge alone cannot do this |
-| Tags, named excludes, client auto-detection, local overrides | Tag filtering in templates, values from the per-machine file | Auto-detection and arbitrary overrides have no direct equivalent |
-| Rewrites served servers to `http` with an `Authorization` header for some clients | Template logic plus a secret source | How the token is supplied without printing it or committing it |
-| Validates ports, collisions and the required token | A check task | Must exist before the engine is deleted |
-| Writes the three LaunchAgents at mode 0600 and reloads them | `[bootstrap.macos.launchd.agents]` | Not tested. Mode, environment and reload behaviour to confirm on the Mac |
-| Hooks, protecting hand-written groups | Merge entries that own each event array | Before overwriting, stop if the array holds an entry that is not ours |
-| Instruction blocks | Block entries | Marker issue, and migrating existing blocks without leaving two |
-| Skills, per client and per tag | `[skills]` with per-skill `dirs` | Existing links and real folders are left alone by `sync`, so ownership must be handed over explicitly |
-| Skill packs, tracking added and removed skills | A GitHub `[skills]` source for the pack's folder, `mise skills upgrade` | Whether a folder source picks up skills added later |
-| Claude Code plugins: options, ordering (`style` loads first), marketplace registration, uninstall | Merge entries plus a task | A merge keeps existing key order, so ordering needs the helper or a rewrite of the key |
-| Vendor clones, pulls, build steps with retry, SSH URLs for identity | `[bootstrap.repos]` plus a build task | Not tested. Build retry marker and tag-pinned repos |
-| Databricks: upstream tag discovery, dependency rewrite and `uv lock` | Its own task | Must be written |
-| uv tool updates (apple-mailbox-mcp, entra-mcp) | `uv tool upgrade` in `update` | Ownership per step 4.3 |
-| npm server version bumps | `npm:` tools in the global mise config, launched from shims | A project-level tool is invisible to a GUI client started elsewhere, so these belong in the global config |
-| Re-sync after an update | The `update` task applies after upgrading | |
-| Retirement list | Reconcile helper | |
-| Unmanaged-items report | None | Dropped unless wanted |
-| pi packages | None | Unused today |
-
-Rendering contract to reproduce:
-
-| Client | Behaviour |
-|---|---|
-| Claude Code | stdio or `http` types, and per-server extras such as Databricks `defer_loading` |
-| Claude Desktop | Different config path per OS, an injected PATH on the Mac and none on Windows, stdio even for served servers |
-| Codex | TOML tables, local servers only, existing tool approvals preserved |
-| Windows | `cmd /c npx`, the uv shim, the notes vault path override |
-| Mac | The `http` rewrite for selected clients, `Authorization` headers, LaunchAgent environment |
-
-Environment references that the client resolves at launch must stay unresolved in the rendered output.
-
-#### How to move it
-
-The engine's entry point imports every module, the unmanaged report imports three of them, and the updater imports the skill pack code. Deleting modules one at a time would break the kinds not yet moved. So:
-
-1. Build the mise side beside the engine, one kind at a time, with the engine untouched and still in use.
-2. For each kind, prove equivalence on fixtures, not on live files: run the old renderer and the new one against the same empty, populated, drifted and partly removed inputs, and compare parsed values. Apply twice and require the second run to change nothing.
-3. Cut a kind over by emptying it in the catalog, so the engine has nothing to do for it, and letting mise own it. The engine keeps running for the rest.
-4. After every kind is cut over and both machines pass the baseline checks, delete the engine, its wrappers and its tests in one change. Move anything still needed out of `catalog/` first: skill folders, instruction sources, and the private local files.
-5. Replace the `Makefile` with mise tasks and have `update` in `~/.dotfiles` call the agents update task. Then Scoop `make` can go.
-6. Rewrite `AGENTS.md` and the README for the new layout.
-
-Order of kinds: skills, skill packs, instruction blocks, MCP servers, hooks, Claude Code plugins, vendor repos, LaunchAgents, version updates including Databricks, retirement.
-
-What is given up, knowingly: the unmanaged-items report, pi package management, client auto-detection, and automatic cleanup unless the reconcile helper covers it.
-
-- Check after each kind: fixtures match, the live result matches the baseline in redacted form, a second apply changes nothing, and the servers, skills, hooks, plugin load order and jobs from the baseline still work on both machines. The gate tests still pass.
+Build the mise version beside the Python engine, prove each kind on fixtures, cut over one kind at a time, then delete the engine in one change. Remove opencode first. Full detail in [migration/agents-engine.md](migration/agents-engine.md).
 
 ### 10. Fresh-machine gaps and README
 
