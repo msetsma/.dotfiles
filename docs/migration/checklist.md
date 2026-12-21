@@ -37,10 +37,10 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Python 3.14 | ☑ **mise** | ☐ **mise** |
 | Python 3.13 (two projects pin it) | ☑ **mise** | |
 | Go 1.26 | ☑ **mise** | ☐ **mise** |
-| Node 26 | ☑ **mise** | ☐ **mise** |
+| Node 26 | ☑ **mise** | ☑ **mise** |
 | Rust stable | ☑ **mise** (drives rustup) | ☐ **mise** (drives rustup) |
 | Bun | ☑ **mise** | ☐ **mise** |
-| uv | ☑ **mise** | ☐ **mise** |
+| uv | ☑ **mise** | ☑ **mise** |
 | ruff | ☑ **mise** | ☐ **mise** |
 | corepack (supplies pnpm and yarn) | ☑ **mise** | ☐ **mise** |
 | Terraform | | ☐ **mise** |
@@ -104,13 +104,13 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Tool | Windows | Mac |
 |---|---|---|
 | beads (`bd`) | ☑ **mise** | ☐ **mise** |
-| qmd | ☑ **mise** | ☐ **mise** ← npm global |
+| qmd | ☑ **mise** | ☑ **mise** |
 | Bitwarden CLI (`bw`) | ☑ **mise** | |
 | claude-agent-acp | ✗ removed | |
 | databricks CLI | | ☐ **mise** ← Homebrew |
 | azure-functions-core-tools (`func`) | | ☐ **mise** ← Homebrew |
 | azure-cli (`az`) | | ☐ Homebrew, with its Python 3.13 |
-| entra-mcp | ✗ removed | ☐ uv |
+| entra-mcp | ✗ removed | ☑ uv, an editable install owned by the `build` step in `~/.dotfiles-agents/catalog/mcp/entra-mcp.toml` |
 | apple-mailbox-mcp | | ☐ uv |
 | gh-insights | | ✗ removed |
 | cookiecutter | | ✗ removed |
@@ -182,7 +182,8 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Extra mise versions (go 1.27.5, python 3.15.0, 3.12.16) | ☑ gone | |
 | Standalone Obsidian, old JetBrainsMono installer | ☐ gone | |
 | Old copy of every tool that moved | ☐ gone | ☐ gone |
-| Homebrew mise, uv, node, pnpm, yarn | | ☐ gone |
+| Homebrew uv and node | | ☑ gone |
+| Homebrew mise, pnpm, yarn | | ☐ gone |
 | pipx, litellm, the uv tool copy of ruff | | ☐ gone |
 | gopass and gnupg | | ☐ gone |
 | ccusage, ghcup and `~/.ghcup`, SuperCollider | | ☐ gone |
@@ -197,11 +198,11 @@ Each must be loaded and answer a real request.
 
 | Job | Runs on |
 |---|---|
-| ☐ local.mcp.notes, local.mcp.sharepoint-mcp, local.mcp.teams-browser | mise `uv` |
-| ☐ local.qmd.notes, local.qmd.notes-embed | mise `qmd` |
-| ☐ com.msetsma.personal-agent.watch | mise `uv` |
-| ☐ com.msetsma.entra-cache-refresh | uv tool `entra`, Homebrew `az` |
-| ☐ com.specparser.phoenix | mise `uvx`, uv-managed Python 3.12 |
+| ☑ local.mcp.notes, local.mcp.sharepoint-mcp, local.mcp.teams-browser | mise `uv` |
+| ☑ local.qmd.notes, local.qmd.notes-embed | mise `qmd`, plists in `macos/launchagents` |
+| ☑ com.msetsma.personal-agent.watch | mise `uv` |
+| ☑ com.msetsma.entra-cache-refresh | uv tool `entra`, Homebrew `az` |
+| ☑ com.specparser.phoenix | mise `uvx`, uv-managed Python 3.12 |
 | ☐ com.email-mcp.fts | uv tool Python |
 
 ## Agent clients, from `~/.dotfiles-agents`
@@ -209,9 +210,9 @@ Each must be loaded and answer a real request.
 | Check | Windows | Mac |
 |---|---|---|
 | Clients | Claude Code, Claude Desktop, Codex, Antigravity | Claude Code, Claude Desktop, pi |
-| Same MCP servers connect as in the step 0 baseline | ☐ | ☐ |
+| Same MCP servers connect as in the step 0 baseline | ☐ | ☑ |
 | Same skills load | ☐ | ☐ |
-| The `python-clean` hook fires on a Python edit | ☐ | ☐ |
+| The `python-clean` hook fires on a Python edit | ☐ | ☑ |
 
 ## Final checks on each machine
 
