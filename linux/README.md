@@ -21,11 +21,17 @@ mise run linux-desktop
 
 Log out and back in so zsh (login shell), the hostname, and GNOME workspaces take effect.
 
+## Troubleshooting
+
+- **dnf prints `Status code: 404` for `copr` repos**: the Fedora release is end of life and COPR stopped building for it (or the project was deleted). Remove unused ones with `sudo rm /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:<owner>:<project>.repo`, and upgrade Fedora with `dnf system-upgrade` (at most two releases per jump).
+- **T3 Code drops when the machine sits locked**: the lock is harmless, suspend is not. Plugged in, the machine stays awake when idle (`mise run linux-desktop`) and with the lid closed (`linux/systemd/10-lid.conf`). On battery it suspends after 15 idle minutes or when the lid closes. The power button always suspends.
+- **zsh starts without mise tools**: `~/.zshenv` must set `ZDOTDIR` and then source `$ZDOTDIR/.zshenv`. `mise run packages` writes both lines, but only when the file does not exist.
+
 ## What maps to what
 
 | macOS | Linux | Notes |
 |---|---|---|
-| `Brewfile` | `install-tools.sh` | dnf / apt / pacman, gaps filled from cargo, go, and upstream installers |
+| `Brewfile` | `install-tools.sh` | dnf / apt / pacman for what mise cannot install (Ghostty, and VS Code from Microsoft's repo); CLI tools come from `common/mise/config.toml` |
 | Ghostty | Ghostty | shared `common/ghostty/config`; `ghostty/platform` holds the Linux overrides |
 | AeroSpace | GNOME + `gnome/settings.sh` | `alt+1..7` workspace, `alt+shift+1..7` move window, `alt+f` maximize, `super+Return` Ghostty |
 | Keychain (`security`) | `~/.config/databricks/.env-<env>` | already handled by `_use_databricks` |

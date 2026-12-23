@@ -51,12 +51,29 @@ set_appearance() {
   gsettings set org.gnome.desktop.interface monospace-font-name "JetBrainsMono Nerd Font 11"
   # Surface Pro 7 panel looks best at 150-175%; fractional scaling is still an
   # experimental mutter flag. Pick the scale in Settings > Displays afterwards.
-  gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer']"
+  # Add it to the list, so flags set on the machine (xwayland-native-scaling) stay.
+  local features
+  features="$(gsettings get org.gnome.mutter experimental-features)"
+  case "$features" in
+    *scale-monitor-framebuffer*) ;;
+    *"[]") gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer']" ;;
+    *) gsettings set org.gnome.mutter experimental-features "${features%]}, 'scale-monitor-framebuffer']" ;;
+  esac
 }
 
 set_input() {
   gsettings set org.gnome.desktop.peripherals.touchpad tap-to-click true
   gsettings set org.gnome.desktop.peripherals.touchpad natural-scroll true
+}
+
+# Plugged in, stay reachable (T3 Code) while locked: the screen still blanks and
+# locks, but an idle machine does not suspend. On battery the GNOME defaults stay:
+# suspend after 15 idle minutes. The lid follows the same split (linux/systemd/10-lid.conf).
+set_power() {
+  local power="org.gnome.settings-daemon.plugins.power"
+  gsettings set "$power" sleep-inactive-ac-type "nothing"
+  gsettings set "$power" sleep-inactive-battery-type "suspend"
+  gsettings set "$power" sleep-inactive-battery-timeout 900
 }
 
 main() {
@@ -65,6 +82,7 @@ main() {
   set_terminal_key
   set_appearance
   set_input
+  set_power
   echo "GNOME settings applied. Log out and back in for workspace changes to settle."
 }
 

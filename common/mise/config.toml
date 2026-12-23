@@ -20,19 +20,19 @@ terraform = {version = "1.17", os = ["macos"]}
 
 # Command-line tools. Each entry is scoped to the machines that have the tool;
 # widen `os` when another machine moves it to mise.
-"aqua:starship/starship" = {version = "latest", os = ["windows", "macos"]}
+"aqua:starship/starship" = {version = "latest", os = ["windows", "macos", "linux"]}
 "aqua:carapace-sh/carapace-bin" = {version = "latest", os = ["windows"]}
 "aqua:sharkdp/vivid" = {version = "latest", os = ["windows"]}
-"aqua:sharkdp/bat" = {version = "latest", os = ["windows", "macos"]}
-"vfox:jdx/vfox-eza" = {version = "latest", os = ["windows", "macos"]}
-"aqua:sharkdp/fd" = {version = "latest", os = ["windows", "macos"]}
-"aqua:junegunn/fzf" = {version = "latest", os = ["windows", "macos"]}
-"aqua:BurntSushi/ripgrep" = {version = "latest", os = ["windows", "macos"]}
-"aqua:fastfetch-cli/fastfetch" = {version = "latest", os = ["windows", "macos"]}
-"aqua:ClementTsang/bottom" = {version = "latest", os = ["windows", "macos"]}
-"aqua:cli/cli" = {version = "latest", os = ["windows", "macos"]}
-"aqua:jesseduffield/lazygit" = {version = "latest", os = ["windows", "macos"]}
-"aqua:jesseduffield/lazydocker" = {version = "latest", os = ["windows", "macos"]}
+"aqua:sharkdp/bat" = {version = "latest", os = ["windows", "macos", "linux"]}
+"vfox:jdx/vfox-eza" = {version = "latest", os = ["windows", "macos", "linux"]}
+"aqua:sharkdp/fd" = {version = "latest", os = ["windows", "macos", "linux"]}
+"aqua:junegunn/fzf" = {version = "latest", os = ["windows", "macos", "linux"]}
+"aqua:BurntSushi/ripgrep" = {version = "latest", os = ["windows", "macos", "linux"]}
+"aqua:fastfetch-cli/fastfetch" = {version = "latest", os = ["windows", "macos", "linux"]}
+"aqua:ClementTsang/bottom" = {version = "latest", os = ["windows", "macos", "linux"]}
+"aqua:cli/cli" = {version = "latest", os = ["windows", "macos", "linux"]}
+"aqua:jesseduffield/lazygit" = {version = "latest", os = ["windows", "macos", "linux"]}
+"aqua:jesseduffield/lazydocker" = {version = "latest", os = ["windows", "macos", "linux"]}
 "aqua:d2lang/d2" = {version = "latest", os = ["windows", "macos"]}
 "aqua:casey/just" = {version = "latest", os = ["windows"]}
 "aqua:crate-ci/typos" = {version = "latest", os = ["windows"]}
