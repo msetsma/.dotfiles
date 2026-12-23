@@ -17,6 +17,8 @@ cask "obsidian"
 cask "imcp"
 cask "capso"
 cask "localsend"
+# adopt takes over a copy that was installed by hand instead of failing on it
+cask "visual-studio-code", args: { adopt: true }
 # Git's credential helper for Azure DevOps (~/.gitconfig points at its install path)
 cask "git-credential-manager"
 
