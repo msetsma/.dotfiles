@@ -14,67 +14,115 @@ Dotfiles for macOS, Linux, and native Windows.
 
 ---
 
-## Ownership Rule
+## How it works
 
-Every tool on a machine has exactly one owner:
-
-1. **mise first** (`common/mise/config.toml` + `common/mise/mise.lock` + `common/mise/locks/`): all language runtimes, login shells it can install (PowerShell 7 on Windows), prompt tools, and CLI utilities. CLIs track `latest`; Python, Node, and Go pin release lines.
-2. **Platform manager second** (`windows/scoop.json`, `Brewfile`, `linux/install-tools.sh`): GUI apps, fonts, and OS-specific tools mise cannot install (such as `azure-cli` and `jq` on macOS, or WezTerm, komorebi, whkd, yasb, VS Code, and Obsidian on Windows).
-3. **Manual last**: the managers themselves (`mise` standalone, Scoop, Homebrew, `rustup`) and apps that self-update or have no manager package (listed under [Manual installs](#manual-installs)).
-4. **Stable paths only**: long-lived configs, autostart entries, and background jobs reference only stable paths (mise shims, Scoop `current`, or mise's Python minor-version links such as `installs/python/3.14`), never patch-version folders.
-
----
-
-## Architecture
-
-Each platform runs its native shell: PowerShell 7 on Windows, zsh on macOS and Linux. mise deploys every config via the `[dotfiles]` table in `mise.toml` (links, copies, and Tera templates from `common/` and the platform folders).
+The repo holds the real files. [mise](https://mise.jdx.dev) links, copies, or renders them into the home folder, and installs the tools.
 
 ```mermaid
 flowchart LR
-    T["Tools: mise first,<br/>then Scoop, Homebrew<br/>or distro packages"]
-    C["common/ and<br/>platform configs"] --> D["mise dotfiles<br/>per-OS and per-host deploy"]
-    subgraph Windows
-        W["PowerShell 7, WezTerm<br/>komorebi, whkd, yasb, Glance"]
+    GH["GitHub, main"]
+
+    subgraph REPO["~/.dotfiles (the real files)"]
+        COMMON["common/<br/>shared configs"]
+        PLAT["linux/ macos/ windows/<br/>platform configs"]
+        MAP["mise.toml<br/>says what goes where"]
+        TOOLS["common/mise/<br/>tool list and lock"]
+        PKGS["platform package lists"]
     end
-    subgraph macOS
-        M["zsh, Ghostty<br/>AeroSpace, Glance"]
-    end
-    subgraph Linux
-        L["zsh, Ghostty, GNOME"]
-    end
-    T --> W
-    T --> M
-    T --> L
-    D --> W
-    D --> M
-    D --> L
+
+    DEPLOY["mise run deploy"]
+    LINK["Links<br/>most configs"]
+    COPY["Copies<br/>files other tools write to"]
+    RENDER["Rendered templates<br/>themed files"]
+    CLI["Runtimes and CLI tools"]
+    APPS["Apps, fonts and<br/>system packages"]
+
+    GH <-->|"git pull / push"| REPO
+    COMMON --> DEPLOY
+    PLAT --> DEPLOY
+    MAP --> DEPLOY
+    DEPLOY --> LINK
+    DEPLOY --> COPY
+    DEPLOY --> RENDER
+    TOOLS -->|"mise run tools"| CLI
+    PKGS -->|"mise run packages"| APPS
 ```
 
-## Layout
+`mise run setup` runs all three: packages, deploy, tools.
 
-| Path | Contents |
-|---|---|
-| `common/` | Shared configs: mise (`config.toml`, `mise.lock`, `locks/`), Starship, uv, Cargo, Ruff, fastfetch, global Git ignore, Glance, Catppuccin theme, plus zsh, Ghostty, and bottom (macOS/Linux). |
-| `windows/` | PowerShell 7 profile and `conf.d/`, WezTerm, komorebi, whkd, yasb, Glance pages and scheduled task, Firefox (`user.js`), startup script, `scoop.json`, and `wsl/.wslconfig` (for Docker Desktop). |
-| `macos/` | AeroSpace, Ghostty overrides, Glance pages, `uv-tools.txt`, and LaunchAgents. |
-| `linux/` | Ghostty overrides, GNOME settings, Surface kernel installer, and `install-tools.sh`. |
-| `scripts/` | Platform scripts (`platform.ps1`, `platform.sh`) and the cross-platform `update` orchestrator (`scripts/update/`). |
-| `mise.toml` | Repo tasks and `[dotfiles]` entries, each scoped by OS via `variants`. |
-| `mise.<hostname>.toml` | Host-specific `[dotfiles]` entries (lowercase short hostname), such as the Firefox profile path on `mitch-pc`. |
-| `Brewfile` | macOS Homebrew formulae, casks, taps, and fonts. |
-| `archive/` | Retired configs kept for reference. |
+Always edit the file in the repo:
+
+- **Links** pick up the edit at once. Open a new shell or restart the app.
+- **Copies and templates** need `mise run deploy`, which overwrites any change made to the deployed file.
 
 ---
 
-## Fresh-Machine Setup
+## Ownership rule
 
-### Windows (from Windows PowerShell 5.1)
+Every tool on a machine has exactly one owner:
 
-Run these prerequisites before cloning so mise can install PowerShell 7 and create real symlinks:
+1. **mise first**: language runtimes and command-line tools.
+2. **Platform manager second**: apps, fonts, and whatever mise cannot install.
+3. **Manual last**: the managers themselves, and apps that update themselves or have no package.
+4. **Stable paths only**: long-lived configs, autostart entries, and background jobs never point at a patch-version folder. Use mise shims, Scoop `current`, or mise's minor-version links.
 
-1. **Enable Developer Mode** (required for unprivileged symlinks): Settings -> System -> For developers -> Developer Mode.
-2. **Install Git for Windows** (standalone installer, default options) and **Visual Studio 2022 Build Tools** with the "Desktop development with C++" workload (required for Cargo/MSVC builds).
-3. **Install Scoop and standalone mise** from Windows PowerShell 5.1:
+---
+
+## Where things go
+
+These files are the lists. This README does not repeat them.
+
+| To change | Edit |
+|---|---|
+| A runtime or CLI tool | [`common/mise/config.toml`](common/mise/config.toml), scoped with `os` |
+| A macOS app or font | [`Brewfile`](Brewfile) |
+| A Windows app or font | [`windows/scoop.json`](windows/scoop.json) |
+| A Linux package | [`linux/install-tools.sh`](linux/install-tools.sh) |
+| A Python CLI app | `<platform>/uv-tools.txt`, one per line (create it if missing) |
+| A config every platform shares | `common/` |
+| A config for one platform | `macos/`, `linux/`, or `windows/` |
+| Where a config is deployed, or a task | [`mise.toml`](mise.toml) |
+| A config for one machine | `mise.<hostname>.toml`, lowercase short hostname |
+
+`scripts/` holds the code behind the tasks, and `archive/` holds retired configs.
+
+---
+
+## Fresh-machine setup
+
+Cloning over SSH needs a key on your GitHub account. Without one, clone `https://github.com/msetsma/.dotfiles.git`.
+
+### macOS
+
+```sh
+xcode-select --install
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+curl -fsSL https://mise.run | sh
+export PATH="$HOME/.local/bin:$PATH"
+
+git clone git@github.com:msetsma/.dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+mise trust
+mise run preview
+mise run setup
+```
+
+Open a new terminal, then run `mise run doctor` from the repo.
+
+Secrets come from the Keychain. [`common/zsh/.secrets.zsh`](common/zsh/.secrets.zsh) shows the service and account names it looks up. `GITHUB_TOKEN` comes from `gh auth login`.
+
+### Linux
+
+See [linux/README.md](linux/README.md).
+
+### Windows
+
+Start in Windows PowerShell 5.1.
+
+1. Turn on **Developer Mode** (search for it in Settings), so symlinks work without admin.
+2. Install **Git for Windows**, and **Visual Studio Build Tools** with the "Desktop development with C++" workload.
+3. Install Scoop and mise:
 
    ```powershell
    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
@@ -82,151 +130,49 @@ Run these prerequisites before cloning so mise can install PowerShell 7 and crea
    winget install jdx.mise
    ```
 
-4. **Set user environment variables and PATH** (put mise shims ahead of Scoop):
+4. Put mise shims ahead of Scoop, and set the tokens Glance needs to start:
 
    ```powershell
-   [Environment]::SetEnvironmentVariable('XDG_CONFIG_HOME', "$HOME\.config", 'User')
-   # Required by Glance GitHub widgets (personal + SSO-authorized work token):
-   [Environment]::SetEnvironmentVariable('GITHUB_TOKEN', '<personal-pat>', 'User')
-   [Environment]::SetEnvironmentVariable('GITHUB_TOKEN_WORK', '<work-pat>', 'User')
-
    $shims = "$env:LOCALAPPDATA\mise\shims"
    $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
    if ($userPath -notlike "*$shims*") {
        [Environment]::SetEnvironmentVariable('Path', "$shims;$userPath", 'User')
    }
+   [Environment]::SetEnvironmentVariable('GITHUB_TOKEN', '<personal-pat>', 'User')
+   [Environment]::SetEnvironmentVariable('GITHUB_TOKEN_WORK', '<work-pat>', 'User')
    ```
 
-5. **Open a fresh shell, clone, and run setup** (mise installs PowerShell 7 and all CLI tools; Scoop installs GUI apps and fonts):
+5. Open a new shell, clone, and run setup. The tasks run in PowerShell 7, so it is installed first:
 
    ```powershell
    git clone git@github.com:msetsma/.dotfiles.git "$HOME\.dotfiles"
    cd "$HOME\.dotfiles"
    mise trust
+   mise install "aqua:PowerShell/PowerShell@latest"
+   $env:Path = "$(mise where 'aqua:PowerShell/PowerShell@latest');$env:Path"
    mise run preview
    mise run setup
-   mise run doctor
    ```
 
-6. **Host-specific Firefox profile:** Firefox generates a random profile folder name per install. On a new Windows PC, create or update `mise.<hostname>.toml` with your profile path (see `mise.mitch-pc.toml`).
-7. **Glance scheduled task:** register Glance to start at login via `windows/glance/register-task.ps1` after installing `glance.exe` into `~/.glance/`.
-
-### macOS
-
-1. **Install prerequisites:**
-
-   ```sh
-   xcode-select --install
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-   curl https://mise.run | sh   # installs standalone ~/.local/bin/mise
-   ```
-
-2. **Clone and run setup:**
-
-   ```sh
-   git clone git@github.com:msetsma/.dotfiles.git ~/.dotfiles
-   cd ~/.dotfiles
-   ~/.local/bin/mise trust
-   ~/.local/bin/mise run preview
-   ~/.local/bin/mise run setup
-   ~/.local/bin/mise run doctor
-   ```
-
-3. **Keychain items read by `common/zsh/.secrets.zsh`:** add these generic password entries in macOS Keychain if you use Azure OpenAI:
-
-   | Env var | Keychain service (`-s`) | Keychain account (`-a`) |
-   |---|---|---|
-   | `AZURE_OPENAI_BASE_URL` | `azure-openai-endpoint` | `azure-openai` |
-   | `AZURE_RESOURCE_NAME` | `resource_name` | (none) |
-   | `AZURE_OPENAI_API_KEY` | `azure-openai-api-key` | `azure-openai` |
-
-   `GITHUB_TOKEN` is derived automatically at shell startup from `gh auth token` after `gh auth login`.
-
-4. **Notes:** `Brewfile` declares the required taps (`nikitabobko/tap`, `mattt/tap`). Raycast is kept installed locally outside this repo. Glance configs link to `~/.glance/` on macOS as well; ignore or remove those entries if you do not run Glance on Mac.
-
-### Linux
-
-Install a C compiler, `curl`, `git`, and standalone mise (`curl https://mise.run | sh`), then run:
-
-```sh
-git clone git@github.com:msetsma/.dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
-mise trust
-mise run preview
-mise run setup
-mise run doctor
-```
-
-On `mitch-linux`, `scripts/platform.sh` also selects the `linux-desktop` mise environment so the Ghostty entries apply.
+6. Open a new shell and run `mise run doctor` from the repo.
+7. Finish Glance and Firefox with [windows/README.md](windows/README.md).
 
 ---
 
-## Common Tasks
+## Everyday commands
 
-Run from `~/.dotfiles` or pass `mise -C ~/.dotfiles run <task>` from anywhere.
+Run from the repo, or from anywhere with `mise -C ~/.dotfiles run <task>`. `mise tasks` lists them all.
 
 | Command | Effect |
 |---|---|
-| `mise tasks` | List all tasks |
-| `mise run preview` | Show pending dotfile changes, or print `Nothing pending` |
-| `mise run deploy` | Apply `[dotfiles]` entries (links, copies, rendered templates) |
+| `mise run preview` | Show what a deploy would change |
+| `mise run deploy` | Apply the configs |
 | `mise run tools` | Install missing runtimes and CLI tools |
-| `mise run audit` | List active runtimes, uv tools, and platform packages |
-| `mise run check` | Check for available updates without installing anything |
-| `mise run update` | Check, ask once, back up mise locks, upgrade every manager, verify, then clean up |
-| `mise run doctor` | Verify tool versions and dotfile status |
+| `mise run check` | Report available updates, install nothing |
+| `mise run update` | Check, ask once, upgrade everything, verify, clean up |
+| `mise run doctor` | Check the tools and the deployed configs |
 
-### How `update` works
-
-The shell command `update` calls `mise run update` (`scripts/update/`):
-
-- Acquires a single lock across check, apply, verify, and cleanup (stale locks from dead processes are cleared).
-- Checks every manager without modifying disk, then prompts once (`update --check` only reports; `update --yes` skips the prompt).
-- Backs up `common/mise/config.toml` and locks to `%LOCALAPPDATA%\dotfiles-update` (Windows) or `~/.local/state/dotfiles-update` (macOS/Linux) before applying.
-- Applies in order: `mise self-update`, `mise upgrade`, Rust (`rustup`), Cargo tools, uv tools, `~/.dotfiles-agents`, and Scoop / Homebrew / Linux packages. Running macOS casks and root-owned app bundles are skipped with a clear message instead of being killed.
-- Verifies doctor, shell startup, Glance config (Windows), and background LaunchAgents/endpoints (macOS) before running cleanup. Exits nonzero and names the manager on any failure.
-
-### What belongs where
-
-- `mise.toml`: repo tasks and `[dotfiles]` mappings. Only entries with `mode = "template"` are rendered (Tera); themed files load `common/theme/catppuccin-mocha.toml` on line 1. `~/.config/mise` is a single folder link to `common/mise`, so lock updates land directly in the repo.
-- `windows/scoop.json` and `Brewfile`: intentional platform-specific apps and fonts only.
-- `<platform>/uv-tools.txt`: Python CLI apps per platform. On Windows, `mise run extras` sets `UV_CONFIG_FILE` and `UV_PYTHON_SEARCH_PATH` (minor-version links only, never shims) so uv keeps using mise's Python across patch upgrades.
-
----
-
-## Manual Installs
-
-Tools not owned by mise, Scoop, or Homebrew (updated by hand or via their built-in updaters):
-
-| Tool | Windows | macOS |
-|---|---|---|
-| `mise` | Standalone (`mise self-update`) | Standalone in `~/.local/bin` (`mise self-update`) |
-| `scoop` / `Homebrew` | Scoop (`scoop update`) | Homebrew (`brew update`) |
-| `rustup` | Standalone (driven by mise) | Standalone (driven by mise) |
-| Git | Git for Windows installer | Apple Git (Xcode CLT) |
-| Build toolchain | Visual Studio 2022 Build Tools (C++) | Xcode Command Line Tools |
-| Docker Desktop | Installer | Installer |
-| Glance | Binary in `~/.glance/` + scheduled task | (optional) |
-| Raycast | | Standalone (kept outside dotfiles) |
-| Claude Code, Codex, Antigravity | Self-updating | Self-updating |
-
----
-
-## Gotchas
-
-<details>
-<summary><b>Line endings</b></summary>
-
-`.gitattributes` enforces LF for shell scripts (`*.sh`, `*.zsh`) and Lua (`*.lua`), and CRLF for PowerShell (`*.ps1`). Copies and templates preserve the working tree's line endings.
-
-</details>
-
-<details>
-<summary><b>PowerShell 7 profile</b></summary>
-
-`windows/powershell/profile.ps1` deploys as a copy to `~/Documents/PowerShell/profile.ps1` and dot-sources `~/.config/powershell/conf.d/*.ps1`. It returns early under `-NonInteractive` so agents and scripts keep stock commands. Tool init is cached in `~/.cache/powershell`; run `rld -Regen` after upgrading starship, carapace, or vivid.
-
-</details>
+`update` also works as a shell command on its own. It backs up the mise config and lock first and prints how to restore them. If a step fails, it stops and names the step.
 
 ---
 

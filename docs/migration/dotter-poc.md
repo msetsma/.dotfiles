@@ -2,7 +2,7 @@
 
 Step 5 of the [migration plan](../migration-plan.md).
 
-Status: migrated on 2026-12-21. The owner approved it with the Linux run still open. The repo, the Windows PC and the Mac deploy with mise `[dotfiles]`, and Dotter is removed from all three (see [Mac result](#mac-result)). Linux is untested. The sections from "Result" to "Not tested" are the proof of concept as it was written, kept as history: it ran on Windows on 2026-12-21 in scratch clones and scratch homes.
+Status: migrated on 2026-12-21. The owner approved it with the Linux run still open. The repo, the Windows PC and the Mac deploy with mise `[dotfiles]`, and Dotter is removed from all three (see [Mac result](#mac-result)). Linux followed on 2026-12-22 (see [Linux result](#linux-result)). The sections from "Result" to "Not tested" are the proof of concept as it was written, kept as history: it ran on Windows on 2026-12-21 in scratch clones and scratch homes.
 
 ## Result
 
@@ -231,6 +231,13 @@ Run on the Mac on 2026-12-21 (see [Mac result](#mac-result)); kept as the record
 
 Way back, on either machine: `git revert --no-edit d353aba^..8349aac` (the three migration commits: Dotter cannot render the Tera lines), `mise install github:SuperCuber/dotter@0.13.4`, remove the `~/.config/mise` folder link (`rm ~/.config/mise` on the Mac, never `rm -r`), then `mise exec -- dotter deploy`. It was not needed on Windows.
 
-### Untested on Linux
+### Linux result
 
-Nothing here ran on a Linux machine. Open: `os = "linux"` matching, `uname -n` giving `mitch-linux`, the `linux-desktop` environment selecting the two Ghostty entries, the rendered `~/.config/ghostty/config`, and adopting the links Dotter made there (`~/.config/mise` needs the same link removal as the Mac). The proof of concept emulated the mapping on the Mac only.
+Run on 2026-12-22 on `mitch-linux` (Fedora 43, GNOME, linux-surface kernel) with mise 2026.12.14, following the [Mac steps](#mac-steps). Reference and results are in `~/.migration-baseline/2026-12-22/` there.
+
+- `os = "linux"` matches, `uname -n` gives `mitch-linux`, and the `linux-desktop` environment selects both Ghostty entries.
+- The first preview showed the expected `~/.config/mise`, the Ghostty template and the missing Git ignore copy, plus new and stale zsh links, because the machine was 98 commits behind.
+- `~/.config/mise` held one Dotter link. After its removal the deploy applied cleanly and preview said "Nothing pending".
+- mise only cleans stale links inside the folders it manages, so 27 dangling Dotter links for retired tools (Neovim, tmux, Herdr, Moshi, stylua, `.hushlogin`) were removed by hand.
+- `~/.zshenv` from the old setup set only `ZDOTDIR`; it needed the second line that `scripts/platform.sh` writes on a new machine.
+- `mise install` dropped the extra Node 26.12.0 entry from `mise.lock`. It was put back; check `git diff` after an install.

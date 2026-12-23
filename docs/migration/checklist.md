@@ -126,7 +126,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | komorebi, whkd, yasb | ☐ Scoop, try mise | |
 | AutoHotkey | ✗ removed | |
 | AeroSpace | | ☑ Homebrew |
-| VS Code | ☐ Scoop | ☐ Manual, see gaps |
+| VS Code | ☐ Scoop | ☐ Homebrew cask, adopts the hand-installed app |
 | Obsidian | ☐ Scoop | ☑ Homebrew |
 | LocalSend | ☑ **mise** | ☑ Homebrew |
 | Bitwarden app | | ☑ Homebrew |
@@ -234,7 +234,7 @@ These exist on the machine and no row above covers them. Each needs a decision i
 | cargo-update, zoetrope | Windows | Cargo | Move to the mise `cargo:` backend or remove |
 | npm globals dsh, copilot, codex, dmux, lat.md, prime-agent | Mac | npm global under mise Node, prefix `~/.local` (`~/.local/lib/node_modules`, links in `~/.local/bin`). Shell history uses on 21 December: codex 84 (last 8 July), copilot 56 (last 28 July), dsh 3 (last 6 October), dmux 3 (last 11 May), lat 2 (last 6 December), prime-agent 0. A second copilot (273 MB) is left in `/opt/homebrew/lib/node_modules` from Homebrew Node, with `/opt/homebrew/bin/copilot`, beside claudish, codeburn, left-pad and npm | Move each to mise `npm:` or remove |
 | obscura, obscura-worker, ori, pim, pi, glove80-flash, cua-driver | Mac | Loose binaries in `~/.local/bin` | Owner: leave them. A new Mac is coming and they get reinstalled there if needed |
-| VS Code, Postman, Shottr, T3 Code | Mac | Installed by hand | Homebrew cask or a README line |
+| Postman, Shottr, T3 Code | Mac | Installed by hand | Homebrew cask or a README line |
 | `~/.pyenv` (242 MB), `~/Library/pnpm` (3.3 GB), `~/go/bin/shfmt` | Mac | Leftovers. `~/.pyenv` holds Python 3.12.9, untouched since March 2025, one `pyenv` in history. `~/Library/pnpm` is the Homebrew pnpm 11 home and store, last written 13 December; mise pnpm is 12. `~/go/bin/shfmt` is v3.11.0 from April 2025, no shell use, last read 20 December. Nothing in the repo references any of them | Delete |
 | Glance config with no Glance binary | Mac | Linked by mise `[dotfiles]` | Drop the mappings or install Glance |
 
