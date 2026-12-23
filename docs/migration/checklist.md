@@ -170,6 +170,9 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Nushell and its config | ☑ gone | |
 | graphviz, sccache, AutoHotkey, yazi, claude-agent-acp | ☑ gone | |
 | zoetrope and cargo-update, with the Cargo step in `update` | ☑ gone | |
+| duckyPad Configurator Test and duckyPad F2 spike | ☑ gone | |
+| Scoop leftovers: autohotkey, bat, luarocks, localsend, python313 | ☑ gone | |
+| AU05 Companion starts from `%LOCALAPPDATA%\Programs`, not a T3 worktree | ☑ done | |
 | The uv tool entra-mcp | ☑ gone | |
 | npm wrappers in `%APPDATA%\npm` | ☑ gone | |
 | Chocolatey and the VS 2019 build tools | ☐ gone (`admin-cleanup.ps1`) | |
@@ -249,7 +252,7 @@ Nobody has looked at these. They are listed so they are not mistaken for covered
 | The Mac App Store and apps dragged into `/Applications` | Only Homebrew casks and the few apps the reviewer noticed are listed |
 | Which Git the Mac uses | Checked 21 December: Apple Git 2.54.0 (Apple Git-157) at `/usr/bin/git`, updated with the Command Line Tools. No Homebrew Git |
 | carapace and vivid on the Mac | Checked 21 December: neither is installed, nor are just and typos |
-| Tailscale on either machine | Moshi used it. With Moshi and the SSH server gone it may have no purpose |
+| Tailscale on the Mac | Moshi used it. The PC keeps it for now (decided 2026-12-23) |
 | Native Linux | It stays a supported target but has no inventory and no test machine |
 | VS Code extensions, browser extensions, Claude plugins | No manager and no list |
 | Work-managed software on the Mac, such as the Netskope client | Not ours to manage, but it affects certificates and network access |
