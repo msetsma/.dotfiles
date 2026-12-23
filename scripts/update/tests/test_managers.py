@@ -10,13 +10,12 @@ from update.orchestrator import Options, run
 from update.tests.support import RecordingRunner, deps, machine
 
 
-SHARED = ['mise', 'mise tools', 'rust', 'cargo tools', 'uv tools', 'agents']
+SHARED = ['mise', 'mise tools', 'rust', 'uv tools', 'agents']
 # Leading words of every command check may run. None installs, upgrades or removes a tool.
 READ_ONLY = {
     'mise version --json',
     'mise outdated',
     'rustup check',
-    'cargo install-update --list',
     'uv tool list --outdated',
     'mise run outdated',
     'scoop status',
@@ -51,7 +50,7 @@ def build(root: Path, platform: str, absent: tuple[str, ...] = ()) -> tuple[Mana
 def test_apply_order_per_platform(tmp_path: Path, platform: str, last: str) -> None:
     managers = build(tmp_path, platform)
     assert [manager.name for manager in managers] == [*SHARED, last]
-    assert [manager.missing for manager in managers] == [None] * 7
+    assert [manager.missing for manager in managers] == [None] * len(managers)
 
 
 def test_linux_falls_back_to_dnf_then_pacman(tmp_path: Path) -> None:
@@ -98,16 +97,16 @@ def test_mise_self_check_reads_the_json_latest(tmp_path: Path, output: str, behi
 
 
 def test_agents_runs_through_mise(tmp_path: Path) -> None:
-    agents = build(tmp_path, 'windows')[5]
+    agents = build(tmp_path, 'windows')[4]
     assert agents.checks[0].command.argv == ('mise', 'run', 'outdated')
     assert agents.apply[0].argv == ('mise', 'run', 'update')
     assert agents.apply[0].cwd == tmp_path / 'home' / '.dotfiles-agents'
 
 
 def test_absent_tools_mark_their_manager_missing(tmp_path: Path) -> None:
-    managers = build(tmp_path, 'windows', absent=('scoop', 'cargo-install-update'))
+    managers = build(tmp_path, 'windows', absent=('scoop', 'rustup'))
     missing = {manager.name: manager.missing for manager in managers if manager.missing}
-    assert missing == {'cargo tools': 'cargo-install-update not on PATH', 'scoop': 'scoop not on PATH'}
+    assert missing == {'rust': 'rustup not on PATH', 'scoop': 'scoop not on PATH'}
 
 
 def test_real_table_runs_in_order_and_skips_the_missing(tmp_path: Path) -> None:
@@ -118,7 +117,6 @@ def test_real_table_runs_in_order_and_skips_the_missing(tmp_path: Path) -> None:
     assert applied == [
         'mise self-update --yes',
         'mise upgrade --no-prune',
-        'cargo install-update --all',
         'uv tool upgrade --all',
         'mise run update',
         'scoop update',

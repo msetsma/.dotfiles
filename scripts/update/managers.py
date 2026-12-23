@@ -8,8 +8,8 @@ What each real command does was read from its own help on 2026-12-21:
 - `mise prune --tools` deletes only versions that no tracked config file and no
   tool stub selects, and keeps a version a running process was started from.
   mise tracks every config it has loaded, so a version a project pins stays.
-- `rustup update stable` and `cargo install-update --all` replace in place and
-  touch no other toolchain or version, so neither has a cleanup step.
+- `rustup update stable` replaces in place and touches no other toolchain, so it
+  has no cleanup step.
 - `uv tool upgrade --all` rebuilds each tool's environment in place.
 - `scoop update --all` keeps the prior version folder of each app until
   `scoop cleanup`. Scoop often exits 0 when an app fails; `scoop status`, which
@@ -115,15 +115,6 @@ def _rust(machine: Machine) -> Manager:
     )
 
 
-def _cargo_tools(machine: Machine) -> Manager:
-    return Manager(
-        name='cargo tools',
-        checks=(Check(Command(('cargo', 'install-update', '--list')), _matches(r'\bYes\b')),),
-        apply=(Command(('cargo', 'install-update', '--all')),),
-        missing=_absent(machine, 'cargo', 'cargo-install-update'),
-    )
-
-
 def _uv_tools(machine: Machine) -> Manager:
     return Manager(
         name='uv tools',
@@ -208,5 +199,5 @@ _PLATFORM_MANAGER: dict[str, Callable[[Machine], Manager]] = {
 
 def managers_for(machine: Machine) -> tuple[Manager, ...]:
     """Every manager for this machine, in the order apply runs them."""
-    shared = (_mise_self, _mise_tools, _rust, _cargo_tools, _uv_tools, _agents)
+    shared = (_mise_self, _mise_tools, _rust, _uv_tools, _agents)
     return (*(build(machine) for build in shared), _PLATFORM_MANAGER[machine.platform](machine))

@@ -51,7 +51,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Tool | Windows | Mac |
 |---|---|---|
 | Nushell | ✗ removed | |
-| PowerShell 7 | ☐ **mise** installed. The standalone copy goes with `admin-step6.ps1` | |
+| PowerShell 7 | ☐ **mise** installed. The standalone copy goes with `admin-remove-pwsh7.ps1` | |
 | zsh | | ☑ Manual (ships with macOS) |
 | Starship | ☑ **mise** | ☑ **mise** |
 | zoxide | ✗ removed | |
@@ -138,13 +138,13 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | Docker Desktop | ☐ Manual | ☐ Manual |
 | Git | ☐ Scoop ← standalone installer | ☐ Manual: Apple Git 2.54.0 from the Command Line Tools |
 | Visual Studio 2022 build tools | ☐ Manual | |
-| VS 2019 build tools, Chocolatey | ✗ removed | |
+| VS 2019 build tools, Chocolatey | ✗ being removed | |
 
 ## Fonts
 
 | Font | Windows | Mac |
 |---|---|---|
-| JetBrains Mono Nerd Font | ☑ Scoop | ☑ Homebrew |
+| JetBrains Mono Nerd Font | ☑ Scoop (two packages; the yasb bar needs the Propo one) | ☑ Homebrew |
 | Fira Code Nerd Font | ☑ Scoop (two packages) | ☑ Homebrew |
 | Hack Nerd Font | ☑ Scoop | ☑ Homebrew |
 | Fira Code (plain) | ☑ Scoop, added to the manifest | |
@@ -169,19 +169,21 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 | zoxide and its keybinds | ☑ gone | |
 | Nushell and its config | ☑ gone | |
 | graphviz, sccache, AutoHotkey, yazi, claude-agent-acp | ☑ gone | |
+| zoetrope and cargo-update, with the Cargo step in `update` | ☑ gone | |
 | The uv tool entra-mcp | ☑ gone | |
 | npm wrappers in `%APPDATA%\npm` | ☑ gone | |
-| Chocolatey and the VS 2019 build tools | ☐ gone (`admin-step6.ps1`) | |
+| Chocolatey and the VS 2019 build tools | ☐ gone (`admin-cleanup.ps1`) | |
 | cloudflared, imagemagick, ghostscript, cookiecutter, gh-insights | | ☑ gone |
 | The `local.aerospace-watch` job and its script | | ☐ gone |
 | opencode leftovers | ☐ gone | ☐ gone |
 | Moshi, its logon entry and folders | ☑ gone | |
-| OpenSSH server, both firewall rules, the default-shell registry value | ☐ gone (`admin-step2.ps1`) | |
+| OpenSSH server, both firewall rules, the default-shell registry value | ☐ gone (`admin-cleanup.ps1`) | |
 | WSL `Ubuntu` distro | ☑ gone | |
 | Rust 1.92.0 and 1.100.1 toolchains | ☑ gone | |
 | Extra mise versions (go 1.27.5, python 3.15.0, 3.12.16) | ☑ gone | |
 | Standalone Obsidian | ☑ gone | |
-| Old JetBrainsMono installer, standalone PowerShell 7 | ☐ gone (`admin-step6.ps1`) | |
+| Old JetBrainsMono installer | ☐ gone (`admin-cleanup.ps1`) | |
+| Standalone PowerShell 7 | ☐ gone (`admin-remove-pwsh7.ps1`) | |
 | Old copy of every tool that moved | ☐ gone | ☑ gone |
 | Homebrew uv and node | | ☑ gone |
 | Homebrew mise, pnpm, yarn | | ☑ gone |
@@ -231,7 +233,6 @@ These exist on the machine and no row above covers them. Each needs a decision i
 
 | Item | Machine | Today | Question |
 |---|---|---|---|
-| cargo-update, zoetrope | Windows | Cargo | Move to the mise `cargo:` backend or remove |
 | npm globals dsh, copilot, codex, dmux, lat.md, prime-agent | Mac | npm global under mise Node, prefix `~/.local` (`~/.local/lib/node_modules`, links in `~/.local/bin`). Shell history uses on 21 December: codex 84 (last 8 July), copilot 56 (last 28 July), dsh 3 (last 6 October), dmux 3 (last 11 May), lat 2 (last 6 December), prime-agent 0. A second copilot (273 MB) is left in `/opt/homebrew/lib/node_modules` from Homebrew Node, with `/opt/homebrew/bin/copilot`, beside claudish, codeburn, left-pad and npm | Move each to mise `npm:` or remove |
 | obscura, obscura-worker, ori, pim, pi, glove80-flash, cua-driver | Mac | Loose binaries in `~/.local/bin` | Owner: leave them. A new Mac is coming and they get reinstalled there if needed |
 | Postman, Shottr, T3 Code | Mac | Installed by hand | Homebrew cask or a README line |
@@ -244,7 +245,7 @@ Nobody has looked at these. They are listed so they are not mistaken for covered
 
 | Item | Why it matters |
 |---|---|
-| The full list of installed programs on Windows | Only Scoop, mise, Cargo, npm and uv were walked. Anything from a plain installer is missing from this table, for example browsers, Tailscale and Portmaster |
+| The full list of installed programs on Windows | Checked 23 December: installers, Store apps, PATH, autostart, scheduled tasks, services. Everything from a plain installer updates itself or is a driver or game, so it counts as Manual. No dead PATH entries |
 | The Mac App Store and apps dragged into `/Applications` | Only Homebrew casks and the few apps the reviewer noticed are listed |
 | Which Git the Mac uses | Checked 21 December: Apple Git 2.54.0 (Apple Git-157) at `/usr/bin/git`, updated with the Command Line Tools. No Homebrew Git |
 | carapace and vivid on the Mac | Checked 21 December: neither is installed, nor are just and typos |
