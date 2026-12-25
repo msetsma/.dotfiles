@@ -51,10 +51,6 @@
       "Source": "nerd-fonts"
     },
     {
-      "Name": "JetBrainsMono-NF-Propo",
-      "Source": "nerd-fonts"
-    },
-    {
       "Name": "komorebi",
       "Source": "extras"
     },
@@ -88,10 +84,6 @@
     },
     {
       "Name": "whkd",
-      "Source": "extras"
-    },
-    {
-      "Name": "yasb",
       "Source": "extras"
     }
   ]

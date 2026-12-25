@@ -123,7 +123,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 |---|---|---|
 | WezTerm nightly | ☐ Scoop | ✗ removed |
 | Ghostty | | ☑ Homebrew (adopted) |
-| komorebi, whkd, yasb | ☐ Scoop, try mise | |
+| komorebi, whkd | ☐ Scoop, try mise | |
 | AutoHotkey | ✗ removed | |
 | AeroSpace | | ☑ Homebrew |
 | VS Code | ☐ Scoop | ☐ Homebrew cask, adopts the hand-installed app |
@@ -144,7 +144,7 @@ A tool marked "try mise" stays with its current owner unless an explicit mise ba
 
 | Font | Windows | Mac |
 |---|---|---|
-| JetBrains Mono Nerd Font | ☑ Scoop (two packages; the yasb bar needs the Propo one) | ☑ Homebrew |
+| JetBrains Mono Nerd Font | ☑ Scoop | ☑ Homebrew |
 | Fira Code Nerd Font | ☑ Scoop (two packages) | ☑ Homebrew |
 | Hack Nerd Font | ☑ Scoop | ☑ Homebrew |
 | Fira Code (plain) | ☑ Scoop, added to the manifest | |

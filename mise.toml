@@ -42,11 +42,6 @@ variants = [{ os = "windows" }]
 source = "windows/whkdrc/whkdrc"
 variants = [{ os = "windows" }]
 
-[dotfiles."~/.config/yasb"]
-source = "windows/yasb"
-mode = "symlink-each"
-variants = [{ os = "windows" }]
-
 [dotfiles."~/.config/wezterm"]
 source = "windows/wezterm"
 mode = "symlink-each"
