@@ -159,6 +159,16 @@ description = "Install tools that need the runtimes"
 run = "bash scripts/platform.sh extras"
 run_windows = "pwsh -NoProfile -File scripts/platform.ps1 extras"
 
+[tasks.path]
+description = "Show the direct tool folders planned for the Windows user PATH"
+dir = "{{config_root}}/scripts"
+run = "uv run --no-project python -m update.winpath"
+
+[tasks.path-apply]
+description = "Put the direct tool folders on the Windows user PATH, shims last"
+dir = "{{config_root}}/scripts"
+run = "uv run --no-project python -m update.winpath --apply"
+
 # check and update are one orchestrator (scripts/update) under one lock. `raw`
 # hands it the terminal, so its one question reaches the user.
 [tasks.check]

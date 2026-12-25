@@ -2,18 +2,17 @@
 #
 # Init scripts are generated once into ~/.cache/powershell instead of on every
 # startup. After upgrading one of these tools run `rld -Regen`.
-# mise is absent on purpose: its shims dir on PATH covers it.
+# mise is absent on purpose: `mise run path-apply` puts the tool folders on the user PATH.
 
 $PowerShellCacheDir = Join-Path $HOME '.cache/powershell'
 $null = New-Item -ItemType Directory -Force $PowerShellCacheDir
 
 $vendorGenerators = [ordered]@{
-    # starship writes its own resolved path into the script. Through a mise shim that is a
-    # version folder, which the next upgrade deletes, so point it back at the command on PATH.
+    # starship writes its own resolved path into the script. That can be a version folder,
+    # which the next upgrade deletes, so point it at mise's global link, which moves with
+    # upgrades. The prompt runs it every time, so not the shim: that starts mise first.
     starship = {
-        # Prefer the shim by name: in a shell started through a mise shim, PATH already
-        # resolves starship to its version folder.
-        $exe = Join-Path ($env:MISE_DATA_DIR ?? "$env:LOCALAPPDATA\mise") 'shims\starship.exe'
+        $exe = Join-Path ($env:MISE_DATA_DIR ?? "$env:LOCALAPPDATA\mise") 'installs\aqua-starship-starship\global\starship.exe'
         if (-not (Test-Path $exe)) { $exe = (Get-Command starship -CommandType Application | Select-Object -First 1).Source }
         (starship init powershell --print-full-init) -replace '[A-Za-z]:\\[^''"]*\\starship\.exe', $exe.Replace('$', '$$')
     }

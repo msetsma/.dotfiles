@@ -64,7 +64,7 @@ Every tool on a machine has exactly one owner:
 1. **mise first**: language runtimes and command-line tools.
 2. **Platform manager second**: apps, fonts, and whatever mise cannot install.
 3. **Manual last**: the managers themselves, and apps that update themselves or have no package.
-4. **Stable paths only**: long-lived configs, autostart entries, and background jobs never point at a patch-version folder. Use mise shims, Scoop `current`, or mise's minor-version links.
+4. **Stable paths only**: long-lived configs, autostart entries, and background jobs never point at a patch-version folder. Use Scoop `current`, mise's `global` or minor-version links, or mise shims. On Windows prefer the `global` link: a shim starts mise on every launch.
 
 ---
 

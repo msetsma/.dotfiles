@@ -55,6 +55,7 @@ switch ($Task) {
                 if ($tool.Trim()) { mise exec -- uv tool install $tool }
             }
         }
+        mise run path-apply
     }
     'platform-list' { scoop list }
     'firefox-autoconfig' { & ./windows/firefox/install-autoconfig.ps1 }

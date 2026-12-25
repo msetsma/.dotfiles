@@ -72,6 +72,8 @@ def test_apply_turns_off_each_managers_own_cleanup(tmp_path: Path) -> None:
     windows = {manager.name: manager for manager in build(tmp_path / 'w', 'windows')}
     mac = {manager.name: manager for manager in build(tmp_path / 'm', 'macos')}
     assert windows['mise tools'].apply[0].argv == ('mise', 'upgrade', '--no-prune')
+    assert windows['mise tools'].apply[1].argv == (sys.executable, '-m', 'update.winpath', '--apply')
+    assert len(mac['mise tools'].apply) == 1
     assert windows['mise tools'].cleanup[0].argv == ('mise', 'prune', '--tools', '--yes')
     assert [command.argv for command in windows['scoop'].apply] == [('scoop', 'update'), ('scoop', 'update', '--all')]
     assert [command.argv for command in mac['homebrew'].apply] == [
@@ -117,6 +119,7 @@ def test_real_table_runs_in_order_and_skips_the_missing(tmp_path: Path) -> None:
     assert applied == [
         'mise self-update --yes',
         'mise upgrade --no-prune',
+        f'{sys.executable} -m update.winpath --apply',
         'uv tool upgrade --all',
         'mise run update',
         'scoop update',

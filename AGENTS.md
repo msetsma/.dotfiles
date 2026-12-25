@@ -23,6 +23,7 @@ Guidance for coding agents working in this repo. See [README.md](README.md) for 
 - **Templates:** only `[dotfiles]` entries with `mode = "template"` are rendered (Tera), so files containing `{{ }}` such as the Glance Go templates are plain links. A themed file loads the palette on its first line with `read_toml()`.
 - **`~/.config/mise`:** one folder link (a junction on Windows) to `common/mise`, so anything mise writes to its config folder lands in the repo. `common/mise/.gitignore` ignores all but the config and the lock tree.
 - **Line endings on deploy:** copies and templates carry the source's line endings, so keep the working tree as `.gitattributes` says (`*.ps1` CRLF, `*.lua` LF).
+- **PATH (Windows):** the user PATH lists the real mise tool folders first and the shims last, so programs start without mise. `scripts/update/winpath.py` writes it, through `mise run tools`, `mise run update` or `mise run path-apply`; `mise run path` previews. Direct programs are the global versions, so use `mise run` or `mise exec` where a project pins another.
 - **Glance (Windows):** `~/.glance/glance.yml` is a symlink into this repo, and Glance's file watcher misses edits made through it. After editing, validate and restart:
 
   ```sh

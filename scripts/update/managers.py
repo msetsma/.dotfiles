@@ -92,6 +92,10 @@ def _mise_self(machine: Machine) -> Manager:
 
 
 def _mise_tools(machine: Machine) -> Manager:
+    apply = (Command(('mise', 'upgrade', '--no-prune'), cwd=machine.repo),)
+    if machine.platform == 'windows':
+        # Before cleanup, so PATH leaves a version folder before prune deletes it.
+        apply = (*apply, Command((sys.executable, '-m', 'update.winpath', '--apply'), cwd=machine.repo / 'scripts'))
     lines = Command(('mise', 'outdated', '--bump', *_RELEASE_LINE_TOOLS), cwd=machine.repo)
     return Manager(
         name='mise tools',
@@ -99,7 +103,7 @@ def _mise_tools(machine: Machine) -> Manager:
             Check(Command(('mise', 'outdated'), cwd=machine.repo), _unless(r'All tools are up to date')),
             Check(lines, _never, note='newer release lines (never applied; edit common/mise/config.toml)'),
         ),
-        apply=(Command(('mise', 'upgrade', '--no-prune'), cwd=machine.repo),),
+        apply=apply,
         cleanup=(Command(('mise', 'prune', '--tools', '--yes'), cwd=machine.repo),),
         missing=_absent(machine, 'mise'),
     )
