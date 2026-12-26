@@ -326,7 +326,7 @@
     ]
   },
   "Claude": {
-    "manage": [
+    "layered": [
       {
         "kind": "Exe",
         "id": "claude.exe",
